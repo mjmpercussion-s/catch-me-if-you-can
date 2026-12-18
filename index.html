@@ -433,10 +433,38 @@ function spawnRow() {
   }
 }
 
+// Freestyle traffic: appears above the zoomed-out view, no lane changes, no fairness rules needed
+function spawnOffRow() {
+  const P = py(), top = P - P / zoom;
+  const lanes = [0, 1, 2].sort(() => Math.random() - .5).slice(0, Math.random() < .5 ? 2 : 1);
+  for (const L of lanes) {
+    const ci = Math.random() * COLS.length | 0, sp = (Math.random() < .2 ? truckS : carS)[ci], h = sp.height;
+    const y = top - h / 2 - rnd(4, 30);
+    if (!laneClear(LANES[L], y, h)) continue;
+    cars.push({x: LANES[L], y, w: 9, h, sp, lane: L, plan: null, sig: 0, dir: 0, tx: LANES[L], close: false, passed: true, col: COLS[ci][0]});
+  }
+}
+// The truck squashes any car it drives over (not while it's in the air or flipping). No slow-down.
+function flattenCars() {
+  if (air > 0 || roll > 0) return;
+  const P = py(), base = TS - (TS - 1) * morph, hw = 17 * base * .4, hh = 18 * base * .4;
+  for (const c of cars) {
+    if (c.flat || c.dead) continue;
+    if (wrapDist(c.x, px) < hw + 3 && Math.abs(c.y - P) < hh + c.h / 2 - 2) {
+      c.flat = true; bonus += 10;
+      for (let i = 0; i < 14; i++) {
+        const a = Math.random() * Math.PI * 2, sp = rnd(15, 50);
+        parts.push({x: c.x, y: c.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: rnd(.3, .7), col: i % 3 ? c.col : '#d9d2c3'});
+      }
+      pop('CRUNCH! +10'); noise(.12, .2); beep(140, .1, 'square', .06);
+    }
+  }
+}
 function updateCars(dt) {
   const P = py();
   for (const c of cars) {
     if (c.dead) continue;
+    if (c.flat) { c.y += v * dt; continue; }      // squashed cars just sit on the road
     c.y += (v - TRAFFIC_SPD) * dt;
     // Lane changing: signal first, then move over
     if (c.plan !== null && c.y > c.plan) {
@@ -471,7 +499,8 @@ function updateCars(dt) {
       }
     }
   }
-  cars = cars.filter(c => !c.dead && c.y < H + 30);
+  const bottom = off ? P + (H - P) / zoom : H;
+  cars = cars.filter(c => !c.dead && c.y < bottom + 30);
 }
 
 // ---------- Power-up ----------
@@ -684,6 +713,7 @@ const resumeEase = () => resume > 0 ? (1 - resume / 2.4) ** 2.2 : 0;
 function startResume() {
   if (air > 0 || resume > 0) return;
   hyperWas = hyper; resume = 2.4; spin = 0; wipe = 0; hyper = false; roll = 0;
+  if (drag) { drag.joy = 0; drag.target = px; tx = px; }   // stop any held turn so the truck stays on the road
   $('resumeOv').style.opacity = 0;                 // no sound; the overlay fades in as the countdown goes on
   offUI();
 }
@@ -698,7 +728,7 @@ function endResume() {
   drag = null; keyDir = 0;
   pl = laneAt(px); tx = LANES[pl];
   const P = py();
-  for (const c of cars) if (c.y > P - 160 && c.y < P + 40) { c.dead = true; dust(c.x, c.y, 10, ['#c8c0b0', '#8a8290']); }
+  for (const c of cars) { c.dead = true; if (c.y > P - P / zoom && c.y < H) dust(c.x, c.y, 10, ['#c8c0b0', '#8a8290']); }
   cars = cars.filter(c => !c.dead);
   for (const r of ramps) dust(r.x, r.y, 8, ['#c98a4a', '#7a4a22']);
   ramps = []; tracks = []; yaw = 0; morph = 1; hoops = []; pads = []; man = null; peek = null; padT = 0;
@@ -726,7 +756,7 @@ function updateOff(dt) {
     const e = resumeEase();
     if (Math.ceil(resume / .8) !== before && resume < .8) beep(500, .08, 'square', .05);   // only a tick on the last second
     $('rnum').textContent = Math.ceil(resume / .8);
-    $('resumeOv').style.opacity = Math.min(1, e * 2.5);
+    $('resumeOv').style.opacity = clamp((2.4 - resume - .25) / .45, 0, 1);   // quick crossings stay invisible
     return;
   }
   const P = py(), fh = fieldHalf();
@@ -1242,15 +1272,19 @@ function update(dt) {
     if (off && (wipe > 0 || roll > 0)) tx = px;                  // no steering while tumbling
     if (off && keyDir && air <= 0) tx += keyDir * 120 * dt;
     if (off && drag && (roll > 0 || wipe > 0)) drag.target = px;   // pick steering up from wherever the flip lands you
-    if (off && drag && drag.moved && !drag.swiped && roll <= 0 && wipe <= 0) steerHold(dt);
+    if (off && !resume && drag && drag.moved && !drag.swiped && roll <= 0 && wipe <= 0) steerHold(dt);
     const steer = (off ? 420 + v * .3 : 140 + v * .25) * dt;
     px += clamp(tx - px, -steer, steer);
     // Offroad: leave one side of the screen, come back on the other
     if (zoomed()) { const fh = fieldHalf(); if (px < CX - fh) wrapShift(2 * fh); else if (px >= CX + fh) wrapShift(-2 * fh); }
-    if (!off) {                                    // no new traffic while offroad
+    if (!off) {
       nextRow -= v * dt;
       if (nextRow <= 0) { spawnRow(); nextRow = 42 + v * .12 + rnd(0, 22); }
+    } else if (!resume) {                          // freestyle: traffic keeps driving on the road (just for squashing)
+      nextRow -= v * dt;
+      if (nextRow <= 0) { spawnOffRow(); nextRow = 70 + v * .15 + rnd(0, 60); }
     }
+    if (off) flattenCars();
     if (!resume) updateCars(dt);                  // traffic frozen during the countdown
     if (grace > 0) {
       grace -= dt;
@@ -1559,6 +1593,11 @@ function draw() {
   const blinkOn = (performance.now() / 150 | 0) % 2 === 0;
   for (const c of cars) {
     const x = Math.round(c.x - c.w / 2), y = Math.round(c.y - c.h / 2);
+    if (c.flat) {                                  // squashed: wider, flatter, darker
+      g.globalAlpha = .9; g.drawImage(c.sp, x - 2, y + c.h * .2, c.w + 4, c.h * .6); g.globalAlpha = 1;
+      g.fillStyle = 'rgba(20,16,24,.35)'; g.fillRect(x - 2, Math.round(y + c.h * .2), c.w + 4, Math.round(c.h * .6));
+      continue;
+    }
     g.drawImage(c.sp, x, y);
     if (c.dir && blinkOn) {
       g.fillStyle = '#ffb21a';
