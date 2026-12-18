@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Catch Me If You Can</title>
+<meta name="claude:search" content="Overtake is a retro pixel-art arcade driving game for phones. You steer a red car up a three-lane desert highway by tapping the left or right side of the screen to hop between three lanes, weaving past slower cars and trucks while your speed keeps climbing. Close passes fill a power meter; ten of them make the car invincible and faster for a few seconds with its own chiptune song. Later traffic signals and changes lanes. A MUSIC mode turns traffic into a rhythm game: tap on the beat to play an original song, graded perfect, good or off. A DIRT button zooms out for an offroad break: your car becomes an offroad truck on a wrap-around desert where you drag to steer and hit ramps for spins, then a countdown eases you back into traffic. It is an endless top-down traffic dodger in the style of classic 8-bit racing games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:#fff8ec;--red:#e83b3b;--gold:#ffd23f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#6b3f22;overscroll-behavior:none}
+body{font:13px/1.6 'Press Start 2P',ui-monospace,monospace;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
+#stage{position:relative;height:100dvh;width:100vw;overflow:hidden;background:#e0a458;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:crisp-edges;image-rendering:pixelated}
+#hud{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 10px 10px;pointer-events:none;text-shadow:2px 2px 0 #000b}
+.stat b{display:block;font-size:17px;font-weight:400;margin-top:6px}
+.mid{text-align:center}
+.btns{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+.left{display:flex;flex-direction:column;gap:10px}
+button{font:inherit;font-size:13px;color:var(--ink);background:#1b1420b3;border:2px solid var(--ink);width:56px;height:44px;padding:0;border-radius:0;cursor:pointer;box-shadow:3px 3px 0 #000a}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000a}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{color:#8a8290;border-color:#8a8290}
+button svg{display:block;margin:auto}
+#snd .mute{display:none}
+#snd[aria-pressed=true] .mute{display:inline}
+#snd[aria-pressed=true] .waves{display:none}
+#dirt{font-size:10px;line-height:1.6}
+#hud2{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:10px 10px calc(env(safe-area-inset-bottom) + 14px);pointer-events:none;text-shadow:2px 2px 0 #000b}
+.right{text-align:right}
+#segs{display:flex;gap:2px;margin-top:8px}
+#segs i{width:6px;height:14px;background:#1b142099;border:1px solid #fff8ec99;box-shadow:1px 1px 0 #000a}
+#segs i.f{background:var(--gold);border-color:#fff8ec}
+#segs.pow i.f{background:#fff8ec;border-color:var(--gold)}
+#segs.warn i.f{animation:bl .25s steps(2,start) infinite}
+#resumeOv{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;text-align:center;text-shadow:3px 3px 0 #000}
+#resumeOv[hidden]{display:none}
+#resumeOv{transition:opacity .3s}
+#hint{opacity:0;transition:opacity .8s}
+#hint.show{opacity:1}
+#resumeOv p{margin:0;position:relative;background:#1b1420b8;padding:8px 12px}
+.rtitle{font-size:20px;color:var(--gold)}
+.rnum{font-size:60px;line-height:1}
+.rtaps{position:absolute;left:0;right:0;top:62%;display:flex;justify-content:space-between;padding:0 12px;font-size:17px;color:var(--gold)}
+.rtaps span{background:#1b1420b8;padding:10px}
+.rhint{white-space:pre-line}
+#modeCard{position:absolute;z-index:3;left:0;right:0;top:24%;text-align:center;pointer-events:none;opacity:0}
+#modeCard.on{animation:card 2.4s ease-out forwards}
+#modeCard h2{margin:0;font-size:clamp(26px,9vw,40px);font-weight:400;letter-spacing:2px;line-height:1.1}
+#modeCard h2 span{display:inline-block;animation:wave 1s ease-in-out infinite}
+#modeCard.overtake h2{color:var(--red);text-shadow:3px 3px 0 #fff8ec,6px 6px 0 #000}
+#modeCard.freestyle h2{color:#ffd23f;text-shadow:3px 3px 0 #2f7fd6,6px 6px 0 #000;transform:rotate(-4deg)}
+#modeCard p{margin:12px auto 0;display:inline-block;font-size:13px;color:#fff8ec;background:#1b1420c8;padding:8px 12px;text-shadow:2px 2px 0 #000}
+@keyframes card{0%{opacity:0;transform:scale(.3)}12%{opacity:1;transform:scale(1.15)}20%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#edgeCount{position:absolute;z-index:2;top:58%;font-size:20px;color:#fff8ec;text-shadow:3px 3px 0 #000;pointer-events:none;opacity:0;background:#1b1420b8;padding:8px 10px}
+#edgeCount.l{left:14px}
+#edgeCount.r{right:14px}
+#edgeCount.on{animation:ecount .7s ease-out forwards}
+#edgeCount.on.three{color:var(--gold)}
+@keyframes ecount{0%{opacity:1;transform:scale(1.4)}25%{transform:scale(1)}70%{opacity:1}100%{opacity:0}}
+#offTip{position:absolute;z-index:3;font-size:9px;line-height:1.7;color:#1b1420;background:var(--gold);padding:6px 5px;box-shadow:3px 3px 0 #000a;pointer-events:none;text-align:center;animation:tipd 1s ease-in-out infinite;white-space:nowrap}
+#offTip[hidden]{display:none}
+#offTip .arr{font-size:14px}
+@keyframes tip{50%{transform:translateX(-6px)}}
+@keyframes tipd{50%{transform:translateY(-5px)}}
+#hyper{font-size:11px}
+#hyper[hidden]{display:none}
+#hyper.on{background:var(--gold);color:#1b1420}
+#dirtOv{position:absolute;z-index:1;left:0;right:0;top:44%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none;text-shadow:3px 3px 0 #000;text-align:center}
+#dirtOv[hidden]{display:none}
+#dirtOv .dbox{background:#1b1420b8;padding:8px 12px;color:var(--gold);font-size:13px;line-height:1.6}
+#dirtOv .dbox b{display:block;font-size:34px;color:#fff8ec;font-weight:normal}
+#dirtOv #dgo{display:block;color:#fff8ec;white-space:pre-line;font-size:11px;animation:bl 1s steps(2,start) infinite}
+#dirtOv .dcan{background:#1b1420b8;padding:10px;font-size:13px;line-height:1.6;color:#fff8ec;white-space:pre-line}
+#hint{position:absolute;z-index:1;left:0;right:0;font-size:11px;top:calc(env(safe-area-inset-top) + 166px);color:var(--gold);text-align:center;pointer-events:none;text-shadow:2px 2px 0 #000;white-space:pre-line;line-height:1.8}
+#pop{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:15px;color:var(--gold);text-shadow:2px 2px 0 #000;opacity:0;pointer-events:none}
+#pop.on{animation:pop .8s ease-out}
+@keyframes pop{0%{opacity:1;transform:translateY(0) scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:24px;background:#1b1420b8}
+.ov.on{display:flex}
+h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);text-shadow:4px 4px 0 #000;font-weight:400}
+.ov p{margin:0;max-width:22em;text-shadow:2px 2px 0 #000}
+.big{font-size:22px;color:var(--gold)}
+.dim{color:#d8c8b8;white-space:pre-line}
+.menu{display:flex;flex-direction:column;gap:12px;align-items:center}
+.menu button{width:auto;min-width:210px;height:54px;font-size:16px;padding:0 18px;pointer-events:auto}
+.logo{position:relative;margin-bottom:4px}
+.logo span{display:block;font-size:clamp(28px,9.2vw,46px);line-height:1.1;color:#ffd23f;transform:skewX(-12deg);
+  text-shadow:3px 3px 0 #e83b3b,6px 6px 0 #1b1420;letter-spacing:1px}
+.logo::before,.logo::after{content:'';position:absolute;left:-18px;height:4px;width:28px;background:#fff8ec;box-shadow:-10px 12px 0 #fff8ec,4px 24px 0 #fff8ec80}
+.logo::before{top:14%}
+.logo::after{display:none}
+.logo .l2{font-size:clamp(16px,5.2vw,26px);color:#fff8ec;text-shadow:2px 2px 0 #e83b3b,4px 4px 0 #1b1420;margin-top:8px;text-align:right;padding-right:4px}
+.tag{font-size:11px;color:#fff8ec;letter-spacing:2px;margin-top:10px!important}
+#ovTitle{background:linear-gradient(#1b142030,#1b142070 40%,#1b1420c0);gap:22px}
+#ovTitle .menu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:62px}
+#ovTitle .menu small{font-size:9px;color:#d8c8b8}
+#bEndless{height:70px!important;min-width:230px!important;font-size:24px!important;background:var(--gold);color:#1b1420;border-color:#fff8ec}
+#bEndless small{color:#1b1420b0!important}
+#ovTitle .menu button.link{height:auto;min-width:0;flex-direction:row;background:#1b1420cc;border:2px solid #fff8ecaa;font-size:11px;color:#fff8ec;padding:12px 16px;margin-top:4px}
+#ovTitle .menu button.link .mb{font-size:8px;color:#d8c8b8;margin-left:4px}
+.menu button.alt{min-width:120px;height:44px;font-size:13px}
+.grade{font-size:56px;line-height:1;color:var(--gold);text-shadow:4px 4px 0 #000}
+.blink{animation:bl 1s steps(2,start) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.blink,#pop.on{animation:none}#pop.on{opacity:1}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="96" height="170"></canvas>
+  <div id="hud">
+    <div class="left">
+      <div class="stat">SCORE<b id="score">0</b></div>
+      <div class="stat" id="stuntBox" hidden>STUNTS<b id="stunts">0</b></div>
+    </div>
+    <div class="btns">
+      <button id="pause" aria-label="Pause"><svg viewBox="1 4 28 26" width="33" height="31" aria-hidden="true" fill="currentColor"><g transform="translate(-1 3)"><ellipse cx="9" cy="21" rx="4.2" ry="3.5"/><circle cx="4.2" cy="16.6" r="1.7"/><circle cx="7.2" cy="13.8" r="1.8"/><circle cx="11" cy="13.8" r="1.8"/><circle cx="13.9" cy="16.6" r="1.7"/></g><g transform="translate(11 -6)"><ellipse cx="9" cy="21" rx="4.2" ry="3.5"/><circle cx="4.2" cy="16.6" r="1.7"/><circle cx="7.2" cy="13.8" r="1.8"/><circle cx="11" cy="13.8" r="1.8"/><circle cx="13.9" cy="16.6" r="1.7"/></g></svg></button>
+      <button id="snd" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 11.5a6 6 0 0 1 0 9"/><path d="M24.5 8a11 11 0 0 1 0 16"/></g><g class="mute" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M21 12l7 8M28 12l-7 8"/></g></svg></button>
+      <button id="dirt" aria-label="Freestyle">FREE<br>STYLE</button>
+      <button id="hyper" aria-label="Hyper speed" aria-pressed="false" hidden>HYPER</button>
+    </div>
+  </div>
+  <div id="hud2">
+    <div class="stat" id="powLabel">POWER<div id="segs"></div></div>
+    <div class="stat" id="comboBox" hidden>COMBO<b id="combo">0</b></div>
+    <div class="stat right">MPH<b id="mph">0</b></div>
+  </div>
+  <div id="pop"></div>
+  <div id="edgeCount"></div>
+  <div id="offTip" hidden></div>
+  <div id="modeCard"><h2 id="mcTitle"></h2><p id="mcSub"></p></div>
+  <div id="hint">DRAG = STEER
+2 QUICK TAPS = FLIP
+SWIPE UP = HYPER
+AIR TAP = SPIN
+STAY ON ROAD = RESUME</div>
+  <div id="dirtOv" hidden>
+    <div class="dbox" id="dirtBox">FREESTYLE IN<b id="dnum">3</b><span id="dgo"></span></div>
+    <div class="dcan" id="dirtCan">TAP &#9654;
+TO CANCEL</div>
+  </div>
+  <div id="resumeOv" hidden>
+    <p class="rtitle">RESUMING</p>
+    <p class="rnum" id="rnum">3</p>
+    <p class="rhint">STAY ON THE ROAD TO RESUME
+DRIVE OFF TO KEEP FREESTYLING</p>
+  </div>
+  <div class="ov on" id="ovTitle">
+    <div class="logo"><span>CATCH ME</span><span class="l2">IF YOU CAN!</span></div>
+    <p class="tag">WEAVE THROUGH TRAFFIC</p>
+    <div class="menu">
+      <button id="bEndless">START<small>BEST <span id="best1">0</span></small></button>
+      <button id="bMusic" class="link">&#9834; MUSIC MODE <span class="mb">BEST <span id="mbest1">-</span></span></button>
+    </div>
+  </div>
+  <div class="ov" id="ovOver">
+    <h1>WRECKED</h1>
+    <p class="big" id="final">0</p>
+    <p id="newBest" class="blink" hidden>NEW BEST!</p>
+    <p class="dim">BEST <span id="best2">0</span></p>
+    <p class="dim" id="stats"></p>
+    <p class="blink" id="retry">TAP TO RETRY</p>
+    <div class="menu"><button class="alt mnu">MENU</button></div>
+  </div>
+  <div class="ov" id="ovDone">
+    <h1>SONG<br>CLEAR</h1>
+    <p class="grade" id="grade">A</p>
+    <p class="big" id="mfinal">0</p>
+    <p id="mNewBest" class="blink" hidden>NEW BEST!</p>
+    <p class="dim" id="mstats"></p>
+    <p class="blink" id="mretry">TAP TO PLAY AGAIN</p>
+    <div class="menu"><button class="alt mnu">MENU</button></div>
+  </div>
+  <div class="ov" id="ovPause">
+    <h1>PAUSED</h1>
+    <p class="blink">TAP TO RESUME</p>
+    <p class="dim" id="pauseHelp" hidden>FREESTYLE CONTROLS
+DRAG = STEER (HOLD TO KEEP TURNING)
+2 QUICK TAPS = SIDE FLIP
+SWIPE UP / DOWN = HYPER ON / OFF
+TAP IN THE AIR = SPIN
+STAY ON THE ROAD = BACK TO OVERTAKE</p>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage'), cv = $('c'), g = cv.getContext('2d');
+
+// ---------- World layout (in game pixels; the canvas is scaled up) ----------
+const W = 96, RL = 24, RR = 72;            // road left/right edges
+const LANES = [32, 48, 64];            // lane centre x positions
+const TRAFFIC_SPD = 30;                    // traffic speed (player is always faster)
+const V0 = 70, ACC = 3, VMAX = 340;        // player start speed, speed-up per second, cap
+let H = 170, S = 4, WT = 96, OX = 0;     // WT: full canvas width, OX: extra desert on each side (wide screens)                        // canvas height, css px per game pixel
+
+// ---------- Pixel sprites ----------
+const BASE = {k:'#1b1a22', t:'#0d0d10', w:'#9fd3e6', l:'#fff6b0', r:'#ff3b30', s:'#fff8ec', g:'#d9d2c3', h:'#a9a091'};
+const CAR = [
+  '..kkkkk..', '.kbbbbbk.', '.klbbblk.', 'tkbbbbbkt', 'tkwwwwwkt', '.kwwwwwk.', '.kbbbbbk.',
+  '.kbdbdbk.', '.kbbbbbk.', '.kbbbbbk.', 'tkwwwwwkt', 'tkbbbbbkt', '.kbbbbbk.', '.krbbbrk.', '..kkkkk..'];
+const PCAR = [
+  '..kkkkk..', '.kbbsbbk.', '.klbsblk.', 'tkbbsbbkt', 'tkwwwwwkt', '.kwwwwwk.', '.kbbsbbk.',
+  '.kdbsbdk.', '.kbbsbbk.', '.kbbsbbk.', 'tkwwwwwkt', 'tkbbsbbkt', '.kbbsbbk.', '.krbsbrk.', '..kkkkk..'];
+const TRUCK = [
+  '..kkkkk..', '.kbbbbbk.', '.klbbblk.', 'tkwwwwwkt', 'tkbbbbbkt', '.kbbbbbk.', '.kkkkkkk.',
+  '.kgggggk.', '.kghghgk.', 'tkgggggkt', 'tkghghgkt', '.kgggggk.', '.kghghgk.', '.kgggggk.',
+  '.kghghgk.', '.kgggggk.', 'tkghghgkt', 'tkgggggkt', '.kghghgk.', '.kgggggk.', '.krgggrk.', '.kkkkkkk.'];
+const CACTUS = ['..g..', 'g.g..', 'g.gg.', 'ggg.g', '..ggg', '..g..', '..g..'];
+const ROCK = ['.rr.', 'rrrr', 'rRRr'];
+const BUSH = ['.b.b.', 'bbbbb', '.bBb.'];
+
+function spr(rows, pal) {
+  const c = document.createElement('canvas');
+  c.width = rows[0].length; c.height = rows.length;
+  const x = c.getContext('2d');
+  rows.forEach((r, y) => [...r].forEach((ch, i) => { if (pal[ch]) { x.fillStyle = pal[ch]; x.fillRect(i, y, 1, 1); } }));
+  return c;
+}
+const NEED = 10, PDUR = 9, SLOW_AT = 3.6, WARN_AT = 2.8, BOOST = 1.6;   // power-up tuning
+const COLS = [['#2f7fd6','#1f5aa0'], ['#f2c230','#b88c12'], ['#e8e8e8','#a8a8b0'], ['#8a5cc7','#5e3d8f'], ['#2fb5a9','#1f7e76'], ['#f07a2a','#b4541a']];
+const carS = COLS.map(([b, d]) => spr(CAR, {...BASE, b, d}));
+const truckS = COLS.map(([b, d]) => spr(TRUCK, {...BASE, b, d}));
+const meS = spr(PCAR, {...BASE, b:'#e83b3b', d:'#a82020'});
+const RAMP = ['.kkkkkkkkk.','kccccccccck','kccccacccck','kbbbaaabbbk','kbbaabaabbk','kbabbbbbabk','kbbbbabbbbk',
+              'kbbbaaabbbk','kddaadaaddk','kdadddddadk','kdddddddddk','kkkkkkkkkkk'];
+const rampS = spr(RAMP, {k:'#3a2412', c:'#f0c890', b:'#c88a4a', d:'#8a5a2a', a:'#5a3418'});
+const bigRampS = spr(RAMP, {k:'#3a2412', c:'#fff1a8', b:'#ffd23f', d:'#d64545', a:'#8a2a2a'});
+const megaRampS = spr(RAMP, {k:'#151a2a', c:'#c8f0ff', b:'#2f7fd6', d:'#1b4f96', a:'#fff8ec'});
+// Bigger offroad truck with chunky tyres (17 x 18)
+const TRUCK4 = ['....kkkkkkkkk....','...klllkkklllk...','tttkbbbbbbbbbkttt','tttkbbbbbbbbbkttt','thtkbbbbbbbbbktht',
+                'tttkbwwwwwwwbkttt','tttkbwwwwwwwbkttt','...kgggggggggk...','...kbbbbbbbbbk...','...kbkkkkkkkbk...',
+                '...kbkdddddkbk...','...kbkdddddkbk...','tttkbkdddddkbkttt','tttkbkdddddkbkttt','thtkbkdddddkbktht',
+                'tttkbkkkkkkkbkttt','tttkrbbbbbbbrkttt','....kkkkkkkkk....'];
+// Underside, shown halfway through a side flip
+const TRUCK_UNDER = TRUCK4.map((r, i) => i === 4 || i === 14 ? 'thtggggggggggg'.slice(0, 3) + 'ggggggggggg' + 'tht' : r);
+const truckUnder = spr(TRUCK_UNDER, {...BASE, b:'#3a3440', w:'#3a3440', l:'#2a2430', g:'#8a8290', d:'#2a2430', r:'#3a3440', k:'#151218'});
+// Side of the truck (roof edge on the left, wheels on the right), seen mid-flip
+const TRUCK_SIDE = ['.kkkkk.','klbbbk.','kbbbbkt','kbbbbkt','kbbbbkh','kwwwbkt','kwwwbkt','kgggbk.','kbbbbk.',
+                    'kbbbbk.','kdddbk.','kdddbk.','kdddbkt','kdddbkt','kbbbbkh','kbbbbkt','krbbbkt','.kkkkk.'];
+const truckSide = spr(TRUCK_SIDE, {...BASE, b:'#9a2424', d:'#4a2a12', l:'#ffd23f', g:'#6a6470', h:'#a9a091'});
+const truckMe = spr(TRUCK4, {...BASE, b:'#e83b3b', d:'#5a3418', l:'#ffd23f', g:'#8a8290'});
+const goldS = spr(PCAR, {...BASE, b:'#ffd23f', d:'#e8930c', s:'#ffffff', w:'#ffffff'});
+const decoS = [
+  spr(CACTUS, {g:'#3f8f3a'}), spr(CACTUS, {g:'#4fa548'}),
+  spr(ROCK, {r:'#9a7b5c', R:'#6f553d'}), spr(BUSH, {b:'#8a9a3a', B:'#6a7a2a'})];
+
+// Sand texture tile, drawn repeatedly down the screen
+const sand = document.createElement('canvas'); sand.width = W; sand.height = 64;
+{
+  const s = sand.getContext('2d');
+  s.fillStyle = '#e0a458'; s.fillRect(0, 0, W, 64);
+  for (let i = 0; i < 70; i++) {
+    s.fillStyle = Math.random() < .5 ? '#c98a3e' : '#ecb877';
+    s.fillRect(Math.random() * W | 0, Math.random() * 64 | 0, 1, 1);
+  }
+}
+
+// ---------- Game state ----------
+let meter = 0, power = 0, boost = 1;
+let mode = 'endless';                         // 'endless' or 'music'
+// Offroad break
+const CX = 48, ZOFF = .4, TS = 2.25, RES = 2;  // road centre, zoom when offroad, truck size, canvas detail
+const OFF_SPD = 3.1, OFF_MAX = 940;   // (zoomed out further, so faster to feel the same)         // offroad speed: 2.5x road speed, capped
+let offBoost = 1;
+let dirtIn = 0, dirtSide = 0, edgeTap = {d: 0, n: 0, at: 0};   // triple-tap-the-edge countdown
+let off = false, resume = 0, armed = false, zoom = 1, grace = 0, ramps = [], nextRamp = 0, drag = null, keyDir = 0;
+let chainLv = 1, chainPts = 0;   // jump chain: level = jumps in a row without touching the ground
+let airPeak = .6, air = 0, airDur = 0, spin = 0, spinTo = 0, wipe = 0, stunts = 0;
+// Offroad extras: tyre tracks, steering lean, side flip, hyper speed
+const ROLL_DUR = .45, ROLL_DIST = 44, HYPER_X = 2;
+let hyperWas = false;
+let morph = 1, hyperK = 1, padK = 1, padT = 0;   // morph: 0 = offroad truck, 1 = road car (blends during the countdown)
+let hoops = [], pads = [], nextPad = 0;
+// Joystick steering tuning (in game pixels)
+const JOY_MAX = 18, JOY_RATE = 340, JOY_BACK = 2.2;
+const JOY_DEAD = 4, JOY_CURVE = 2.6;
+// MIX steering: finger movement moves the truck directly (more per pixel when you move fast),
+// and the joystick part keeps you turning while you hold your thumb off to one side.
+const MIX_SLOW = .7, MIX_FAST = 3.2, MIX_ACCEL = 1.8, MIX_LEAD = 140;
+
+// The stick man is meant to be very rare: once every 6-15 minutes of freestyle driving (timer resets each visit)
+const MAN_MIN = 360, MAN_MAX = 900;
+const RAMP_K = 1.3;   // ramps drawn 30% bigger since the freestyle camera zoomed out further
+let man = null, manTimer = MAN_MIN + Math.random() * (MAN_MAX - MAN_MIN), secret = [];
+// He also peeks in from the screen edge on his own timer (same rarity) - just a quick look, can't be hit, no scream
+let peek = null, peekTimer = MAN_MIN + Math.random() * (MAN_MAX - MAN_MIN);
+// First-timers: he peeks in within the first 3 minutes of play, then shows up for real within 3 more minutes of freestyle.
+// After that he's back to the normal rarity. 0 = peek pending, 1 = real one pending, 2 = done
+let manIntro = 0;
+try { manIntro = +localStorage.getItem('overtake-manintro') || 0; } catch (e) {}
+if (manIntro === 0) peekTimer = 40 + Math.random() * 140;
+if (manIntro === 1) manTimer = 30 + Math.random() * 150;
+function saveIntro(n) { manIntro = n; try { localStorage.setItem('overtake-manintro', n); } catch (e) {} }
+let menuMan = {st: 'wave', t: 0, dir: -1, x: 0, y: 0};   // waves on the main menu, runs off when you hit START
+const touches = new Set();
+let tracks = [], trackGap = true, yaw = 0, lastPx = 0, roll = 0, rollDir = 0, rollX0 = 0, lastTap = {d: 0, at: 0}, hyper = false;
+const fieldHalf = () => (CX + OX) / ZOFF;  // half the width of the zoomed-out view, in world pixels
+const zoomed = () => off && !resume && Math.abs(zoom - ZOFF) < .02;
+let state = 'title', best = 0, muted = false;
+let cars = [], deco = [], parts = [];
+let pl = 1, px = 48, tx = 48, v = V0, t = 0, dist = 0, bonus = 0, passed = 0, closes = 0;
+let scroll = 0, nextRow = 60, nextDeco = 0, shake = 0, flash = 0, canRetry = 0, lastMphStep = 0;
+const py = () => (H - 30) - (1 - morph) * Math.max(0, H * .4 - 30);   // freestyle: car moves up toward the middle
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const score = () => mode === 'music' ? song.score : Math.floor(dist / 8) + bonus;
+const mphOf = x => Math.round(x / 2.2 + 30);
+const mph = () => mphOf(v);
+
+function fit() {
+  const r = stage.getBoundingClientRect();
+  S = Math.min(r.width, r.height * .5625) / W;    // road size based on a phone-shaped column
+  H = Math.max(120, Math.round(r.height / S));
+  WT = Math.max(W, Math.round(r.width / S));       // wider screens just get more desert
+  OX = Math.floor((WT - W) / 2);
+  cv.width = WT * RES; cv.height = H * RES;
+  g.imageSmoothingEnabled = false;
+}
+
+function reset() {
+  cars = []; parts = [];
+  pl = 1; px = tx = LANES[1]; v = V0; t = 0; dist = 0; bonus = 0; passed = 0; closes = 0;
+  nextRow = 40; shake = 0; flash = 0; lastMphStep = Math.floor(mph() / 25);
+  meter = 0; power = 0; boost = 1; lastRow = null; stopMusic(); drawMeter();
+  off = false; resume = 0; armed = false; zoom = 1; offBoost = 1; grace = 0; drag = null; keyDir = 0;
+  dirtIn = 0; edgeTap.n = 0;
+  stopSong(); if (mode === 'music') setupSong(); ramps = []; air = 0; spin = spinTo = 0; wipe = 0; stunts = 0;
+  tracks = []; yaw = 0; roll = 0; hyper = false; morph = 1; hyperK = padK = 1; padT = 0; hoops = []; pads = []; man = null; peek = null; offUI();
+}
+
+function show(id) {
+  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone']) $(o).classList.toggle('on', o === id);
+}
+
+function pop(txt) {
+  const p = $('pop');
+  p.textContent = txt;
+  p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
+}
+
+// ---------- Traffic ----------
+function laneClear(x, y, h, self, gap = 10) {
+  return !cars.some(c => c !== self && Math.abs(c.x - x) < 12 && Math.abs(c.y - y) < (c.h + h) / 2 + gap);
+}
+
+// Fairness rules, so the game never sets up a situation you can't escape
+const SIG = .6, SLIDE = 50, REACT = .2;       // signal time, sideways speed, extra time for the player to move
+// A car may only change lanes if it will be fully in its new lane well before it reaches you
+function laneChangeOk(c, d, sigLeft) {
+  const L = c.lane + d;
+  if (L < 0 || L >= LANES.length) return false;
+  if (!laneClear(LANES[L], c.y, c.h, c, 30)) return false;
+  const tReach = (py() - (c.h + 15) / 2 - c.y) / (v - TRAFFIC_SPD);
+  return tReach > sigLeft + 16 / SLIDE + REACT;
+}
+let lastRow = null;   // {d: distance when spawned, h: tallest vehicle, free: open lanes you can actually reach}
+
+function spawnRow() {
+  let n = 1;
+  if (t > 12) n = Math.random() < .5 ? 2 : 1;
+  if (t > 35) n = Math.random() < .6 ? 2 : 1;
+  const lanes = [0, 1, 2].sort(() => Math.random() - .5).slice(0, n);
+  const picks = lanes.map(L => {
+    const ci = Math.random() * COLS.length | 0, sp = (Math.random() < .2 ? truckS : carS)[ci];
+    return {L, ci, sp, h: sp.height};
+  });
+  const free = [0, 1, 2].filter(L => !lanes.includes(L)), hB = Math.max(...picks.map(q => q.h));
+  // If you'd have to cross lanes between the last row and this one, make sure there's room to do it
+  let reach = free;
+  if (lastRow) {
+    const rel = v - TRAFFIC_SPD, gone = dist - lastRow.d;
+    const need = k => k === 0 ? 0 : v * (.25 + .12 * k + ((lastRow.h + hB + 30) / 2 + 8) / rel);
+    const kTo = b => Math.min(...lastRow.free.map(a => Math.abs(a - b)));
+    reach = free.filter(b => gone >= need(kTo(b)));
+    if (!reach.length) { nextRow = Math.min(...free.map(b => need(kTo(b)))) - gone + 1; return; }
+  }
+  lastRow = {d: dist, h: hB, free: reach};
+  const changeChance = t > 20 ? Math.min(.6, (t - 20) * .02) : 0;
+  for (const {L, ci, sp, h} of picks) {
+    const y = -h / 2 - rnd(2, 8);
+    if (!laneClear(LANES[L], y, h)) continue;
+    const c = {x: LANES[L], y, w: 9, h, sp, lane: L, plan: null, sig: 0, dir: 0, tx: LANES[L], close: false, passed: false, col: COLS[ci][0]};
+    if (Math.random() < changeChance) c.plan = h / 2 + rnd(-2, 14);   // signal as soon as it's on screen
+    cars.push(c);
+  }
+}
+
+function updateCars(dt) {
+  const P = py();
+  for (const c of cars) {
+    if (c.dead) continue;
+    c.y += (v - TRAFFIC_SPD) * dt;
+    // Lane changing: signal first, then move over
+    if (c.plan !== null && c.y > c.plan) {
+      c.plan = null;
+      const opts = [-1, 1].filter(d => laneChangeOk(c, d, SIG));
+      if (opts.length) { c.dir = opts[Math.random() * opts.length | 0]; c.sig = SIG; }
+    }
+    if (c.sig > 0) {
+      c.sig -= dt;
+      if (c.sig <= 0) {
+        if (laneChangeOk(c, c.dir, 0)) { c.lane += c.dir; c.tx = LANES[c.lane]; }
+        else c.dir = 0;
+      }
+    }
+    if (c.x !== c.tx) {
+      const step = SLIDE * dt;
+      c.x = Math.abs(c.tx - c.x) <= step ? c.tx : c.x + Math.sign(c.tx - c.x) * step;
+      if (c.x === c.tx) c.dir = 0;
+    }
+    // Collision and close calls
+    const dx = Math.abs(c.x - px), dy = Math.abs(c.y - P), reach = (c.h + 15) / 2;
+    const safe = off || grace > 0;
+    if (!safe && dy < reach - 1 && dx < 8) { if (power > 0) { smash(c); continue; } return crash(c); }
+    if (!safe && dy < reach && dx < 13) c.close = true;
+    if (!c.passed && c.y - c.h / 2 > P + 8) {
+      c.passed = true; passed++;
+      if (c.close && power <= 0) {
+        bonus += 50; closes++; meter++;
+        beep(880, .08); beep(1320, .1);
+        if (meter >= NEED) activate(); else pop(`CLOSE CALL +50`);
+        drawMeter();
+      }
+    }
+  }
+  cars = cars.filter(c => !c.dead && c.y < H + 30);
+}
+
+// ---------- Power-up ----------
+function activate() {
+  meter = 0; power = PDUR;
+  pop('INVINCIBLE!');
+  startMusic();
+}
+function smash(c) {
+  c.dead = true; bonus += 25;
+  for (let i = 0; i < 22; i++) {
+    const a = -Math.PI * rnd(.1, .9), s = rnd(25, 70);
+    parts.push({x: c.x, y: c.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.3, .8), col: i % 3 ? c.col : '#fff8ec'});
+  }
+  shake = Math.max(shake, .12);
+  pop('SMASH +25');
+  noise(.25, .3);
+}
+function drawMeter() {
+  const segs = $('segs'), on = power > 0 ? Math.ceil(power / PDUR * NEED) : meter;
+  segs.innerHTML = Array.from({length: NEED}, (_, i) => `<i class="${i < on ? 'f' : ''}"></i>`).join('');
+  segs.classList.toggle('pow', power > 0);
+  segs.classList.toggle('warn', power > 0 && power < WARN_AT);
+}
+
+function crash(c) {
+  state = 'over'; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
+  stopMusic();
+  const x = (c.x + px) / 2, y = (c.y + py()) / 2;
+  const cols = ['#e83b3b', '#ffd23f', '#f07a2a', '#fff8ec', '#1b1a22'];
+  for (let i = 0; i < 40; i++) {
+    const a = Math.random() * Math.PI * 2, s = rnd(10, 60);
+    parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.4, 1.1), col: cols[i % cols.length]});
+  }
+  shake = .45; flash = .15;
+  crashSnd();
+  try { navigator.vibrate?.(250); } catch (e) {}
+  const sc = score();
+  if (mode === 'music') {
+    stopSong();
+    $('final').textContent = sc;
+    $('newBest').hidden = true;
+    $('stats').textContent = `Notes ${song.hits} / ${song.slots.length}\nBest combo ${song.bestCombo}`;
+    canRetry = performance.now() + 900;
+    $('retry').style.visibility = 'hidden';
+    setTimeout(() => { $('retry').style.visibility = ''; show('ovOver'); }, 500);
+    return;
+  }
+  const isBest = sc > best;
+  if (isBest) { best = sc; try { localStorage.setItem('overtake-best', best); } catch (e) {} }
+  $('final').textContent = sc;
+  $('best1').textContent = $('best2').textContent = best;
+  $('newBest').hidden = !isBest;
+  $('stats').textContent = `Passed ${passed}\nClose calls ${closes}` + (stunts ? `\nStunts ${stunts}` : '');
+  canRetry = performance.now() + 900;
+  $('retry').style.visibility = 'hidden';
+  setTimeout(() => { $('retry').style.visibility = ''; show('ovOver'); }, 500);
+}
+
+// ---------- Offroad break ----------
+function offUI() {
+  $('dirt').innerHTML = off ? 'OVER<br>TAKE' : 'FREE<br>STYLE';
+  // Controls reminder: fades in after the FREESTYLE title, then fades away (only the first few times)
+  const now = performance.now();
+  $('hint').classList.toggle('show', off && !resume && now >= cardUntil && now < hintUntil);
+  $('resumeOv').hidden = false;
+  if (!(resume > 0)) $('resumeOv').style.opacity = 0;   // fades out (e.g. when you only drive across the road)
+  $('pauseHelp').hidden = !off;
+  $('hyper').hidden = !(off && !resume);
+  $('hyper').classList.toggle('on', hyper);
+  $('hyper').setAttribute('aria-pressed', hyper);
+  const dOv = $('dirtOv');
+  dOv.hidden = !(dirtIn > 0 && state === 'play');
+  if (!dOv.hidden) {
+    // countdown box on the edge you tapped, cancel hint on the other side
+    dOv.style.flexDirection = dirtSide < 0 ? 'row' : 'row-reverse';
+    $('dgo').textContent = (dirtSide < 0 ? '\u25C0 TAP ONCE MORE' : 'TAP ONCE MORE \u25B6') + '\nTO GO NOW';
+    $('dirtCan').textContent = (dirtSide < 0 ? 'TAP \u25B6' : '\u25C0 TAP') + '\nTO CANCEL';
+  }
+  $('dirt').setAttribute('aria-label', off ? 'Back to Overtake' : 'Freestyle');
+  $('stuntBox').hidden = !off && !stunts;
+  $('stunts').textContent = stunts;
+}
+// Freestyle joystick: how far your thumb is from its anchor sets how hard you turn.
+// Curve: gentle for small offsets, full turn for big drags.
+function steerHold(dt) {
+  const o = drag.joy, x = Math.max(0, Math.abs(o) - JOY_DEAD) / (JOY_MAX - JOY_DEAD);
+  const rate = Math.sign(o) * JOY_RATE * Math.min(1, x) ** JOY_CURVE;   // world px per second
+  drag.target = clamp(drag.target + rate * dt, px - MIX_LEAD, px + MIX_LEAD);
+  tx = drag.target;
+}
+// Joystick offset update from one finger movement (screen px)
+function joyMove(mvPx) {
+  let d = mvPx / S, j = drag.joy;
+  if (j && Math.sign(d) !== Math.sign(j)) {
+    // Coming back toward centre (or reversing) counts extra, so direction changes are quick and sharp
+    const back = Math.abs(d) * JOY_BACK;
+    if (back <= Math.abs(j)) j -= Math.sign(j) * back;
+    else j = Math.sign(d) * (back - Math.abs(j)) / JOY_BACK;
+  } else j += d;
+  drag.joy = clamp(j, -JOY_MAX, JOY_MAX);           // past full lock, the anchor follows your thumb
+}
+// Secret: swipe up, swipe down, then a right side flip (within 5 s) = the stick man shows up soon
+function secretStep(k) {
+  const now = performance.now();
+  secret.push({k, t: now}); if (secret.length > 3) secret.shift();
+  if (secret.length === 3 && secret.map(q => q.k).join('') === 'UDR' && now - secret[0].t < 5000) {
+    secret = []; manTimer = rnd(1.5, 3); beep(1200, .03, 'sine', .03);
+  }
+}
+function sideFlip(d) {
+  roll = ROLL_DUR; rollDir = d; rollX0 = px; lastTap.at = 0; tx = px; secretStep(d > 0 ? 'R' : 'L');
+  pop('SIDE FLIP!'); beep(440, .06, 'triangle'); beep(660, .1, 'triangle', .08);
+  dust(px, py() + 6, 10, ['#c98a4a', '#ecb877']);
+}
+// Big fun title when a mode starts: name + how to steer
+// Helpful tips in the first minute or so (each one shows up to 3 times ever, then never again)
+const TIPS = [
+  {id: 'off', road: true, at: 8, kind: 'under', html: '<span class="arr">&#9650;</span><br>READY TO<br>GO<br>OFF-ROAD?'},
+  {id: 'edge', road: true, at: 22, kind: 'under', html: 'TAP THE<br>ROAD EDGE<br>3 TIMES TO<br>JUMP THE<br>CURB'},
+  {id: 'power', road: true, at: 36, kind: 'down', anchor: 'powLabel', html: 'CLOSE<br>CALLS FILL<br>YOUR POWER<br>BAR <span class="arr">&#9660;</span>'},
+  {id: 'hyper', road: false, at: 9, kind: 'under', html: '<span class="arr">&#9650;</span><br>SWIPE UP<br>FOR HYPER<br>SPEED'},
+  {id: 'flip', road: false, at: 20, kind: 'under', html: 'DOUBLE TAP<br>TO SIDE<br>FLIP'},
+  {id: 'chain', road: false, at: 31, kind: 'under', html: 'HIT RAMPS<br>IN A ROW<br>FOR A<br>CHAIN<br>COMBO'},
+  {id: 'back', road: false, at: 42, kind: 'under', html: 'STAY ON<br>THE ROAD<br>TO GO BACK'},
+];
+let tipSeen = {};
+try { tipSeen = JSON.parse(localStorage.getItem('overtake-tips')) || {}; } catch (e) {}
+tipSeen.off = Math.max(tipSeen.off || 0, +localStorage.getItem('overtake-offtip') || 0);
+let tipNow = null, tipT = 0, tipDone = new Set(), freeT = 0;
+function showOffTip(tip) {
+  const el = $('offTip');
+  if (!tip) { el.hidden = true; return; }
+  el.innerHTML = tip.html; el.className = tip.kind; el.hidden = false;
+  Object.assign(el.style, {top: '', right: '', left: '', bottom: ''});
+  // Fit inside the desert strip beside the road so it never covers traffic
+  const st = stage.getBoundingClientRect(), z = off ? zoom : 1;
+  const strip = (OX + CX - (CX - RL) * z) * S;              // css px from the screen edge to the road
+  const avail = Math.min(170, strip - 10), fs = Math.max(6, Math.min(10, Math.floor((avail - 10) / 10)));
+  el.style.fontSize = fs + 'px'; el.style.maxWidth = avail + 'px';
+  if (tip.kind === 'under') {                                // right side, just under the buttons
+    const b = ($('hyper').hidden ? $('dirt') : $('hyper')).getBoundingClientRect();
+    el.style.top = (b.bottom - st.top + 10) + 'px'; el.style.right = '5px';
+  } else {                                                  // left side, just above the power bar
+    const b = $(tip.anchor).getBoundingClientRect();
+    el.style.left = '5px'; el.style.bottom = (st.bottom - b.top + 8) + 'px';
+  }
+}
+function tipTick(dt) {
+  if (mode !== 'endless') return;
+  if (off && !resume) freeT += dt;
+  if (tipNow) {
+    tipT -= dt;
+    if (tipT <= 0 || tipNow.road === off || resume > 0) { tipNow = null; showOffTip(null); }
+    return;
+  }
+  if (performance.now() < cardUntil || resume > 0 || dirtIn > 0) return;
+  const clock = off ? freeT : t;
+  for (const tp of TIPS) if (tp.road === !off && !tipDone.has(tp.id) && clock > tp.at) {
+    tipDone.add(tp.id);
+    if ((tipSeen[tp.id] || 0) >= 3) continue;
+    tipSeen[tp.id] = (tipSeen[tp.id] || 0) + 1;
+    try { localStorage.setItem('overtake-tips', JSON.stringify(tipSeen)); } catch (e) {}
+    tipNow = tp; tipT = 4.5; showOffTip(tp);
+    break;
+  }
+}
+let cardUntil = 0, hintUntil = 0;
+let hintSeen = +localStorage.getItem('overtake-hints') || 0;   // the controls reminder shows automatically 3 times
+function showCard(kind) {
+  cardUntil = performance.now() + 2300; setTimeout(offUI, 2350);
+  const c = $('modeCard'), name = kind === 'freestyle' ? 'FREESTYLE' : 'OVERTAKE';
+  $('mcTitle').innerHTML = [...name].map((ch, i) => `<span style="animation-delay:${i * .07}s">${ch}</span>`).join('');
+  $('mcSub').textContent = kind === 'freestyle' ? 'DRAG TO STEER' : 'TAP TO STEER';
+  c.className = kind; void c.offsetWidth; c.className = kind + ' on';
+}
+function toggleHyper(on = !hyper) {
+  if (!off || resume > 0 || state !== 'play' || on === hyper) return;
+  hyper = on;
+  if (hyper) { pop('HYPER SPEED!'); noise(.35, .15); beep(220, .3, 'sawtooth', .06); beep(880, .25, 'triangle', .08); shake = .15; }
+  else { pop('NORMAL SPEED'); beep(440, .12, 'triangle'); }
+  offUI();
+}
+function toggleOff() {
+  if (state !== 'play' || resume > 0) return;
+  if (!off) {
+    dirtIn = 0;
+    off = true; armed = false; ramps = []; nextRamp = 10; air = 0; wipe = 0; spin = spinTo = 0;
+    tracks = []; trackGap = true; yaw = 0; roll = 0; hyper = false; lastPx = px;
+    hoops = []; pads = []; nextPad = 300; padT = 0; morph = 1;
+    tx = pl === 0 ? RL - 26 : RR + 26;           // pull off on the nearest side
+    dust(px, py(), 16, ['#c98a4a', '#ecb877', '#fff8ec']);
+    showCard('freestyle');
+    if (hintSeen < 3) {
+      hintSeen++; try { localStorage.setItem('overtake-hints', hintSeen); } catch (e) {}
+      hintUntil = cardUntil + 6000; setTimeout(offUI, 8400);
+    } else hintUntil = 0;
+    beep(330, .12, 'triangle');
+  } else if (!resume) {
+    tx = px < CX ? LANES[0] : LANES[2];        // head for the road
+    armed = true;
+  }
+  offUI();
+}
+// Back to the road: zoom in, count down, traffic frozen until GO
+const laneAt = x => clamp(Math.round((x - LANES[0]) / 16), 0, 2);
+// On the road: start the countdown. You keep offroad control, so you can still drive off to cancel.
+// Countdown progress 0..1, weighted so most of the change happens in the second half
+const resumeEase = () => resume > 0 ? (1 - resume / 2.4) ** 2.2 : 0;
+function startResume() {
+  if (air > 0 || resume > 0) return;
+  hyperWas = hyper; resume = 2.4; spin = 0; wipe = 0; hyper = false; roll = 0;
+  $('resumeOv').style.opacity = 0;                 // no sound; the overlay fades in as the countdown goes on
+  offUI();
+}
+function cancelResume() {
+  resume = 0; armed = false;                       // quietly back to freestyle, overlay fades out
+  if (hyperWas) { hyper = true; hyperWas = false; }  // hyper picks up again
+  offUI();
+}
+// Stayed on the road for the whole countdown: back to the main game
+function endResume() {
+  off = false; resume = 0; grace = 1; lastRow = null; offBoost = 1; nextRow = v * .5; hyperWas = false;
+  drag = null; keyDir = 0;
+  pl = laneAt(px); tx = LANES[pl];
+  const P = py();
+  for (const c of cars) if (c.y > P - 160 && c.y < P + 40) { c.dead = true; dust(c.x, c.y, 10, ['#c8c0b0', '#8a8290']); }
+  cars = cars.filter(c => !c.dead);
+  for (const r of ramps) dust(r.x, r.y, 8, ['#c98a4a', '#7a4a22']);
+  ramps = []; tracks = []; yaw = 0; morph = 1; hoops = []; pads = []; man = null; peek = null; padT = 0;
+  showCard('overtake'); beep(880, .15, 'triangle');
+  offUI();
+}
+function dust(x, y, n, cols) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = rnd(8, 35);
+    parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.25, .6), col: cols[i % cols.length]});
+  }
+}
+// Horizontal distance across the wrap-around field
+function wrapDist(a, b) {
+  const ww = 2 * fieldHalf(), d = Math.abs(a - b) % ww;
+  return Math.min(d, ww - d);
+}
+function wrapShift(d) { px += d; tx += d; lastPx += d; rollX0 += d; trackGap = true; if (drag) { drag.tx += d; drag.target += d; } }
+function updateOff(dt) {
+  if (resume > 0) {
+    if (px < RL - 6 || px > RR + 6) return cancelResume();   // drove off: keep offroading
+    const before = Math.ceil(resume / .8);
+    resume -= dt;
+    if (resume <= 0) return endResume();
+    const e = resumeEase();
+    if (Math.ceil(resume / .8) !== before && resume < .8) beep(500, .08, 'square', .05);   // only a tick on the last second
+    $('rnum').textContent = Math.ceil(resume / .8);
+    $('resumeOv').style.opacity = Math.min(1, e * 2.5);
+    return;
+  }
+  const P = py(), fh = fieldHalf();
+  nextRamp -= v * dt;
+  if (nextRamp <= 0) {
+    const k = Math.random(), kind = k < .12 ? 'mega' : k < .42 ? 'big' : 'small';
+    const sp = kind === 'mega' ? megaRampS : kind === 'big' ? bigRampS : rampS, left = Math.random() < .5;
+    const nearRoad = kind !== 'mega' && Math.random() < .35;   // ramps right beside the road let you jump over it
+    const x = nearRoad ? (left ? RL - 18 : RR + 18) : left ? rnd(CX - fh + 24, RL - 26) : rnd(RR + 26, CX + fh - 24);
+    const mega = kind === 'mega', h = sp.height * (mega ? 3 : 2) * RAMP_K, y = P - P / ZOFF - h;
+    const dur = mega ? 1.9 : kind === 'big' ? 1.25 : .85;
+    const mk = (yy) => ({x, y: yy, sp, h, wd: (mega ? 34 : 22) * RAMP_K, dur, peak: mega ? .95 : .6, big: kind !== 'small', used: false});
+    ramps.push(mk(y));
+    nextRamp = v * rnd(.4, .85);                // about one ramp every half second to second
+    if (!nearRoad && !mega && Math.random() < .18) {
+      // A line of 3-4 ramps spaced so you land right on the next one: chain them for a combo
+      const n = Math.random() < .4 ? 4 : 3, gap = v * dur * .78;
+      for (let i = 1; i < n; i++) ramps.push(mk(y - i * gap));
+      nextRamp += (n - 1) * gap;
+    } else if (!nearRoad && Math.random() < (mega ? .8 : kind === 'big' ? .45 : .2)) {
+      hoops.push({x, y: y - v * dur * .5, done: false});   // a ring of fire about halfway along the jump
+    }
+  }
+  nextPad -= v * dt;
+  if (nextPad <= 0) {
+    const left = Math.random() < .5;
+    pads.push({x: left ? rnd(CX - fh + 14, RL - 14) : rnd(RR + 14, CX + fh - 14), y: P - P / ZOFF - 30, used: false});
+    nextPad = v * rnd(2.5, 5);
+  }
+  // Side flip: hop sideways about two car widths while rolling over
+  if (roll > 0) {
+    roll = Math.max(0, roll - dt);
+    const k = 1 - roll / ROLL_DUR, e = 1 - (1 - k) * (1 - k);   // quick start, soft landing
+    px = tx = rollX0 + rollDir * ROLL_DIST * e;
+    if (roll === 0) { dust(px, P + 6, 12, ['#c98a4a', '#ecb877']); beep(520, .08, 'triangle'); }
+  }
+  // Lean into the turn: the truck points where it's actually heading
+  const ground = air <= 0 && roll <= 0 && wipe <= 0;
+  if (roll <= 0 && wipe <= 0) {
+    const lat = (px - lastPx) / Math.max(dt, .001);
+    const want = clamp(Math.atan2(lat, v) * 1.3, -.7, .7);
+    yaw += (want - yaw) * Math.min(1, dt * 12);
+    if (Math.abs(yaw) > .35 && Math.random() < .5) dust(px - Math.sin(yaw) * 12, P + 12, 1, ['#c98a4a', '#ecb877']);
+  }
+  lastPx = px;
+  // Tyre tracks (gap while airborne, flipping or after wrapping round)
+  if (ground) { tracks.push({x: px, y: P, a: yaw, gap: trackGap}); trackGap = false; } else trackGap = true;
+  if (hyper && Math.random() < .6) dust(px, P + 18, 1, ['#ffd23f', '#f07a2a', '#fff8ec']);
+  // Driving back onto the road starts the countdown
+  const onRoad = px > RL + 2 && px < RR - 2;
+  if (px < RL - 10 || px > RR + 10) armed = true;
+  if (armed && onRoad && air <= 0 && wipe <= 0 && roll <= 0) return startResume();
+  const onRamp = r => !r.used && wrapDist(r.x, px) < r.wd * .45 && Math.abs(r.y - P) < (r.h + 30) / 2 - 3;
+  // Coming down onto another ramp (second half of a jump) launches you again: jump chain!
+  if (air > 0 && air < airDur * .6) for (const r of ramps) if (onRamp(r)) {
+    const n = Math.floor((Math.abs(spin) + 40) / 360), sg = Math.sign(spin) || 1;
+    chainPts += (50 + 100 * n * n) * chainLv; chainLv++;
+    spin -= sg * n * 360; spinTo -= sg * n * 360;           // bank finished turns, keep any spin still going
+    r.used = true; air = airDur = r.dur; airPeak = r.peak;
+    pop(`CHAIN x${chainLv}!`); beep(520 + chainLv * 130, .12, 'triangle', .12); beep(780 + chainLv * 130, .15, 'triangle', .08);
+    dust(px, P + 6, 10, ['#ffd23f', '#fff8ec']);
+    break;
+  }
+  if (air <= 0 && wipe <= 0 && roll <= 0) {
+    for (const r of ramps) if (onRamp(r)) {
+      r.used = true; air = airDur = r.dur; airPeak = r.peak; spin = spinTo = 0; chainLv = 1; chainPts = 0;
+      beep(260, .25, 'triangle', .15); beep(520, .2, 'triangle', .08);
+      if (r.peak > .6) { pop('MEGA JUMP!'); beep(390, .3, 'triangle', .1); }
+    }
+    for (const b of pads) if (!b.used && wrapDist(b.x, px) < 12 && Math.abs(b.y - P) < 18) {
+      b.used = true; padT = 1.3; pop('BOOST!'); beep(600, .1, 'square', .06); beep(900, .15, 'square', .05);
+    }
+  }
+  if (air > 0) {
+    const st = 1000 * dt;                      // spin speed, degrees per second
+    spin = Math.abs(spinTo - spin) <= st ? spinTo : spin + Math.sign(spinTo - spin) * st;
+    air -= dt;
+    if (air <= 0) land();
+  }
+  // Back on the ground: any leftover spin settles back to straight (no more wipeouts)
+  if (air <= 0 && spin) { const st = 720 * dt; spin = Math.abs(spin) <= st ? 0 : spin - Math.sign(spin) * st; }
+  // Fire hoops: count it if you're in the air when the hoop passes you
+  for (const o of hoops) if (!o.done && o.y >= P) {
+    o.done = true;
+    if (air > 0 && wrapDist(o.x, px) < 15) {
+      stunts += 150; pop('HOOP! +150'); beep(784, .08); beep(1047, .15);
+      dust(px, P, 14, ['#ffd23f', '#f07a2a', '#fff8ec']); offUI();
+    }
+  }
+}
+function land() {
+  air = 0;
+  // Points for every full turn you finished (a little leeway); no crash for a messy landing
+  const n = Math.floor((Math.abs(spin) + 40) / 360), clean = Math.abs(spinTo - spin) <= 40;
+  const pts = 50 + 100 * n * n;
+  if (chainLv > 1) {
+    // End of a chain: every jump in it was worth (its points x its place in the chain)
+    const total = chainPts + pts * chainLv;
+    stunts += total;
+    pop(`${chainLv} JUMP CHAIN! +${total}`);
+    beep(660, .08); beep(880, .1); beep(1320, .2);
+  } else {
+    stunts += pts;
+    pop(n ? `${n * 360}${clean ? '!' : ''} +${pts}` : `NICE AIR +50`);
+    beep(660, .08); beep(990, .12);
+  }
+  chainLv = 1; chainPts = 0;
+  dust(px, py() + 6, airPeak > .6 ? 22 : 10, ['#c98a4a', '#ecb877']);
+  if (airPeak > .6) shake = .15;
+  spin = ((spin % 360) + 540) % 360 - 180;     // leftover angle, settles to straight on the ground
+  spinTo = 0; offUI();
+}
+
+// ---------- Music mode ----------
+// An original song. One number per beat: a MIDI note = tap (change lanes), 0 = rest (stay put).
+const BPM = 96, BEAT = 60 / BPM, COUNT_IN = 4;
+const MR = 115, MV = MR + TRAFFIC_SPD;        // how fast cars approach in music mode
+const PH = {
+  A:  {m: [64,67,69,0, 67,64,62,0, 64,67,72,71, 69,67,0,0],   c: [48,43,45,43]},
+  B:  {m: [69,71,72,0, 74,72,71,69, 67,69,71,0, 72,0,0,0],    c: [41,43,48,48]},
+  C:  {m: [69,72,76,0, 74,72,69,0, 65,69,72,74, 71,0,67,0],   c: [45,41,38,43]},
+  A2: {m: [64,67,69,0, 67,64,62,64, 67,69,72,74, 76,74,72,0], c: [48,43,41,48]},
+};
+const FORM = ['A', 'B', 'A', 'B', 'C', 'A2'];
+const MELODY = FORM.flatMap(k => PH[k].m), CHORDS = FORM.flatMap(k => PH[k].c);
+let song = {slots: [], score: 0, hits: 0, bestCombo: 0};
+let mBest = {score: 0, grade: '-'}, sched = null, useAudioClock = false, songStart = 0, fallbackT = 0, lat = 0;
+
+function setupSong() {
+  const T0 = COUNT_IN * BEAT, lead = 8 / (140 + .25 * MV);   // lead: time the car needs to leave its lane
+  const slots = [], free = [1];
+  let prev = 60;
+  MELODY.forEach((n, j) => {
+    let F = free[j];
+    if (n) {
+      let d = n > prev ? 1 : n < prev ? -1 : (F < 2 ? 1 : -1);
+      if (F + d < 0 || F + d > 2) d = -d;               // only 3 lanes: bounce back
+      slots.push({b: T0 + j * BEAT, note: n, dir: d, done: false});
+      F += d; prev = n;
+    }
+    free.push(F);
+  });
+  // A row of cars every beat, halfway between taps, blocking every lane except the open one
+  cars = [];
+  free.forEach((F, j) => {
+    const tr = T0 + (j - .5) * BEAT + lead;
+    for (const L of [0, 1, 2]) if (L !== F) {
+      const ci = Math.random() * COLS.length | 0;
+      cars.push({x: LANES[L], y: -99, w: 9, h: 15, sp: carS[ci], col: COLS[ci][0], lane: L, tx: LANES[L], plan: null, sig: 0, dir: 0, tr});
+    }
+  });
+  song = {slots, score: 0, hits: 0, combo: 0, bestCombo: 0, n: {PERFECT: 0, GOOD: 0, OFF: 0, MISS: 0},
+          end: T0 + MELODY.length * BEAT + 2 * BEAT, count: -1, nextEighth: 0};
+  pl = 1; px = tx = LANES[1]; v = MV;
+  useAudioClock = !!(ac && ac.state === 'running');
+  lat = ac ? (ac.outputLatency || ac.baseLatency || 0) : 0;
+  songStart = ac ? ac.currentTime + .5 : 0; fallbackT = -.5;
+  if (useAudioClock) sched = true;
+  $('combo').textContent = 0;
+}
+function stopSong() { sched = null; }
+// Song time in seconds, matched to what you hear (audio clock minus speaker delay)
+const songNow = () => useAudioClock ? ac.currentTime - songStart - lat : fallbackT;
+
+function updateMusic(dt) {
+  if (!useAudioClock) fallbackT += dt;
+  const T = songNow(), P = py();
+  v = MV;
+  const steer = (140 + v * .25) * dt;
+  px += clamp(tx - px, -steer, steer);
+  for (const c of cars) {
+    c.y = P - (c.tr - T) * MR;
+    if (Math.abs(c.y - P) < (c.h + 15) / 2 - 1 && Math.abs(c.x - px) < 8) return crash(c);
+  }
+  cars = cars.filter(c => c.y < H + 30);
+  for (const s of song.slots) if (!s.done && T > s.b + .3) { s.done = true; song.n.MISS++; song.combo = 0; $('combo').textContent = 0; }
+  // count-in: 3, 2, 1, GO
+  const k = Math.floor(T / BEAT);
+  if (k !== song.count && k >= 1 && k <= COUNT_IN) { song.count = k; pop(['', '3', '2', '1', 'GO!'][k]); }
+  if (T > song.end) finishSong();
+}
+function musicTap(d) {
+  const T = songNow();
+  let s = null;
+  for (const x of song.slots) if (!x.done && Math.abs(T - x.b) < .35 && (!s || Math.abs(T - x.b) < Math.abs(T - s.b))) s = x;
+  if (!s || s.dir !== d) { wrongNote(); song.combo = 0; $('combo').textContent = 0; pop('MISS'); return; }
+  s.done = true;
+  const e = T - s.b, ae = Math.abs(e);
+  const q = ae < .05 ? 'PERFECT' : ae < .1 ? 'GOOD' : 'OFF';
+  // early = sharp, late = flat; the further off, the more out of tune
+  playNote(s.note, q === 'PERFECT' ? 0 : (e < 0 ? 1 : -1) * (q === 'GOOD' ? 22 : 55));
+  song.n[q]++; song.hits++;
+  song.combo = q === 'OFF' ? 0 : song.combo + 1;
+  song.bestCombo = Math.max(song.bestCombo, song.combo);
+  song.score += (q === 'PERFECT' ? 100 : q === 'GOOD' ? 50 : 10) + song.combo * 5;
+  $('combo').textContent = song.combo;
+  pop(q + (song.combo > 2 ? ' x' + song.combo : ''));
+}
+function finishSong() {
+  state = 'done'; stopSong();
+  const n = song.n, total = song.slots.length;
+  const acc = (n.PERFECT + .7 * n.GOOD + .3 * n.OFF) / total;
+  const grade = acc >= .95 ? 'S' : acc >= .85 ? 'A' : acc >= .7 ? 'B' : acc >= .5 ? 'C' : 'D';
+  const isBest = song.score > mBest.score;
+  if (isBest) { mBest = {score: song.score, grade}; try { localStorage.setItem('overtake-mbest', JSON.stringify(mBest)); } catch (e) {} }
+  $('grade').textContent = grade;
+  $('mfinal').textContent = song.score;
+  $('mNewBest').hidden = !isBest;
+  $('mstats').textContent = `Perfect ${n.PERFECT}  Good ${n.GOOD}\nOff ${n.OFF}  Miss ${n.MISS}\nBest combo ${song.bestCombo}`;
+  $('mbest1').textContent = `${mBest.grade} ${mBest.score}`;
+  canRetry = performance.now() + 900;
+  $('mretry').style.visibility = 'hidden';
+  setTimeout(() => { $('mretry').style.visibility = ''; show('ovDone'); }, 400);
+}
+
+// ---------- Main update ----------
+function update(dt) {
+  let vs = 0;
+  if (menuMan) {
+    menuMan.t += dt;
+    const m = menuMan;
+    if (m.st === 'wave') { m.x = (RL - 2) / 2; m.y = H - 27; }
+    else if (m.st === 'startle') {                 // little surprised hop first
+      m.y = m.y0 - 4 * Math.sin(Math.PI * Math.min(1, m.t / .28));
+      if (m.t >= .32) { m.st = 'run'; m.t = 0; m.y = m.y0; dust(m.x, m.y0 + 5, 6, ['#c98a4a', '#ecb877']); }
+    } else {                                       // then speeds up into a bouncy sprint across the road
+      m.sp = Math.min(62, m.sp + 120 * dt);
+      m.x += m.sp * dt; m.y0 -= m.sp * .22 * dt;
+      m.ph += m.sp * dt * .55;                     // stride follows speed, so the legs never look like they're sliding
+      m.y = m.y0 - Math.abs(Math.sin(m.ph)) * 1.6;
+      if ((m.puff -= dt) <= 0) { m.puff = .14; dust(m.x, m.y0 + 5, 2, ['#c98a4a', '#ecb877', '#8a8290']); }
+      if (m.x > W + OX + 16) menuMan = null;
+    }
+  }
+  if (state === 'title') vs = 45;
+  if (state === 'play' && mode === 'music') { updateMusic(dt); vs = MV; }
+  else if (state === 'play') {
+    if (!off) t += dt;                              // offroad: speed, score and power are frozen
+    tipTick(dt);
+    const vb = Math.min(VMAX, V0 + ACC * t);       // normal speed for this moment
+    if (power > 0 && !off) {
+      const before = power;
+      power -= dt;
+      if (before > SLOW_AT && power <= SLOW_AT) { pop('SLOWING DOWN'); beep(520, .15, 'triangle'); }
+      if (power <= 0) { power = 0; pop('POWER DOWN'); stopMusic(); beep(300, .2, 'triangle'); }
+      if (Math.ceil(before / PDUR * NEED) !== Math.ceil(power / PDUR * NEED) || (before >= WARN_AT && power < WARN_AT)) drawMeter();
+    }
+    const target = power > SLOW_AT ? BOOST : 1;      // boost ends before invincibility does
+    boost += (target - boost) * Math.min(1, dt * 5);
+    if (Math.abs(boost - target) < .005) boost = target;
+    v = vb * boost;
+    // Offroad goes faster (no traffic to worry about); eases back to road speed during the countdown
+    // Offroad blend: morph eases toward 0 (truck) while offroad, and toward 1 (car) over the countdown
+    if (off) {
+      if (resume > 0) morph = Math.max(morph, resumeEase());   // follows the countdown exactly, so GO lands at full road speed
+      else morph += (0 - morph) * Math.min(1, dt * 2.5);
+      if (!resume && morph < .005) morph = 0;
+    } else morph = 1;
+    hyperK += ((off && hyper ? HYPER_X : 1) - hyperK) * Math.min(1, dt * 2.5);
+    padT = Math.max(0, padT - dt);
+    padK += ((padT > 0 ? 1.6 : 1) - padK) * Math.min(1, dt * 4);
+    const offFull = Math.min(OFF_SPD, Math.max(1, OFF_MAX / v)) * hyperK * padK;
+    offBoost = off ? offFull + (1 - offFull) * morph : 1;
+    v *= offBoost;
+    vs = v;
+    if (dirtIn > 0 && !off) {
+      const before = Math.ceil(dirtIn / .8);
+      dirtIn -= dt;
+      if (dirtIn <= 0) { dirtIn = 0; toggleOff(); }
+      else {
+        if (Math.ceil(dirtIn / .8) !== before) beep(400, .08, 'square', .06);
+        $('dnum').textContent = Math.ceil(dirtIn / .8);
+      }
+    }
+    if (!off) dist += v * dt;
+    if (off && (wipe > 0 || roll > 0)) tx = px;                  // no steering while tumbling
+    if (off && keyDir && air <= 0) tx += keyDir * 120 * dt;
+    if (off && drag && (roll > 0 || wipe > 0)) drag.target = px;   // pick steering up from wherever the flip lands you
+    if (off && drag && drag.moved && !drag.swiped && roll <= 0 && wipe <= 0) steerHold(dt);
+    const steer = (off ? 420 + v * .3 : 140 + v * .25) * dt;
+    px += clamp(tx - px, -steer, steer);
+    // Offroad: leave one side of the screen, come back on the other
+    if (zoomed()) { const fh = fieldHalf(); if (px < CX - fh) wrapShift(2 * fh); else if (px >= CX + fh) wrapShift(-2 * fh); }
+    if (!off) {                                    // no new traffic while offroad
+      nextRow -= v * dt;
+      if (nextRow <= 0) { spawnRow(); nextRow = 42 + v * .12 + rnd(0, 22); }
+    }
+    if (!resume) updateCars(dt);                  // traffic frozen during the countdown
+    if (grace > 0) {
+      grace -= dt;
+      // never let the merge protection run out while a car is overlapping you
+      if (grace <= 0 && cars.some(c => Math.abs(c.x - px) < 9 && Math.abs(c.y - py()) < (c.h + 15) / 2 + 2)) grace = .05;
+    }
+    if (off) updateOff(dt);
+    const step = Math.floor(mphOf(vb) / 25);
+    if (step > lastMphStep && state === 'play') { lastMphStep = step; pop('SPEED UP!'); beep(660, .1, 'triangle'); }
+  }
+  if (state === 'over' || state === 'play' || state === 'done' || state === 'title') {
+    for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .96; p.vy *= .96; p.life -= dt; }
+    parts = parts.filter(p => p.life > 0);
+    shake = Math.max(0, shake - dt); flash = Math.max(0, flash - dt);
+  }
+  if (off) zoom = ZOFF + (1 - ZOFF) * morph;     // zoom follows the truck/car blend
+  else { zoom += (1 - zoom) * Math.min(1, dt * 4); if (Math.abs(zoom - 1) < .005) zoom = 1; }
+  for (const r of ramps) r.y += vs * dt;
+  for (const m of tracks) m.y += vs * dt;
+  for (const o of hoops) o.y += vs * dt;
+  for (const b of pads) b.y += vs * dt;
+  updateMan(dt, vs);
+  const Pb = py() + (H - py()) / ZOFF;          // bottom of the zoomed-out view
+  ramps = ramps.filter(r => r.y < Pb + 30);
+  if (tracks.length && tracks[0].y > Pb + 30) tracks = tracks.filter(m => m.y < Pb + 30);
+  hoops = hoops.filter(o => o.y < Pb + 30); pads = pads.filter(b => b.y < Pb + 40);
+  scroll += vs * dt;
+  nextDeco -= vs * dt;
+  if (nextDeco <= 0) {
+    const left = Math.random() < .5, fh = fieldHalf();
+    deco.push({x: left ? rnd(CX - fh, RL - 7) : rnd(RR + 3, CX + fh), y: py() - py() / ZOFF - 10, s: decoS[Math.random() * decoS.length | 0]});
+    nextDeco = rnd(6, 18);
+  }
+  for (const d of deco) d.y += vs * dt;
+  deco = deco.filter(d => d.y < Pb + 10);
+  engine();
+  musicTick();
+  songTick();
+}
+
+// ---------- Drawing ----------
+function drawPlayer(x) {
+  const P = py();
+  const X = Math.round(x - 4.5), Y = Math.round(P - 7.5);
+  if (power > 0 && state === 'play' && !off) {
+    // rainbow exhaust trail
+    const tc = ['#e83b3b', '#f07a2a', '#ffd23f', '#4fa548', '#2f7fd6', '#8a5cc7'], k = performance.now() / 60 | 0;
+    for (let i = 0; i < 6; i++) { g.fillStyle = tc[(i + k) % 6]; g.fillRect(X + 2, Y + 15 + i * 2, 1, 2); g.fillRect(X + 6, Y + 15 + i * 2, 1, 2); }
+  }
+  const blinkFast = (performance.now() / 90 | 0) % 2 === 0;
+  const gold = power > 0 && (power >= WARN_AT || blinkFast);
+  if (grace > 0 && !blinkFast) return;            // blinking while merging back onto the road
+  if (!off && !air && !spin) { g.drawImage(gold ? goldS : meS, X, Y); return; }
+  // Offroad: the truck shrinks and fades into the road car as morph goes 0 -> 1
+  const truckA = off ? clamp((.85 - morph) / .35, 0, 1) : 0, base = off ? TS - (TS - 1) * morph : 1;
+  const rk = off && roll > 0 ? 1 - (1 - (1 - roll / ROLL_DUR)) ** 2 : 0;   // side flip progress (eased)
+  const lift = 1 + .35 * Math.sin(Math.PI * rk);
+  const air1 = (air > 0 ? 1 + airPeak * Math.sin(Math.PI * (1 - air / airDur)) : 1) * lift, sc = air1 * base;
+  const w = truckA > 0 ? truckMe.width : meS.width, h = truckA > 0 ? truckMe.height : meS.height;
+  if (off || air1 > 1) {   // ground shadow: the higher the truck, the smaller, fainter and further offset it gets
+    const hgt = clamp((air1 - 1) / 1, 0, 1), k = 1 - .4 * hgt;
+    const sw = (w / 2 + .5) * base * k, sh = (h / 2 - .5) * base * k;
+    const sx = x + hgt * 9 * base, sy = P + 1.5 * base + hgt * 20 * base;
+    g.fillStyle = `rgba(40,20,10,${(.55 - .25 * hgt).toFixed(3)})`;
+    g.beginPath(); g.ellipse(sx, sy, sw, sh, off ? yaw * (1 - morph) : 0, 0, Math.PI * 2); g.fill();
+  }
+  g.save();
+  g.translate(x, P - (air1 - 1) * 10 * base);
+  g.rotate(spin * Math.PI / 180 + (off ? yaw * (1 - morph) : 0));
+  g.scale(sc, sc);
+  if (off && hyper && air <= 0 && truckA > .5) {   // hyper flames from the back
+    const f = performance.now() / 50 | 0, hh = truckMe.height;
+    g.fillStyle = f % 2 ? '#ffd23f' : '#f07a2a';
+    g.fillRect(-5, hh / 2 - 1, 3, 4 + f % 3); g.fillRect(2, hh / 2 - 1, 3, 4 + (f + 1) % 3);
+    g.fillStyle = '#fff8ec'; g.fillRect(-4, hh / 2 - 1, 1, 2); g.fillRect(3, hh / 2 - 1, 1, 2);
+  }
+  if (rk) drawRoll(-rollDir * rk * 2 * Math.PI, truckMe.width, truckMe.height);
+  else {
+    if (truckA < 1) { g.globalAlpha = 1 - truckA; g.drawImage(meS, -meS.width / 2, -meS.height / 2); }
+    if (truckA > 0) { g.globalAlpha = truckA; g.drawImage(truckMe, -truckMe.width / 2, -truckMe.height / 2); }
+    g.globalAlpha = 1;
+  }
+  g.restore();
+}
+
+// Fire hoop seen from above at a slant: back half drawn under the truck, front half over it
+function drawHoop(o, back) {
+  const f = performance.now() / 80 | 0, x = o.x, y = o.y;
+  if (back) { g.fillStyle = '#3a2412'; g.fillRect(x - 18, y - 2, 2, 12); g.fillRect(x + 16, y - 2, 2, 12); }   // posts
+  const arc = () => { g.beginPath(); g.ellipse(x, y, 17, 7, 0, back ? Math.PI : 0, back ? 2 * Math.PI : Math.PI); g.stroke(); };
+  g.lineWidth = 6; g.strokeStyle = f % 2 ? '#d64545' : '#f07a2a'; arc();
+  g.lineWidth = 3; g.strokeStyle = f % 2 ? '#ffd23f' : '#fff1a8'; arc();
+}
+// Boost pad: dark plate with moving gold arrows
+function drawPad(b) {
+  const x = Math.round(b.x - 8), y = Math.round(b.y - 12), k = (performance.now() / 120 | 0) % 3;
+  g.fillStyle = b.used ? '#5a4a3a' : '#2a2430'; g.fillRect(x, y, 16, 24);
+  for (let i = 0; i < 3; i++) {
+    g.fillStyle = i === k ? '#fff8ec' : '#ffd23f';
+    const yy = y + 16 - i * 7;
+    for (let j = 0; j < 4; j++) { g.fillRect(x + 4 + j, yy - j, 1, 2); g.fillRect(x + 11 - j, yy - j, 1, 2); }
+  }
+}
+
+// ---------- The stick man (rare) ----------
+// The stick man's scream: a short recorded clip (trimmed from a Pixabay sound effect, about 1.4 s),
+// stored right in this file. If it can't be decoded, the synthesized scream below is used instead.
+const SCREAM_MP3 = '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R9P3fRt/xzJiziqqAHAABxxtshWTNHQ1Yu1cCZKAChWJBg1KiElxMyhkys9ChkoGWfU6+ymS+2AsEyYJoLCgDOPTIhWABZaByi7jUWS7p9iOtPivZt3bNCfpsXWGSUvUrruwKiaEpREjJILUGpH/+1LE4oEKWI8/p5hRAWoZ5emHlbA+KMngkEYxWKlrTKZMnPFRikQRFDogEcmpnz1p9azSNbBG7DSgRJLIVRRAmY4kGlEspJLMVEkk0xVUlv7f/92SymSyk0UzeVmJjv9jX///5VW7////7O/+1UxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7UsTpgQuUzScsJLSBX5MjxJyhaFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxO0BCihlKUG9KEGjjSBAx7ERVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
+let screamBuf = null;
+function loadScream() {
+  try {
+    const bin = atob(SCREAM_MP3), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    ac.decodeAudioData(bytes.buffer, b => { screamBuf = b; }, () => {});
+  } catch (e) {}
+}
+function playScream(tries = 0) {
+  if (!ac || muted) return;
+  if (!screamBuf) return tries < 8 ? setTimeout(() => playScream(tries + 1), 60) : scream();   // give the clip a moment to load
+  const s = ac.createBufferSource(), gn = ac.createGain();
+  s.buffer = screamBuf; gn.gain.value = .75; s.connect(gn); gn.connect(master); s.start();
+}
+// A synthesized "AAAAH!": a buzzy voice source shaped by vowel filters (like a throat and mouth),
+// with a rising-then-falling pitch, a shaky vibrato, a voice crack, and some breathy rasp.
+function scream(ctx = ac, out = master) {
+  if (!ctx || (ctx === ac && muted)) return;
+  const t0 = ctx.currentTime + .01, T = 1.5;
+  // Pitch: quick rise, a crack upward, wobbly hold, then falling off as he runs out of breath
+  const pitch = (o, k) => {
+    const f = o.frequency;
+    f.setValueAtTime(380 * k, t0); f.exponentialRampToValueAtTime(760 * k, t0 + .12);
+    f.setValueAtTime(760 * k, t0 + .35); f.exponentialRampToValueAtTime(980 * k, t0 + .4);   // voice crack
+    f.exponentialRampToValueAtTime(880 * k, t0 + .9); f.exponentialRampToValueAtTime(520 * k, t0 + T);
+  };
+  const v1 = ctx.createOscillator(), v2 = ctx.createOscillator();
+  v1.type = 'sawtooth'; v2.type = 'sawtooth'; pitch(v1, 1); pitch(v2, 1.012);   // two slightly apart = rougher voice
+  // Shaky vibrato plus a faster jitter
+  const vib = ctx.createOscillator(), vibG = ctx.createGain(), jit = ctx.createOscillator(), jitG = ctx.createGain();
+  vib.frequency.value = 7; vibG.gain.value = 28; jit.type = 'square'; jit.frequency.value = 23; jitG.gain.value = 9;
+  vib.connect(vibG); jit.connect(jitG);
+  for (const o of [v1, v2]) { vibG.connect(o.frequency); jitG.connect(o.frequency); }
+  const src = ctx.createGain(); src.gain.value = .5; v1.connect(src); v2.connect(src);
+  // Breathy rasp
+  const len = ctx.sampleRate * T | 0, nb = ctx.createBuffer(1, len, ctx.sampleRate), ch = nb.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+  const ns = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain();
+  ns.buffer = nb; nf.type = 'bandpass'; nf.frequency.value = 2200; nf.Q.value = 1.2; ng.gain.value = .35;
+  ns.connect(nf); nf.connect(ng); ng.connect(src);
+  // Vowel "AH": three resonances of the mouth, opening wider as he screams
+  const mix = ctx.createGain(), dist = ctx.createWaveShaper(), env = ctx.createGain();
+  for (const [f, q, g2] of [[850, 7, 1], [1250, 9, .7], [2700, 11, .35]]) {
+    const bp = ctx.createBiquadFilter(), bg = ctx.createGain();
+    bp.type = 'bandpass'; bp.frequency.setValueAtTime(f * .8, t0); bp.frequency.linearRampToValueAtTime(f, t0 + .2); bp.Q.value = q;
+    bg.gain.value = g2 * 3; src.connect(bp); bp.connect(bg); bg.connect(mix);
+  }
+  const curve = new Float32Array(256);
+  for (let i = 0; i < 256; i++) { const x = i / 128 - 1; curve[i] = Math.tanh(x * 2.5); }
+  dist.curve = curve;
+  env.gain.setValueAtTime(.0001, t0); env.gain.exponentialRampToValueAtTime(.16, t0 + .06);
+  env.gain.setValueAtTime(.16, t0 + .9); env.gain.exponentialRampToValueAtTime(.001, t0 + T);
+  mix.connect(dist); dist.connect(env); env.connect(out);
+  for (const o of [v1, v2, vib, jit, ns]) { o.start(t0); o.stop(t0 + T + .05); }
+}
+function updateMan(dt, vs) {
+  if (state !== 'play') return;
+  if (off && !resume && !man) {
+    manTimer -= dt;
+    if (manTimer <= 0) { manTimer = rnd(MAN_MIN, MAN_MAX); if (manIntro === 1) saveIntro(2); man = {x: px, y: py() - py() / ZOFF - 20, st: 'stand', dir: 1, spd: 70, t: 0}; }
+  }
+  const introPeek = manIntro === 0 && mode === 'endless';   // a first-timer's peek can happen on the road too
+  if ((off || introPeek) && !resume && !man && !peek) {
+    peekTimer -= dt;
+    if (peekTimer <= 0) {
+      peekTimer = rnd(MAN_MIN, MAN_MAX); peek = {st: 'peek', side: Math.random() < .5 ? -1 : 1, y: rnd(.25, .6) * H, t: 0};
+      if (manIntro === 0) { saveIntro(1); manTimer = rnd(30, 180); }
+    }
+  }
+  if (peek) { peek.t += dt; peek.look = -peek.side; if (peek.t > 1.4 || resume) peek = null; }
+  if (!man) return;
+  const m = man, P = py();
+  m.y += vs * dt; m.t += dt;
+  if (m.st === 'stand' && P - m.y < (hyper ? 230 : 170)) {
+    m.st = 'run'; m.dir = m.x > px ? 1 : m.x < px ? -1 : (Math.random() < .5 ? -1 : 1); m.t = 0; playScream();
+  }
+  if (m.st === 'run') {
+    const close = wrapDist(m.x, px) < 22 && Math.abs(m.y - P) < 40;
+    m.x += m.dir * (close ? 150 : m.spd) * dt;
+    if (off && hyper && air <= 0 && roll <= 0 && wrapDist(m.x, px) < 15 && Math.abs(m.y - P) < 22) {
+      m.st = 'flat'; m.t = 0; pop('SQUISH!'); noise(.15, .2); beep(110, .15, 'square', .08); shake = .1;
+    }
+  }
+  const fh = fieldHalf();
+  if (m.y > P + (H - P) / ZOFF + 30 || m.x < CX - fh - 20 || m.x > CX + fh + 20) man = null;
+}
+// Drawn at double size, in plain lines like a doodle
+function drawMan(m = man, k = 3, x = m.x, y = m.y, halo = false) {
+  const L = (a, b, c, d) => {
+    g.beginPath(); g.moveTo(x + a * k, y + b * k); g.lineTo(x + c * k, y + d * k); g.stroke();
+  };
+  g.strokeStyle = halo ? '#fff8ec' : '#1b1a22'; g.lineWidth = 2.2 * k / 3 + (halo ? 1.3 : 0); g.lineCap = 'round';
+  if (m.st === 'flat') {
+    // face down, arms and legs splayed, seen from above
+    L(0, -4, 0, 4); L(0, -2, -4, -4); L(0, -2, 4, -4); L(0, 4, -3, 8); L(0, 4, 3, 8);
+    g.fillStyle = '#1b1a22'; g.beginPath(); g.arc(x, y - 6 * k, 2.2 * k, 0, 2 * Math.PI); g.fill();
+    return;
+  }
+  const run = m.st === 'run' || m.st === 'startle', s = m.st === 'run' ? Math.sin(m.ph ?? m.t * 22) : 0, lean = m.st === 'run' ? m.dir * 1 : 0;
+  g.fillStyle = '#fff8ec'; g.beginPath(); g.arc(x + lean * k, y - 9 * k, 2.2 * k, 0, 2 * Math.PI); g.fill(); g.stroke();
+  g.fillStyle = '#1b1a22';
+  if (run) g.fillRect(x + lean * k - k / 3, y - 9 * k, 2 * k / 3, 2.5 * k / 3);         // screaming mouth
+  else if (m.st !== 'stand') {                                                           // eyes (menu + peek)
+    const lk = (m.look || 0) * .8, e = Math.max(.7, k * .4);
+    g.fillRect(x + (lk - .8) * k - e / 2, y - 9.6 * k, e, e); g.fillRect(x + (lk + .8) * k - e / 2, y - 9.6 * k, e, e);
+  }
+  L(lean, -7, 0, -1);                                                                     // body
+  if (run) { L(lean * .6, -5, -3 + s, -11); L(lean * .6, -5, 3 + s, -11); }              // hands in the air
+  else if (m.st === 'wave') { const w = Math.sin(m.t * 9) * 1.3; L(0, -5, -3, -2); L(0, -5, 3 + w, -10); }   // waving
+  else if (m.st === 'peek') { L(0, -5, 3.5 * m.look, -6.5); L(0, -5, 3.5 * m.look, -4); }   // hands gripping the edge
+  else { L(0, -5, -3, -2); L(0, -5, 3, -2); }
+  L(0, -1, -2 - s * 2, 4); L(0, -1, 2 + s * 2, 4);                                         // legs
+  if ((m.st === 'startle' || (run && m.t < 1.6)) && !halo) {
+    const say = m.say || 'AAAH!';
+    g.font = `${9 * k / 3}px "Press Start 2P", monospace`; g.textAlign = 'center';
+    const tx = m === menuMan ? Math.max(x, -OX + g.measureText(say).width / 2 + 1) : x;   // keep the menu shout on screen
+    g.fillStyle = '#1b1a22'; g.fillText(say, tx + k / 3, y - 15 * k + k / 3);
+    g.fillStyle = '#fff8ec'; g.fillText(say, tx, y - 15 * k);
+  }
+}
+
+// Side flip in fake 3D: the truck is a box rolling around its long axis.
+// Draw whichever faces point at the camera: roof, underside, and the left/right sides.
+function drawRoll(th, w, h) {
+  const a = w / 2, b = truckSide.width / 2, c = Math.cos(th), s = Math.sin(th);
+  const face = (img, cx, wd, mirror, shade) => {
+    if (wd < .5) return;
+    g.save(); g.translate(cx, 0); if (mirror) g.scale(-1, 1);
+    g.drawImage(img, -wd / 2, -h / 2, wd, h);
+    g.restore();
+  };
+  if (c > 0) face(truckMe, -b * s, 2 * a * c, false, 0);
+  if (c < 0) face(truckUnder, b * s, -2 * a * c, false, 0);
+  if (s > 0) face(truckSide, a * c, 2 * b * s, false, .15 + .25 * (1 - s));
+  if (s < 0) face(truckSide, -a * c, -2 * b * s, true, .15 + .25 * (1 + s));
+}
+
+function draw() {
+  g.setTransform(RES, 0, 0, RES, 0, 0);
+  g.save();
+  g.translate(OX, 0);
+  if (shake > 0) g.translate(Math.round(rnd(-2, 2)), Math.round(rnd(-2, 2)));
+  // Zoom around the road centre at the car's height
+  const P = py();
+  g.translate(CX, P); g.scale(zoom, zoom); g.translate(-CX, -P);
+  const hv = (CX + OX) / zoom, xl = CX - hv, xr = CX + hv, yt = P - P / zoom, yb = P + (H - P) / zoom;
+  const so = Math.floor(scroll);
+  const from = step => Math.floor((yt - so % step) / step) * step + so % step;   // first row of a repeating pattern
+  for (let y = from(64); y < yb; y += 64) for (let x = Math.floor(xl / W) * W; x < xr; x += W) g.drawImage(sand, x, y);
+  for (const d of deco) g.drawImage(d.s, Math.round(d.x), Math.round(d.y));
+  for (const b of pads) drawPad(b);
+  for (const r of ramps) g.drawImage(r.sp, Math.round(r.x - r.wd / 2), Math.round(r.y - r.h / 2), r.wd, r.h);
+
+  // Road
+  g.fillStyle = '#3b3946'; g.fillRect(RL, yt, RR - RL, yb - yt);
+  for (let y = from(8); y < yb; y += 8) {
+    g.fillStyle = '#d64545'; g.fillRect(RL - 2, y, 2, 4); g.fillRect(RR, y, 2, 4);
+    g.fillStyle = '#f2efe6'; g.fillRect(RL - 2, y + 4, 2, 4); g.fillRect(RR, y + 4, 2, 4);
+  }
+  g.fillStyle = '#f2c230'; g.fillRect(RL + 1, yt, 1, yb - yt);
+  g.fillStyle = '#f2efe6'; g.fillRect(RR - 2, yt, 1, yb - yt);
+  for (let y = from(16); y < yb; y += 16) for (const x of [40, 56]) g.fillRect(x, y, 1, 8);
+
+  // Tyre tracks: two lines from the rear tyres
+  if (tracks.length > 1) {
+    g.strokeStyle = 'rgba(110,60,25,.32)'; g.lineWidth = 5; g.beginPath();
+    const k2 = TS / 2;
+    for (const side of [-12 * k2, 12 * k2]) {
+      for (let i = 1; i < tracks.length; i++) {
+        const a = tracks[i - 1], b = tracks[i];
+        if (b.gap) continue;
+        g.moveTo(a.x + Math.cos(a.a) * side - Math.sin(a.a) * 12 * k2, a.y + Math.sin(a.a) * side + Math.cos(a.a) * 12 * k2);
+        g.lineTo(b.x + Math.cos(b.a) * side - Math.sin(b.a) * 12 * k2, b.y + Math.sin(b.a) * side + Math.cos(b.a) * 12 * k2);
+      }
+    }
+    g.stroke();
+  }
+  for (const o of hoops) drawHoop(o, true);        // back half of each hoop, under the truck
+  if (man) drawMan(man);
+  // Hyper speed: streaks across the whole view
+  if (off && hyper && state === 'play') {
+    g.fillStyle = 'rgba(255,248,236,.6)';
+    for (let i = 0; i < 14; i++) g.fillRect(rnd(xl, xr) | 0, rnd(yt, yb) | 0, 1, rnd(20, 50) | 0);
+  }
+  // Speed streaks on the sand when going fast
+  if (state === 'play' && v > 180 && !off) {
+    g.fillStyle = 'rgba(255,248,236,.55)';
+    const n = Math.floor((v - 180) / 30) + 1;
+    for (let i = 0; i < n; i++) {
+      const x = Math.random() < .5 ? rnd(1 - OX, 21) : rnd(75, 95 + OX);
+      g.fillRect(x | 0, rnd(0, H) | 0, 1, rnd(6, 14) | 0);
+    }
+  }
+
+  // Traffic
+  const blinkOn = (performance.now() / 150 | 0) % 2 === 0;
+  for (const c of cars) {
+    const x = Math.round(c.x - c.w / 2), y = Math.round(c.y - c.h / 2);
+    g.drawImage(c.sp, x, y);
+    if (c.dir && blinkOn) {
+      g.fillStyle = '#ffb21a';
+      const bx = c.dir < 0 ? x : x + c.w - 1;
+      g.fillRect(bx, y + 1, 1, 2); g.fillRect(bx, y + c.h - 3, 1, 2);
+    }
+  }
+
+  // Player (hidden after crash so the explosion takes over)
+  if (state !== 'over' || parts.length === 0 || parts.length > 25) {
+    drawPlayer(px);
+    // Doodle-Jump style: near an edge, the part that's off-screen shows on the other side
+    if (zoomed()) { const fh = fieldHalf(); if (px > CX + fh - 16) drawPlayer(px - 2 * fh); if (px < CX - fh + 16) drawPlayer(px + 2 * fh); }
+  }
+  for (const o of hoops) drawHoop(o, false);       // front half of each hoop goes over the truck
+  for (const p of parts) { g.fillStyle = p.col; g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+  g.restore();
+  if (menuMan) { g.save(); g.translate(OX, 0); drawMan(menuMan, 1.35, menuMan.x, menuMan.y, true); drawMan(menuMan, 1.35); g.restore(); }   // light outline so he shows on the dark road
+  if (peek) {
+    const p = peek.t < .25 ? peek.t / .25 : peek.t < 1.05 ? 1 : Math.max(0, 1 - (peek.t - 1.05) / .3), e = 1 - (1 - p) ** 2;
+    g.save(); g.translate((peek.side < 0 ? 0 : WT) + peek.side * (9 - e * 11), peek.y); g.rotate(-peek.side * .3);
+    drawMan(peek, 1.5, 0, 0); g.restore();
+  }
+  if (flash > 0) { g.fillStyle = 'rgba(255,248,236,.7)'; g.fillRect(0, 0, WT, H); }
+
+  $('score').textContent = score();
+  if (off) $('stunts').textContent = stunts;
+  $('mph').textContent = state === 'title' ? 0 : mph();
+}
+
+// ---------- Sound (made in code, no files) ----------
+let ac = null, master, eng, engG;
+function audio() {
+  if (ac) { ac.resume?.(); return; }
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = muted ? 0 : .5; master.connect(ac.destination);
+    eng = ac.createOscillator(); eng.type = 'sawtooth';
+    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500;
+    engG = ac.createGain(); engG.gain.value = 0;
+    eng.connect(f); f.connect(engG); engG.connect(master); eng.start();
+    loadScream();
+  } catch (e) { ac = null; }
+}
+function engine() {
+  if (!ac) return;
+  const now = ac.currentTime;
+  eng.frequency.setTargetAtTime(45 + v * .3, now, .1);
+  engG.gain.setTargetAtTime(state === 'play' && mode !== 'music' ? (mus ? .025 : .06) : 0, now, .08);
+}
+function beep(f, d, type = 'square', vol = .12) {
+  if (!ac) return;
+  const o = ac.createOscillator(), gn = ac.createGain(), now = ac.currentTime;
+  o.type = type; o.frequency.value = f;
+  gn.gain.setValueAtTime(vol, now); gn.gain.exponentialRampToValueAtTime(.001, now + d);
+  o.connect(gn); gn.connect(master); o.start(now); o.stop(now + d);
+}
+function noise(d, vol) {
+  if (!ac) return;
+  const len = ac.sampleRate * d | 0, buf = ac.createBuffer(1, len, ac.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
+  const s = ac.createBufferSource(), gn = ac.createGain();
+  gn.gain.value = vol; s.buffer = buf; s.connect(gn); gn.connect(master); s.start();
+}
+// Invincibility song: an original 2-bar chiptune loop (MIDI note numbers)
+const MEL = [72,76,79,84, 81,79,76,79, 77,81,84,89, 88,84,79,76,
+             74,77,81,86, 84,81,77,81, 79,83,86,91, 89,86,83,79];
+const BAS = [48,48,55,55, 53,53,55,55, 50,50,57,57, 55,55,59,59];
+let mus = null;
+const mtof = m => 440 * 2 ** ((m - 69) / 12);
+function note(f, at, d, type, vol) {
+  const o = ac.createOscillator(), gn = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  gn.gain.setValueAtTime(vol, at); gn.gain.exponentialRampToValueAtTime(.001, at + d);
+  o.connect(gn); gn.connect(master); o.start(at); o.stop(at + d + .02);
+}
+function startMusic() { if (ac) mus = {next: ac.currentTime + .05, step: 0}; }
+function stopMusic() { mus = null; }
+function musicTick() {
+  if (!ac || !mus) return;
+  if (state !== 'play' || off) { mus.next = ac.currentTime + .05; return; }
+  const sixteenth = 60 / (power < WARN_AT ? 200 : 168) / 4;   // speeds up as it runs out
+  while (mus.next < ac.currentTime + .12) {
+    const i = mus.step % 32;
+    note(mtof(MEL[i]), mus.next, sixteenth * .9, 'square', .05);
+    if (i % 2 === 0) note(mtof(BAS[i / 2]), mus.next, sixteenth * 1.8, 'triangle', .14);
+    if (i % 4 === 2) note(4000, mus.next, .03, 'square', .015);
+    mus.next += sixteenth; mus.step++;
+  }
+}
+let noiseBuf = null;
+function noiseSrc() {
+  if (!noiseBuf) {
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate);
+    const ch = noiseBuf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  }
+  const s = ac.createBufferSource(); s.buffer = noiseBuf; return s;
+}
+function hit(at, {freq = 0, to = 0, type = 'sine', vol = .3, dur = .15, hp = 0}) {
+  const gn = ac.createGain();
+  gn.gain.setValueAtTime(vol, at); gn.gain.exponentialRampToValueAtTime(.001, at + dur);
+  let src;
+  if (freq) { src = ac.createOscillator(); src.type = type; src.frequency.setValueAtTime(freq, at); if (to) src.frequency.exponentialRampToValueAtTime(to, at + dur); }
+  else src = noiseSrc();
+  let node = src;
+  if (hp) { const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; src.connect(f); node = f; }
+  node.connect(gn); gn.connect(master); src.start(at); src.stop(at + dur + .02);
+}
+// Backing track: drums + bass, scheduled slightly ahead on the audio clock
+function songTick() {
+  if (!sched || !ac || mode !== 'music' || state !== 'play') return;
+  const total = (COUNT_IN + MELODY.length + 2) * 2;
+  while (song.nextEighth < total && songStart + song.nextEighth * BEAT / 2 < ac.currentTime + .15) {
+    const i = song.nextEighth++, at = songStart + i * BEAT / 2, beat = i / 2 | 0, onBeat = i % 2 === 0;
+    if (beat < COUNT_IN) { if (onBeat) hit(at, {freq: beat ? 1200 : 1600, type: 'square', vol: .08, dur: .05}); continue; }
+    const j = beat - COUNT_IN, inBar = j % 4;
+    hit(at, {vol: onBeat ? .06 : .035, dur: .04, hp: 7000});                       // hi-hat
+    if (j >= MELODY.length) { if (onBeat && inBar === 0) hit(at, {freq: 110, to: 40, vol: .5, dur: .4}); continue; }
+    if (onBeat && (inBar === 0 || inBar === 2)) hit(at, {freq: 120, to: 45, vol: .5, dur: .18});   // kick
+    if (onBeat && (inBar === 1 || inBar === 3)) hit(at, {vol: .22, dur: .13, hp: 1500});            // snare
+    const root = CHORDS[j / 4 | 0];
+    hit(at, {freq: mtof(onBeat ? root : root + 12), type: 'triangle', vol: .16, dur: BEAT / 2 * .9});  // bass
+  }
+}
+function playNote(m, cents) {
+  if (!ac) return;
+  const now = ac.currentTime;
+  for (const [type, mult, vol] of [['square', 1, .07], ['triangle', 2, .05]]) {
+    const o = ac.createOscillator(), gn = ac.createGain();
+    o.type = type; o.frequency.value = mtof(m) * mult; o.detune.value = cents;
+    gn.gain.setValueAtTime(vol, now); gn.gain.exponentialRampToValueAtTime(.001, now + .4);
+    o.connect(gn); gn.connect(master); o.start(now); o.stop(now + .42);
+  }
+}
+function wrongNote() { if (ac) hit(ac.currentTime, {freq: 92, type: 'sawtooth', vol: .12, dur: .25}); }
+function crashSnd() {
+  if (!ac) return;
+  const len = ac.sampleRate * .7, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
+  const s = ac.createBufferSource(), gn = ac.createGain();
+  gn.gain.value = .5; s.buffer = buf; s.connect(gn); gn.connect(master); s.start();
+  beep(120, .5, 'square', .15);
+}
+function setMuted(m) {
+  muted = m;
+  $('snd').setAttribute('aria-pressed', m);
+  $('snd').setAttribute('aria-label', m ? 'Turn sound on' : 'Mute sound');
+  if (ac) master.gain.value = m ? 0 : .5;
+  try { localStorage.setItem('overtake-muted', m ? '1' : ''); } catch (e) {}
+}
+
+// ---------- Controls ----------
+function startMode(m) {
+  mode = m; audio();
+  $('dirt').hidden = $('powLabel').hidden = m === 'music';
+  $('comboBox').hidden = m !== 'music';
+  reset(); state = 'play'; show(null);
+  tipNow = null; tipDone = new Set(); freeT = 0; showOffTip(null);
+  if (menuMan && menuMan.st === 'wave') {
+    // He screams only the very first time; after that he just taunts you
+    let first = false; try { first = !localStorage.getItem('overtake-menuscream'); localStorage.setItem('overtake-menuscream', '1'); } catch (e) {}
+    Object.assign(menuMan, {st: 'startle', t: 0, dir: 1, ph: 0, sp: 0, y0: menuMan.y, say: first ? 'AAAH!' : 'CATCH ME!', puff: 0});
+    if (first) playScream();
+  }
+  if (m === 'endless') showCard('overtake');
+}
+function toMenu() {
+  stopSong(); stopMusic(); state = 'title'; cars = []; parts = []; off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
+  menuMan = {st: 'wave', t: 0, dir: -1, x: 0, y: 0};
+  show('ovTitle');
+}
+function startOrResume() {
+  if (state === 'title') return true;              // pick a mode with the buttons
+  if ((state === 'over' || state === 'done') && performance.now() > canRetry) { startMode(mode); return true; }
+  if (state === 'pause') { resumeGame(); return true; }
+  return state !== 'play';
+}
+// Tap left half = one lane left, right half = one lane right
+function shift(d) {
+  if (state !== 'play') return;
+  if (mode === 'music') {
+    musicTap(d);
+    const n = clamp(pl + d, 0, LANES.length - 1);
+    if (n !== pl) { pl = n; tx = LANES[pl]; }
+    return;
+  }
+  if (off) {
+    if (resume > 0) {                            // countdown: a quick tap hops one lane
+      const n = clamp(laneAt(tx) + d, 0, LANES.length - 1);
+      pl = n; tx = LANES[pl]; beep(440, .04, 'square', .05);
+      return;
+    }
+    if (air > 0) { spinTo += d * 360; beep(700 + Math.abs(spinTo) / 2, .05, 'square', .06); return; }   // spin in the air
+    lastTap = {d, at: performance.now()};     // a second quick tap on this side = side flip (see pointerdown)
+    return;
+  }
+  // Edge countdown running: tapping the other way cancels it (and moves you over as usual)
+  if (dirtIn > 0) {
+    if (d === dirtSide) { dirtIn = 0; toggleOff(); return; }   // 4th tap: skip the countdown
+    dirtIn = 0; pop('STAYING ON ROAD'); offUI();
+  }
+  const n = clamp(pl + d, 0, LANES.length - 1);
+  if (n === pl) {
+    // Tapping against the edge of the road: 3 quick taps starts the offroad countdown
+    const now = performance.now();
+    if (edgeTap.d === d && now - edgeTap.at < 450) edgeTap.n++; else edgeTap.n = 1;
+    edgeTap.d = d; edgeTap.at = now;
+    beep(220 + edgeTap.n * 110, .05, 'square', .05);
+    const ec = $('edgeCount');                         // 1/3, 2/3, 3/3 by the edge you're tapping
+    ec.textContent = `${Math.min(3, edgeTap.n)}/3`;
+    ec.className = (d < 0 ? 'l' : 'r') + (edgeTap.n >= 3 ? ' three' : ''); void ec.offsetWidth; ec.classList.add('on');
+    if (edgeTap.n >= 3) {
+      edgeTap.n = 0; dirtIn = 2.4; dirtSide = d;
+      $('dnum').textContent = 3; offUI();
+    }
+    return;
+  }
+  edgeTap.n = 0;
+  // Leaving a lane just before hitting the car ahead counts as a close call
+  const P = py();
+  for (const c of cars) {
+    const gap = P - c.y - (c.h + 15) / 2;
+    if (Math.abs(c.x - LANES[pl]) < 4 && gap > -2 && gap < 20) c.close = true;
+  }
+  pl = n; tx = LANES[pl];
+  beep(440, .04, 'square', .05);
+}
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  audio();
+  if (startOrResume()) return;
+  const r = stage.getBoundingClientRect(), side = e.clientX < r.left + r.width / 2 ? -1 : 1;
+  if (off) {
+    // Offroad (and countdown): drag to steer; a quick tap (no drag) spins when you're in the air
+    const now = performance.now();
+    touches.add(e.pointerId);
+    drag = {x: e.clientX, y: e.clientY, tx, t0: now, moved: false, swiped: false, side, lastX: e.clientX, joy: 0, target: px, prevX: e.clientX, prevT: now};
+    // Double tap: flip on the second touch itself (not when the finger lifts), so it feels instant
+    if (touches.size > 1) drag.flipped = true;     // second finger: never a tap or a flip
+    else if (!resume && air <= 0 && roll <= 0 && wipe <= 0 && lastTap.d === side && now - lastTap.at < 350) { sideFlip(side); drag.flipped = true; }
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    return;
+  }
+  shift(side);
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag || !off || state !== 'play') return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  // Quick swipe up = hyper speed on, swipe down = off
+  if (!drag.swiped && Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.5 && performance.now() - drag.t0 < 450) {
+    drag.swiped = drag.moved = true; drag.joy = 0; tx = px; secretStep(dy < 0 ? 'U' : 'D'); toggleHyper(dy < 0); return;
+  }
+  if (drag.swiped) return;
+  // Flipping or tumbling: no steering, and pick the drag up from wherever you end up
+  if (roll > 0 || wipe > 0) { drag.lastX = e.clientX; return; }
+  if (Math.abs(dy) > 20) drag.moved = true;
+  if (Math.abs(dx) > 6) drag.moved = true;
+  const mv = e.clientX - drag.lastX;
+  if (Math.abs(mv) >= 3) { joyMove(mv); drag.lastX = e.clientX; }   // ignore the tiny wobble of a finger held still
+  // MIX: move the truck by the finger's movement, scaled up for fast swipes
+  const now = performance.now(), raw = e.clientX - drag.prevX, spd = Math.abs(raw) / Math.max(4, now - drag.prevT);
+  drag.target += raw / S * clamp(MIX_SLOW + MIX_ACCEL * spd, MIX_SLOW, MIX_FAST);
+  drag.prevX = e.clientX; drag.prevT = now;
+});
+stage.addEventListener('pointerup', e => {
+  touches.delete(e.pointerId);
+  if (drag && off && !drag.moved && !drag.flipped && performance.now() - drag.t0 < 300) shift(drag.side);
+  drag = null;
+});
+stage.addEventListener('pointercancel', e => { touches.delete(e.pointerId); drag = null; });
+addEventListener('keyup', e => {
+  if (['ArrowLeft', 'a', 'ArrowRight', 'd'].includes(e.key)) keyDir = 0;
+});
+addEventListener('keydown', e => {
+  const d = (e.key === 'ArrowLeft' || e.key === 'a') ? -1 : (e.key === 'ArrowRight' || e.key === 'd') ? 1 : 0;
+  if (d) { if (off && air <= 0) keyDir = d; else if (!e.repeat) shift(d); }
+  else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') startMode('endless'); else { audio(); startOrResume(); } }
+  else if (e.key === 'm' && state === 'title') startMode('music');
+  else if (e.key === 'p' || e.key === 'Escape') togglePause();
+  else if (e.key === 'o') toggleOff();
+  else if (e.key === 'h') toggleHyper();
+  else return;
+  e.preventDefault();
+});
+
+function resumeGame() {
+  state = 'play'; show(null); offUI();
+  if (mode === 'music' && ac) ac.resume();         // the song clock continues where it stopped
+}
+function togglePause() {
+  if (state === 'play') {
+    state = 'pause'; show('ovPause'); $('resumeOv').hidden = true; $('dirtOv').hidden = true;
+    if (mode === 'music' && ac && useAudioClock) ac.suspend();   // freeze the song clock
+  }
+  else if (state === 'pause') resumeGame();
+}
+$('bEndless').addEventListener('click', () => startMode('endless'));
+$('bMusic').addEventListener('click', () => startMode('music'));
+for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', toMenu);
+$('pause').addEventListener('click', togglePause);
+$('dirt').addEventListener('click', toggleOff);
+$('hyper').addEventListener('click', () => toggleHyper());
+
+$('snd').addEventListener('click', () => { audio(); setMuted(!muted); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });
+addEventListener('resize', fit);
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// ---------- Start ----------
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); draw();
+  requestAnimationFrame(frame);
+}
+function start(data) {
+  let saved = 0, m = false;
+  try { saved = +localStorage.getItem('overtake-best') || 0; m = !!localStorage.getItem('overtake-muted'); } catch (e) {}
+  best = Math.max(saved, +(data?.best) || 0);
+  setMuted(data?.muted ?? m);
+  $('best1').textContent = $('best2').textContent = best;
+  try { mBest = JSON.parse(localStorage.getItem('overtake-mbest')) || mBest; } catch (e) {}
+  $('mbest1').textContent = mBest.score ? `${mBest.grade} ${mBest.score}` : '-';
+  fit();
+  drawMeter();
+  requestAnimationFrame(frame);
+}
+window.claude?.hot?.snapshot?.(() => ({best, muted}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
