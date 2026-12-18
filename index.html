@@ -68,6 +68,8 @@ button svg{display:block;margin:auto}
 @keyframes tip{50%{transform:translateX(-6px)}}
 @keyframes tipd{50%{transform:translateY(-5px)}}
 #hyper{font-size:11px}
+#spd{font-size:9px;line-height:1.7}
+#spd[hidden]{display:none}
 #hyper[hidden]{display:none}
 #hyper.on{background:var(--gold);color:#1b1420}
 #dirtOv{position:absolute;z-index:1;left:0;right:0;top:44%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none;text-shadow:3px 3px 0 #000;text-align:center}
@@ -104,6 +106,9 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #bEndless small{color:#1b1420b0!important}
 #ovTitle .menu button.link{height:auto;min-width:0;flex-direction:row;background:#1b1420cc;border:2px solid #fff8ecaa;font-size:11px;color:#fff8ec;padding:12px 16px;margin-top:4px}
 #ovTitle .menu button.link .mb{display:block;font-size:8px;color:#d8c8b8;margin-top:6px}
+#mspd{display:flex;align-items:center;gap:8px;font-size:10px}
+#mspd button{width:auto;height:36px;padding:0 10px;font-size:10px}
+#mspd button.on{background:var(--gold);color:#1b1420}
 #songList{display:flex;flex-direction:column;gap:12px}
 #songList button{width:260px;height:auto;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
 #songList b{font-weight:400;font-size:14px;color:var(--gold)}
@@ -147,6 +152,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
       <button id="snd" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 11.5a6 6 0 0 1 0 9"/><path d="M24.5 8a11 11 0 0 1 0 16"/></g><g class="mute" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M21 12l7 8M28 12l-7 8"/></g></svg></button>
       <button id="dirt" aria-label="Freestyle">FREE<br>STYLE</button>
       <button id="hyper" aria-label="Hyper speed" aria-pressed="false" hidden>HYPER</button>
+      <button id="spd" aria-label="Game speed" hidden>SPEED<br>1x</button>
     </div>
   </div>
   <div id="hud2">
@@ -196,6 +202,7 @@ DRIVE OFF TO KEEP FREESTYLING</p>
   </div>
   <div class="ov" id="ovSongs">
     <h1>PICK A<br>SONG</h1>
+    <div id="mspd"></div>
     <div id="songList"></div>
     <div class="menu"><button class="alt mnu">BACK</button></div>
   </div>
@@ -831,6 +838,19 @@ function land() {
   spinTo = 0; offUI();
 }
 
+// Speed setting for the alternate modes (saved). Faster = more points per answer/note.
+const SPEEDS = {quiz: [1, 1.5, 2], music: [1, 1.25, 1.5]};
+let spd = {math: 1, es: 1, music: 1};
+try { Object.assign(spd, JSON.parse(localStorage.getItem('overtake-speed')) || {}); } catch (e) {}
+const saveSpd = () => { try { localStorage.setItem('overtake-speed', JSON.stringify(spd)); } catch (e) {} };
+const mK = () => spd[pack] || 1;
+function spdBtn() { $('spd').innerHTML = `SPEED<br>${mK()}x`; }
+function cycleSpeed() {
+  if (state !== 'play' || mode !== 'math') return;
+  const L = SPEEDS.quiz; spd[pack] = L[(L.indexOf(mK()) + 1) % L.length]; saveSpd(); spdBtn();
+  pop(`SPEED ${mK()}x`); beep(440 + mK() * 220, .08, 'triangle', .08);
+}
+
 // ---------- Music mode ----------
 // An original song. One number per beat: a MIDI note = tap (change lanes), 0 = rest (stay put).
 const COUNT_IN = 4;
@@ -860,7 +880,7 @@ const SONGS = [
 ];
 let MELODY = [], CHORDS = [], curSong = SONGS[1];
 function pickSong(i) {
-  curSong = SONGS[i]; BPM = curSong.bpm; BEAT = 60 / BPM;
+  curSong = SONGS[i]; BPM = curSong.bpm * spd.music; BEAT = 60 / BPM;
   MELODY = curSong.form.flatMap(k => curSong.ph[k].m); CHORDS = curSong.form.flatMap(k => curSong.ph[k].c);
 }
 pickSong(1);
@@ -871,9 +891,10 @@ try { const old = JSON.parse(localStorage.getItem('overtake-mbest')); if (old &&
 function openSongs() {
   $('songList').innerHTML = SONGS.map((sg, i) => {
     const b = mBests[sg.id];
-    return `<button data-i="${i}"><b>${sg.name}</b><span class="d ${sg.diff.toLowerCase()}">${sg.diff} · ${sg.bpm} BPM</span>` +
+    return `<button data-i="${i}"><b>${sg.name}</b><span class="d ${sg.diff.toLowerCase()}">${sg.diff} · ${Math.round(sg.bpm * spd.music)} BPM</span>` +
       `<small>${b ? `BEST ${b.grade} ${b.score}` : 'NOT PLAYED YET'}</small></button>`;
   }).join('');
+  $('mspd').innerHTML = 'SPEED ' + SPEEDS.music.map(k => `<button data-k="${k}" class="${k === spd.music ? 'on' : ''}">${k}x</button>`).join('');
   show('ovSongs');
 }
 let sched = null, useAudioClock = false, songStart = 0, fallbackT = 0, lat = 0;
@@ -945,7 +966,7 @@ function musicTap(d) {
   song.n[q]++; song.hits++;
   song.combo = q === 'OFF' ? 0 : song.combo + 1;
   song.bestCombo = Math.max(song.bestCombo, song.combo);
-  song.score += (q === 'PERFECT' ? 100 : q === 'GOOD' ? 50 : 10) + song.combo * 5;
+  song.score += Math.round(((q === 'PERFECT' ? 100 : q === 'GOOD' ? 50 : 10) + song.combo * 5) * spd.music);
   $('combo').textContent = song.combo;
   pop(q + (song.combo > 2 ? ' x' + song.combo : ''));
 }
@@ -1073,13 +1094,13 @@ function burst(x, y, cols, n = 18) {
 }
 function updateMath(dt) {
   const P = py(), M = mth;
-  v = M.v;
+  v = M.v * mK();
   if (M.glide) {                                 // back to the middle: the lane you picked becomes the centre
     px += (LANES[1] - px) * Math.min(1, dt * 7);
     if (Math.abs(px - LANES[1]) < .4) { px = tx = LANES[1]; M.glide = false; }
-  } else { const st = (140 + M.v * .25) * dt; px += clamp(tx - px, -st, st); }
+  } else { const st = (140 + v * .25) * dt; px += clamp(tx - px, -st, st); }
   if (M.lock > 0) M.lock -= dt;
-  for (const gt of M.gates) gt.y += M.v * dt;
+  for (const gt of M.gates) gt.y += v * dt;
   const gt = M.cur;
   if (gt && !gt.done && gt.y >= P - 10) {
     gt.done = true; M.asked++;
@@ -1090,7 +1111,7 @@ function updateMath(dt) {
       try { navigator.vibrate?.(120); } catch (e) {}
     } else if (lane === gt.side) {               // right answer
       M.streak++; M.correct++; M.bestStreak = Math.max(M.bestStreak, M.streak);
-      const pts = 10 * mMult(); M.score += pts;
+      const pts = Math.round(10 * mMult() * mK()); M.score += pts;
       pop(M.streak >= 3 ? `CORRECT! +${pts}  x${mMult()}` : `CORRECT! +${pts}`);
       burst(LANES[lane], gt.y, ['#ffd23f', '#fff8ec', '#4fa548']); gt.broke = lane;
       beep(660, .08, 'triangle', .1); beep(990, .14, 'triangle', .08);
@@ -1166,7 +1187,7 @@ function update(dt) {
   }
   if (state === 'title') vs = 45;
   if (state === 'play' && mode === 'music') { updateMusic(dt); vs = MV; }
-  else if (state === 'play' && mode === 'math') { updateMath(dt); vs = mth.v; }
+  else if (state === 'play' && mode === 'math') { updateMath(dt); vs = mth.v * mK(); }
   else if (state === 'play') {
     if (!off) t += dt;                              // offroad: speed, score and power are frozen
     tipTick(dt);
@@ -1688,7 +1709,8 @@ function startMode(m, pk = pack) {
   mode = m; pack = pk; audio();
   $('dirt').hidden = $('powLabel').hidden = m !== 'endless';
   $('comboBox').hidden = m !== 'music';
-  $('mathBox').hidden = $('mathQ').hidden = m !== 'math';
+  $('mathBox').hidden = $('mathQ').hidden = $('spd').hidden = m !== 'math';
+  if (m === 'math') spdBtn();
   $('overTitle').textContent = 'WRECKED';
   reset(); state = 'play'; show(null);
   tipNow = null; tipDone = new Set(); freeT = 0; showOffTip(null);
@@ -1840,6 +1862,7 @@ function togglePause() {
 }
 $('bEndless').addEventListener('click', () => startMode('endless'));
 $('bMusic').addEventListener('click', openSongs);
+$('mspd').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { spd.music = +b.dataset.k; saveSpd(); openSongs(); } });
 $('songList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickSong(+b.dataset.i); startMode('music'); } });
 $('bMath').addEventListener('click', () => startMode('math', 'math'));
 $('bSpan').addEventListener('click', () => startMode('math', 'es'));
@@ -1847,6 +1870,7 @@ for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', t
 $('pause').addEventListener('click', togglePause);
 $('dirt').addEventListener('click', toggleOff);
 $('hyper').addEventListener('click', () => toggleHyper());
+$('spd').addEventListener('click', cycleSpeed);
 
 $('snd').addEventListener('click', () => { audio(); setMuted(!muted); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });
