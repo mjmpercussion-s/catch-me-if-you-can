@@ -244,9 +244,10 @@ const BASE = {k:'#1b1a22', t:'#0d0d10', w:'#9fd3e6', l:'#fff6b0', r:'#ff3b30', s
 const CAR = [
   '..kkkkk..', '.kbbbbbk.', '.klbbblk.', 'tkbbbbbkt', 'tkwwwwwkt', '.kwwwwwk.', '.kbbbbbk.',
   '.kbdbdbk.', '.kbbbbbk.', '.kbbbbbk.', 'tkwwwwwkt', 'tkbbbbbkt', '.kbbbbbk.', '.krbbbrk.', '..kkkkk..'];
+// Your car: lit from the left (e = highlight, b = body, d = shade), racing stripe, mirrors, rear spoiler
 const PCAR = [
-  '..kkkkk..', '.kbbsbbk.', '.klbsblk.', 'tkbbsbbkt', 'tkwwwwwkt', '.kwwwwwk.', '.kbbsbbk.',
-  '.kdbsbdk.', '.kbbsbbk.', '.kbbsbbk.', 'tkwwwwwkt', 'tkbbsbbkt', '.kbbsbbk.', '.krbsbrk.', '..kkkkk..'];
+  '..kkkkk..', '.klesblk.', '.keesbbk.', 'tkeesbdkt', 'tkvwwwwkt', 'kkwwwwwkk', '.keesbdk.',
+  '.keesbdk.', '.kwwwwwk.', '.keesbdk.', 'tkeesbdkt', 'tkeesbdkt', 'kkkkkkkkk', '.krdsdrk.', '..kkkkk..'];
 const TRUCK = [
   '..kkkkk..', '.kbbbbbk.', '.klbbblk.', 'tkwwwwwkt', 'tkbbbbbkt', '.kbbbbbk.', '.kkkkkkk.',
   '.kgggggk.', '.kghghgk.', 'tkgggggkt', 'tkghghgkt', '.kgggggk.', '.kghghgk.', '.kgggggk.',
@@ -263,10 +264,11 @@ function spr(rows, pal) {
   return c;
 }
 const NEED = 10, PDUR = 9, SLOW_AT = 3.6, WARN_AT = 2.8, BOOST = 1.6;   // power-up tuning
-const COLS = [['#2f7fd6','#1f5aa0'], ['#f2c230','#b88c12'], ['#e8e8e8','#a8a8b0'], ['#8a5cc7','#5e3d8f'], ['#2fb5a9','#1f7e76'], ['#f07a2a','#b4541a']];
+const COLS = [['#d64545','#9a2424'], ['#f2c230','#b88c12'], ['#e8e8e8','#a8a8b0'], ['#8a5cc7','#5e3d8f'], ['#2fb5a9','#1f7e76'], ['#f07a2a','#b4541a']];
 const carS = COLS.map(([b, d]) => spr(CAR, {...BASE, b, d}));
 const truckS = COLS.map(([b, d]) => spr(TRUCK, {...BASE, b, d}));
-const meS = spr(PCAR, {...BASE, b:'#e83b3b', d:'#a82020'});
+const ME_PAL = {...BASE, b:'#2f6fe0', e:'#5c9bff', d:'#1d47a0', v:'#e6fbff'};
+const meS = spr(PCAR, ME_PAL);
 const RAMP = ['.kkkkkkkkk.','kccccccccck','kccccacccck','kbbbaaabbbk','kbbaabaabbk','kbabbbbbabk','kbbbbabbbbk',
               'kbbbaaabbbk','kddaadaaddk','kdadddddadk','kdddddddddk','kkkkkkkkkkk'];
 const rampS = spr(RAMP, {k:'#3a2412', c:'#f0c890', b:'#c88a4a', d:'#8a5a2a', a:'#5a3418'});
@@ -283,9 +285,9 @@ const truckUnder = spr(TRUCK_UNDER, {...BASE, b:'#3a3440', w:'#3a3440', l:'#2a24
 // Side of the truck (roof edge on the left, wheels on the right), seen mid-flip
 const TRUCK_SIDE = ['.kkkkk.','klbbbk.','kbbbbkt','kbbbbkt','kbbbbkh','kwwwbkt','kwwwbkt','kgggbk.','kbbbbk.',
                     'kbbbbk.','kdddbk.','kdddbk.','kdddbkt','kdddbkt','kbbbbkh','kbbbbkt','krbbbkt','.kkkkk.'];
-const truckSide = spr(TRUCK_SIDE, {...BASE, b:'#9a2424', d:'#4a2a12', l:'#ffd23f', g:'#6a6470', h:'#a9a091'});
-const truckMe = spr(TRUCK4, {...BASE, b:'#e83b3b', d:'#5a3418', l:'#ffd23f', g:'#8a8290'});
-const goldS = spr(PCAR, {...BASE, b:'#ffd23f', d:'#e8930c', s:'#ffffff', w:'#ffffff'});
+const truckSide = spr(TRUCK_SIDE, {...BASE, b:'#1d47a0', d:'#4a2a12', l:'#ffd23f', g:'#6a6470', h:'#a9a091'});
+const truckMe = spr(TRUCK4, {...BASE, b:'#2f6fe0', d:'#5a3418', l:'#ffd23f', g:'#8a8290'});
+const goldS = spr(PCAR, {...BASE, b:'#ffd23f', e:'#fff1a8', d:'#e8930c', s:'#ffffff', w:'#ffffff', v:'#ffffff'});
 const decoS = [
   spr(CACTUS, {g:'#3f8f3a'}), spr(CACTUS, {g:'#4fa548'}),
   spr(ROCK, {r:'#9a7b5c', R:'#6f553d'}), spr(BUSH, {b:'#8a9a3a', B:'#6a7a2a'})];
@@ -464,7 +466,7 @@ function updateCars(dt) {
       if (c.close && power <= 0) {
         bonus += 50; closes++; meter++;
         beep(880, .08); beep(1320, .1);
-        if (meter >= NEED) activate(); else pop(`CLOSE CALL +50`);
+        if (meter >= NEED) activate(); else pop(`CLOSE CALL! ${meter}/${NEED}`);
         drawMeter();
       }
     }
