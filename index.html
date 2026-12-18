@@ -105,7 +105,10 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #ovTitle .menu button.link{height:auto;min-width:0;flex-direction:row;background:#1b1420cc;border:2px solid #fff8ecaa;font-size:11px;color:#fff8ec;padding:12px 16px;margin-top:4px}
 #ovTitle .menu button.link .mb{display:block;font-size:8px;color:#d8c8b8;margin-top:6px}
 .alts{display:flex;gap:10px;justify-content:center}
-#ovTitle .alts button.link{flex-direction:column;min-width:108px}
+#ovTitle .alts button.link{flex-direction:column;min-width:0;font-size:10px;padding:12px 9px}
+#boards{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#boards div{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff8ec;color:#1b1420;border:2px solid #1b1a22;box-shadow:2px 2px 0 #0008;white-space:nowrap;line-height:1}
+#mathQ .pre{display:block;font-size:9px;color:#d8c8b8;margin-bottom:8px}
 #mathQ{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);margin:0 auto;width:fit-content;max-width:62%;text-align:center;background:#1b1420d8;border:2px solid var(--gold);padding:10px 12px 8px;box-shadow:3px 3px 0 #000a;pointer-events:none}
 #mathQ[hidden]{display:none}
 #mathQ b{display:block;font-size:clamp(14px,5vw,20px);font-weight:400;color:#fff8ec;white-space:nowrap}
@@ -114,6 +117,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 @keyframes qpop{0%{transform:scale(1.4);color:var(--gold)}100%{transform:scale(1)}}
 #lives{color:#e83b3b;letter-spacing:2px}
 #lives i{font-style:normal;color:#5a4a5a}
+#modeCard.spanish h2{color:#ffd23f;text-shadow:3px 3px 0 #e83b3b,6px 6px 0 #000;transform:rotate(-3deg)}
 #modeCard.math h2{color:#7fd6ff;text-shadow:3px 3px 0 #1b4f96,6px 6px 0 #000;transform:rotate(-3deg)}
 .menu button.alt{min-width:120px;height:44px;font-size:13px}
 .grade{font-size:56px;line-height:1;color:var(--gold);text-shadow:4px 4px 0 #000}
@@ -143,6 +147,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
     <div class="stat" id="mathBox" hidden>LIVES<b id="lives"></b></div>
     <div class="stat right">MPH<b id="mph">0</b></div>
   </div>
+  <div id="boards"></div>
   <div id="pop"></div>
   <div id="mathQ" hidden><b id="mq"></b><small id="mlv"></small></div>
   <div id="edgeCount"></div>
@@ -169,7 +174,7 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p class="tag">WEAVE THROUGH TRAFFIC</p>
     <div class="menu">
       <button id="bEndless">START<small>BEST <span id="best1">0</span></small></button>
-      <div class="alts"><button id="bMusic" class="link">&#9834; MUSIC<span class="mb">BEST <span id="mbest1">-</span></span></button><button id="bMath" class="link">&divide; MATH<span class="mb">BEST <span id="xbest1">-</span></span></button></div>
+      <div class="alts"><button id="bMusic" class="link">&#9834; MUSIC<span class="mb">BEST <span id="mbest1">-</span></span></button><button id="bMath" class="link">&divide; MATH<span class="mb">BEST <span id="xbest1">-</span></span></button><button id="bSpan" class="link">&iexcl; SPANISH<span class="mb">BEST <span id="esbest1">-</span></span></button></div>
     </div>
   </div>
   <div class="ov" id="ovOver">
@@ -616,9 +621,9 @@ let cardUntil = 0, hintUntil = 0;
 let hintSeen = +localStorage.getItem('overtake-hints') || 0;   // the controls reminder shows automatically 3 times
 function showCard(kind) {
   cardUntil = performance.now() + 2300; setTimeout(offUI, 2350);
-  const c = $('modeCard'), name = kind === 'freestyle' ? 'FREESTYLE' : kind === 'math' ? 'MATH' : 'OVERTAKE';
+  const c = $('modeCard'), name = kind === 'freestyle' ? 'FREESTYLE' : kind === 'math' ? 'MATH' : kind === 'spanish' ? 'SPANISH' : 'OVERTAKE';
   $('mcTitle').innerHTML = [...name].map((ch, i) => `<span style="animation-delay:${i * .07}s">${ch}</span>`).join('');
-  $('mcSub').textContent = kind === 'freestyle' ? 'DRAG TO STEER' : kind === 'math' ? 'STEER TO THE ANSWER' : 'TAP TO STEER';
+  $('mcSub').textContent = kind === 'freestyle' ? 'DRAG TO STEER' : (kind === 'math' || kind === 'spanish') ? 'STEER TO THE ANSWER' : 'TAP TO STEER';
   c.className = kind; void c.offsetWidth; c.className = kind + ' on';
 }
 function toggleHyper(on = !hyper) {
@@ -915,10 +920,57 @@ function finishSong() {
   setTimeout(() => { $('mretry').style.visibility = ''; show('ovDone'); }, 400);
 }
 
+// ---------- Spanish words ----------
+// [English, Spanish, tier, group]. Tier 1 = most common. Wrong answers come from the same group so they look believable.
+// Every Spanish word appears once, and each English word has one clear standard translation.
+const ES = [
+  ['DOG','perro',1,'an'], ['CAT','gato',1,'an'], ['HORSE','caballo',2,'an'], ['COW','vaca',2,'an'], ['MOUSE','ratón',2,'an'], ['BIRD','pájaro',2,'an'],
+  ['RED','rojo',1,'co'], ['BLUE','azul',1,'co'], ['GREEN','verde',1,'co'], ['BLACK','negro',1,'co'], ['WHITE','blanco',1,'co'], ['YELLOW','amarillo',1,'co'],
+  ['ONE','uno',1,'nu'], ['TWO','dos',1,'nu'], ['THREE','tres',1,'nu'], ['FOUR','cuatro',1,'nu'], ['FIVE','cinco',1,'nu'],
+  ['SIX','seis',1,'nu'], ['SEVEN','siete',1,'nu'], ['EIGHT','ocho',1,'nu'], ['NINE','nueve',1,'nu'], ['TEN','diez',1,'nu'],
+  ['HELLO','hola',1,'gr'], ['GOODBYE','adiós',1,'gr'], ['YES','sí',1,'gr'], ['PLEASE','por favor',1,'gr'], ['THANK YOU','gracias',1,'gr'],
+  ['HOUSE','casa',1,'ho'], ['BOOK','libro',1,'ho'], ['DOOR','puerta',2,'ho'], ['WINDOW','ventana',2,'ho'], ['TABLE','mesa',2,'ho'],
+  ['CHAIR','silla',2,'ho'], ['BED','cama',2,'ho'], ['KITCHEN','cocina',2,'ho'],
+  ['WATER','agua',1,'fo'], ['MILK','leche',1,'fo'], ['BREAD','pan',1,'fo'], ['APPLE','manzana',1,'fo'], ['CHEESE','queso',2,'fo'],
+  ['EGG','huevo',2,'fo'], ['RICE','arroz',2,'fo'], ['COFFEE','café',2,'fo'], ['SALT','sal',2,'fo'], ['SUGAR','azúcar',2,'fo'], ['LEMON','limón',2,'fo'],
+  ['MOTHER','madre',1,'pe'], ['FATHER','padre',1,'pe'], ['BOY','niño',1,'pe'], ['GIRL','niña',1,'pe'],
+  ['MAN','hombre',5,'pe'], ['WOMAN','mujer',5,'pe'], ['BROTHER','hermano',5,'pe'], ['SISTER','hermana',5,'pe'],
+  ['SUN','sol',1,'na'], ['MOON','luna',1,'na'], ['TREE','árbol',2,'na'], ['FLOWER','flor',2,'na'], ['SEA','mar',5,'na'], ['RAIN','lluvia',5,'na'], ['SNOW','nieve',5,'na'],
+  ['HAND','mano',2,'bo'], ['FOOT','pie',2,'bo'], ['HEAD','cabeza',2,'bo'], ['EYE','ojo',2,'bo'], ['MOUTH','boca',2,'bo'], ['NOSE','nariz',2,'bo'], ['HEART','corazón',2,'bo'],
+  ['TO EAT','comer',3,'ve'], ['TO DRINK','beber',3,'ve'], ['TO RUN','correr',3,'ve'], ['TO SLEEP','dormir',3,'ve'], ['TO READ','leer',3,'ve'],
+  ['TO WRITE','escribir',3,'ve'], ['TO SPEAK','hablar',3,'ve'], ['TO OPEN','abrir',3,'ve'], ['TO CLOSE','cerrar',3,'ve'], ['TO BUY','comprar',3,'ve'],
+  ['TO SING','cantar',3,'ve'], ['TO DANCE','bailar',3,'ve'], ['TO SWIM','nadar',3,'ve'], ['TO COOK','cocinar',3,'ve'], ['TO LEARN','aprender',3,'ve'],
+  ['TO HELP','ayudar',3,'ve'], ['TO WORK','trabajar',3,'ve'], ['TO LIVE','vivir',3,'ve'], ['TO WALK','caminar',3,'ve'], ['TO LISTEN','escuchar',3,'ve'],
+  ['BIG','grande',4,'ad'], ['SMALL','pequeño',4,'ad'], ['HOT','caliente',4,'ad'], ['COLD','frío',4,'ad'], ['HAPPY','feliz',4,'ad'],
+  ['SAD','triste',4,'ad'], ['FAST','rápido',4,'ad'], ['SLOW','lento',4,'ad'], ['NEW','nuevo',4,'ad'], ['OLD','viejo',4,'ad'],
+  ['GOOD','bueno',4,'ad'], ['BAD','malo',4,'ad'], ['EASY','fácil',4,'ad'], ['DIFFICULT','difícil',4,'ad'], ['UGLY','feo',4,'ad'],
+  ['TODAY','hoy',4,'ti'], ['TOMORROW','mañana',4,'ti'], ['YESTERDAY','ayer',4,'ti'], ['DAY','día',4,'ti'], ['NIGHT','noche',4,'ti'], ['WEEK','semana',4,'ti'], ['YEAR','año',4,'ti'],
+  ['CITY','ciudad',5,'pl'], ['STREET','calle',5,'pl'], ['SCHOOL','escuela',5,'pl'], ['BEACH','playa',5,'pl'], ['MONEY','dinero',5,'pl'],
+  ['TRAIN','tren',5,'tr'], ['PLANE','avión',5,'tr'], ['BICYCLE','bicicleta',5,'tr'],
+  ['SHIRT','camisa',5,'cl'], ['SHOE','zapato',5,'cl'], ['HAT','sombrero',5,'cl'],
+  ['SPRING','primavera',5,'se'], ['SUMMER','verano',5,'se'], ['WINTER','invierno',5,'se'], ['AUTUMN','otoño',5,'se'],
+  ['MONDAY','lunes',5,'da'], ['TUESDAY','martes',5,'da'], ['WEDNESDAY','miércoles',5,'da'], ['THURSDAY','jueves',5,'da'],
+  ['FRIDAY','viernes',5,'da'], ['SATURDAY','sábado',5,'da'], ['SUNDAY','domingo',5,'da'],
+];
+let esRecent = [];
+function makeWordQ(lv) {
+  // Levels 1-5 focus on that tier (with some review of easier words); level 6+ mixes everything
+  let pool = lv >= 6 ? ES : ES.filter(w => Math.random() < .7 ? w[2] === lv : w[2] < lv);
+  if (!pool.length) pool = ES.filter(w => w[2] <= lv);
+  let fresh = pool.filter(w => !esRecent.includes(w[0]));
+  if (!fresh.length) fresh = pool;
+  const w = fresh[ri(0, fresh.length - 1)];
+  esRecent = [w[0], ...esRecent].slice(0, 10);
+  let others = ES.filter(o => o[3] === w[3] && o !== w);
+  if (!others.length) others = ES.filter(o => o !== w);
+  const o = others[ri(0, others.length - 1)];
+  return {text: w[0], ans: w[1], wrong: o[1], word: true};
+}
+
 // ---------- Math mode ----------
 // Each gate: a barrier in the middle lane and an answer in each side lane. Steer into the right answer
 // before the gate reaches you. Then the car glides back to the middle and the next question comes.
-let mth = {gates: [], cur: null}, xBest = 0;
+let mth = {gates: [], cur: null}, xBest = 0, esBest = 0, pack = 'math';   // pack: 'math' or 'es' (Spanish)
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));   // random whole number a..b
 function makeQ(lv) {
   const kinds = lv <= 1 ? ['add1'] : lv === 2 ? ['sub1'] : lv === 3 ? ['add2', 'sub1'] : lv === 4 ? ['mul1'] :
@@ -945,18 +997,25 @@ function makeQ(lv) {
 }
 const mLevel = () => Math.min(8, 1 + Math.floor(mth.correct / 5));
 function mathGate() {
-  const lv = mLevel(), q = makeQ(lv), side = Math.random() < .5 ? 0 : 2;
+  const lv = mLevel(), q = pack === 'es' ? makeWordQ(lv) : makeQ(lv), side = Math.random() < .5 ? 0 : 2;
   mth.T = Math.max(2.6, 5.4 - .35 * (lv - 1)) + (mth.asked === 0 ? 1 : 0);   // seconds to read and choose
   mth.v = (py() + 24) / mth.T;
   const gt = {y: -24, q, side, vals: side === 0 ? [q.ans, null, q.wrong] : [q.wrong, null, q.ans], done: false, broke: -1};
+  gt.els = [0, 2].map(L => {                    // answer boards are sharp HTML text on top of the canvas
+    const d = document.createElement('div'); d.textContent = gt.vals[L]; $('boards').appendChild(d); return d;
+  });
+  gt.els = [gt.els[0], null, gt.els[1]];
   mth.gates.push(gt); mth.cur = gt;
-  $('mq').textContent = q.text;
+  if (q.word) $('mq').innerHTML = `<span class="pre">TRANSLATE:</span>${q.text}`;
+  else $('mq').textContent = q.text;
   $('mlv').textContent = `LEVEL ${lv}` + (mth.streak >= 3 ? `  STREAK x${mMult()}` : '');
   const box = $('mathQ'); box.classList.remove('new'); void box.offsetWidth; box.classList.add('new');
 }
+const ansText = q => q.word ? `${q.text} = ${q.ans}` : q.text.replace('?', q.ans);
 const mMult = () => Math.min(5, 1 + Math.floor(mth.streak / 3));
 function mathLives() { $('lives').innerHTML = '♥'.repeat(mth.lives) + `<i>${'♥'.repeat(3 - mth.lives)}</i>`; }
 function setupMath() {
+  $('boards').innerHTML = ''; esRecent = [];
   mth = {gates: [], cur: null, lives: 3, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, T: 6, v: 40, next: 0, glide: false, lock: 0, endIn: 0};
   pl = 1; px = tx = LANES[1];
   mathLives(); mathGate();
@@ -981,7 +1040,7 @@ function updateMath(dt) {
     gt.done = true; M.asked++;
     const lane = laneAt(px);
     if (lane === 1) {                            // stayed in the middle: hit the barrier
-      M.lives--; M.streak = 0; pop(`BONK! ${gt.q.text.replace('?', gt.q.ans)}`);
+      M.lives--; M.streak = 0; pop(`BONK! ${ansText(gt.q)}`);
       burst(LANES[1], gt.y, ['#e83b3b', '#fff8ec', '#1b1a22'], 24); shake = .3; noise(.25, .25);
       try { navigator.vibrate?.(120); } catch (e) {}
     } else if (lane === gt.side) {               // right answer
@@ -992,7 +1051,7 @@ function updateMath(dt) {
       beep(660, .08, 'triangle', .1); beep(990, .14, 'triangle', .08);
       if (M.correct % 5 === 0 && mLevel() > 1) setTimeout(() => state === 'play' && mode === 'math' && pop(`LEVEL ${mLevel()}!`), 700);
     } else {                                     // wrong answer
-      M.lives--; M.streak = 0; pop(`NOPE! ${gt.q.text.replace('?', gt.q.ans)}`);
+      M.lives--; M.streak = 0; pop(`NOPE! ${ansText(gt.q)}`);
       burst(LANES[lane], gt.y, ['#e83b3b', '#1b1a22']); gt.broke = lane; shake = .2; wrongNote();
       try { navigator.vibrate?.(80); } catch (e) {}
     }
@@ -1004,15 +1063,19 @@ function updateMath(dt) {
     M.glide = true; pl = 1; tx = LANES[1]; M.lock = .12; mathGate();
   }
   if (M.endIn > 0 && (M.endIn -= dt) <= 0) mathOver();
-  M.gates = M.gates.filter(g2 => g2.y < H + 30);
+  M.gates = M.gates.filter(g2 => { if (g2.y < H + 30) return true; for (const e of g2.els) e && e.remove(); return false; });
 }
 function mathOver() {
   state = 'over'; $('mathQ').hidden = true;
-  const sc = mth.score, isBest = sc > xBest;
-  if (isBest) { xBest = sc; try { localStorage.setItem('overtake-xbest', xBest); } catch (e) {} }
+  const sc = mth.score, key = pack === 'es' ? 'esBest' : 'xBest';
+  const prev = pack === 'es' ? esBest : xBest, isBest = sc > prev;
+  if (isBest) {
+    if (pack === 'es') esBest = sc; else xBest = sc;
+    try { localStorage.setItem(pack === 'es' ? 'overtake-esbest' : 'overtake-xbest', sc); } catch (e) {}
+  }
   $('overTitle').textContent = 'OUT OF\nLIVES';
   $('final').textContent = sc;
-  $('best2').textContent = xBest; $('xbest1').textContent = xBest;
+  $('best2').textContent = Math.max(sc, prev); $(pack === 'es' ? 'esbest1' : 'xbest1').textContent = Math.max(sc, prev);
   $('newBest').hidden = !isBest;
   $('stats').textContent = `Correct ${mth.correct} / ${mth.asked}\nBest streak ${mth.bestStreak}\nLevel ${mLevel()}`;
   canRetry = performance.now() + 900;
@@ -1020,21 +1083,21 @@ function mathOver() {
   setTimeout(() => { $('retry').style.visibility = ''; show('ovOver'); }, 300);
 }
 function drawGate(gt) {
-  const y = Math.round(gt.y);
-  if (!(gt.done && gt.broke === -2)) {           // middle barrier: red and white stripes
-    for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(41 + i * 3.5, y - 3, 3.5, 6); }
-    g.fillStyle = '#1b1a22'; g.fillRect(41, y + 3, 1, 3); g.fillRect(54, y + 3, 1, 3);
+  const y = Math.round(gt.y), wide = pack === 'es';
+  const x0 = wide ? 44 : 41, n = wide ? 3 : 4, sw = wide ? 8 / 3 : 3.5;   // narrower barrier when the word boards are wide
+  for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(x0 + i * sw, y - 3, sw, 6); }
+  g.fillStyle = '#1b1a22'; g.fillRect(x0, y + 3, 1, 3); g.fillRect(x0 + n * sw - 1, y + 3, 1, 3);
+}
+// Position the HTML answer boards over their gates
+function placeBoards() {
+  const bw = (pack === 'es' ? 23 : 15) * S, bh = 11 * S;
+  for (const gt of mth.gates) for (const L of [0, 2]) {
+    const e = gt.els[L]; if (!e) continue;
+    if (gt.broke === L || state === 'title') { e.style.display = 'none'; continue; }
+    const len = String(gt.vals[L]).length;
+    Object.assign(e.style, {display: '', left: (OX + LANES[L]) * S - bw / 2 + 'px', top: (gt.y - 5.5) * S + 'px',
+      width: bw + 'px', height: bh + 'px', fontSize: Math.min(15, Math.floor((bw - 10) / len)) + 'px'});
   }
-  for (const L of [0, 2]) {
-    if (gt.broke === L) continue;                // smashed through it
-    const x = LANES[L], val = String(gt.vals[L]);
-    g.fillStyle = '#1b1a22'; g.fillRect(x - 7.5, y - 5.5, 15, 11);
-    g.fillStyle = '#fff8ec'; g.fillRect(x - 7, y - 5, 14, 10);
-    g.fillStyle = '#1b1420';
-    g.font = `${val.length >= 3 ? 4 : 6}px "Press Start 2P", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(val, x + .3, y + .5);
-  }
-  g.textBaseline = 'alphabetic';
 }
 
 // ---------- Main update ----------
@@ -1413,6 +1476,7 @@ function draw() {
   }
 
   if (mode === 'math' && state !== 'title') for (const gt of mth.gates) drawGate(gt);
+  if (mode === 'math') placeBoards();
   // Traffic
   const blinkOn = (performance.now() / 150 | 0) % 2 === 0;
   for (const c of cars) {
@@ -1570,8 +1634,8 @@ function setMuted(m) {
 }
 
 // ---------- Controls ----------
-function startMode(m) {
-  mode = m; audio();
+function startMode(m, pk = pack) {
+  mode = m; pack = pk; audio();
   $('dirt').hidden = $('powLabel').hidden = m !== 'endless';
   $('comboBox').hidden = m !== 'music';
   $('mathBox').hidden = $('mathQ').hidden = m !== 'math';
@@ -1584,11 +1648,11 @@ function startMode(m) {
     Object.assign(menuMan, {st: 'startle', t: 0, dir: 1, ph: 0, sp: 0, y0: menuMan.y, say: first ? 'AAAH!' : 'CATCH ME!', puff: 0});
     if (first) playScream();
   }
-  if (m === 'math') { setupMath(); showCard('math'); }
+  if (m === 'math') { setupMath(); showCard(pack === 'es' ? 'spanish' : 'math'); }
   if (m === 'endless') showCard('overtake');
 }
 function toMenu() {
-  stopSong(); stopMusic(); state = 'title'; cars = []; parts = []; $('mathQ').hidden = true; mth.gates = []; off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
+  stopSong(); stopMusic(); state = 'title'; cars = []; parts = []; $('mathQ').hidden = true; mth.gates = []; $('boards').innerHTML = ''; off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
   menuMan = {st: 'wave', t: 0, dir: -1, x: 0, y: 0};
   show('ovTitle');
 }
@@ -1726,7 +1790,8 @@ function togglePause() {
 }
 $('bEndless').addEventListener('click', () => startMode('endless'));
 $('bMusic').addEventListener('click', () => startMode('music'));
-$('bMath').addEventListener('click', () => startMode('math'));
+$('bMath').addEventListener('click', () => startMode('math', 'math'));
+$('bSpan').addEventListener('click', () => startMode('math', 'es'));
 for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', toMenu);
 $('pause').addEventListener('click', togglePause);
 $('dirt').addEventListener('click', toggleOff);
@@ -1754,6 +1819,8 @@ function start(data) {
   $('mbest1').textContent = mBest.score ? `${mBest.grade} ${mBest.score}` : '-';
   try { xBest = +localStorage.getItem('overtake-xbest') || 0; } catch (e) {}
   $('xbest1').textContent = xBest || '-';
+  try { esBest = +localStorage.getItem('overtake-esbest') || 0; } catch (e) {}
+  $('esbest1').textContent = esBest || '-';
   fit();
   drawMeter();
   requestAnimationFrame(frame);
