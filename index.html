@@ -104,6 +104,14 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #bEndless small{color:#1b1420b0!important}
 #ovTitle .menu button.link{height:auto;min-width:0;flex-direction:row;background:#1b1420cc;border:2px solid #fff8ecaa;font-size:11px;color:#fff8ec;padding:12px 16px;margin-top:4px}
 #ovTitle .menu button.link .mb{display:block;font-size:8px;color:#d8c8b8;margin-top:6px}
+#songList{display:flex;flex-direction:column;gap:12px}
+#songList button{width:260px;height:auto;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#songList b{font-weight:400;font-size:14px;color:var(--gold)}
+#songList .d{font-size:9px}
+#songList .easy{color:#7fe07f}
+#songList .medium{color:#ffd23f}
+#songList .hard{color:#ff7a6a}
+#songList small{font-size:8px;color:#d8c8b8}
 .alts{display:flex;gap:10px;justify-content:center}
 #ovTitle .alts button.link{flex-direction:column;min-width:0;font-size:10px;padding:12px 9px}
 #boards{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
@@ -174,7 +182,7 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p class="tag">WEAVE THROUGH TRAFFIC</p>
     <div class="menu">
       <button id="bEndless">START<small>BEST <span id="best1">0</span></small></button>
-      <div class="alts"><button id="bMusic" class="link">&#9834; MUSIC<span class="mb">BEST <span id="mbest1">-</span></span></button><button id="bMath" class="link">&divide; MATH<span class="mb">BEST <span id="xbest1">-</span></span></button><button id="bSpan" class="link">&iexcl; SPANISH<span class="mb">BEST <span id="esbest1">-</span></span></button></div>
+      <div class="alts"><button id="bMusic" class="link">&#9834; MUSIC<span class="mb">3 SONGS</span></button><button id="bMath" class="link">&divide; MATH<span class="mb">BEST <span id="xbest1">-</span></span></button><button id="bSpan" class="link">&iexcl; SPANISH<span class="mb">BEST <span id="esbest1">-</span></span></button></div>
     </div>
   </div>
   <div class="ov" id="ovOver">
@@ -185,6 +193,11 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p class="dim" id="stats"></p>
     <p class="blink" id="retry">TAP TO RETRY</p>
     <div class="menu"><button class="alt mnu">MENU</button></div>
+  </div>
+  <div class="ov" id="ovSongs">
+    <h1>PICK A<br>SONG</h1>
+    <div id="songList"></div>
+    <div class="menu"><button class="alt mnu">BACK</button></div>
   </div>
   <div class="ov" id="ovDone">
     <h1>SONG<br>CLEAR</h1>
@@ -355,7 +368,7 @@ function reset() {
 }
 
 function show(id) {
-  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone']) $(o).classList.toggle('on', o === id);
+  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs']) $(o).classList.toggle('on', o === id);
 }
 
 function pop(txt) {
@@ -820,7 +833,8 @@ function land() {
 
 // ---------- Music mode ----------
 // An original song. One number per beat: a MIDI note = tap (change lanes), 0 = rest (stay put).
-const BPM = 96, BEAT = 60 / BPM, COUNT_IN = 4;
+const COUNT_IN = 4;
+let BPM = 96, BEAT = 60 / BPM;
 const MR = 115, MV = MR + TRAFFIC_SPD;        // how fast cars approach in music mode
 const PH = {
   A:  {m: [64,67,69,0, 67,64,62,0, 64,67,72,71, 69,67,0,0],   c: [48,43,45,43]},
@@ -829,9 +843,40 @@ const PH = {
   A2: {m: [64,67,69,0, 67,64,62,64, 67,69,72,74, 76,74,72,0], c: [48,43,41,48]},
 };
 const FORM = ['A', 'B', 'A', 'B', 'C', 'A2'];
-const MELODY = FORM.flatMap(k => PH[k].m), CHORDS = FORM.flatMap(k => PH[k].c);
+// All original tunes. m = melody, one MIDI note per beat (0 = rest); c = bass root for each 4-beat bar.
+const SONGS = [
+  {id: 'lagoon', name: 'LAZY LAGOON', diff: 'EASY', bpm: 80, style: 'chill', form: ['A', 'B', 'A', 'B', 'A2'], ph: {
+    A:  {m: [65,0,69,0, 72,0,70,69, 67,0,0,0, 65,67,69,0],   c: [41,46,48,41]},
+    B:  {m: [72,0,74,72, 70,0,69,0, 67,69,70,0, 72,0,0,0],   c: [46,41,43,48]},
+    A2: {m: [65,0,69,0, 72,0,74,72, 70,69,67,0, 65,0,0,0],   c: [41,46,48,41]},
+  }},
+  {id: 'desert', name: 'DESERT DRIVE', diff: 'MEDIUM', bpm: 96, style: 'rock', form: FORM, ph: PH},
+  {id: 'neon', name: 'NEON SPRINT', diff: 'HARD', bpm: 120, style: 'drive', form: ['A', 'B', 'A', 'B', 'C', 'A2'], ph: {
+    A:  {m: [69,72,76,0, 74,72,69,0, 67,69,72,74, 76,0,0,0],   c: [45,41,43,45]},
+    B:  {m: [76,77,76,74, 72,0,71,72, 74,0,72,71, 69,0,0,0],   c: [41,43,45,40]},
+    C:  {m: [81,0,79,77, 76,0,74,72, 74,76,77,0, 76,74,72,0],  c: [38,40,45,45]},
+    A2: {m: [69,72,76,0, 74,72,69,72, 74,76,77,79, 81,0,0,0],  c: [45,41,43,45]},
+  }},
+];
+let MELODY = [], CHORDS = [], curSong = SONGS[1];
+function pickSong(i) {
+  curSong = SONGS[i]; BPM = curSong.bpm; BEAT = 60 / BPM;
+  MELODY = curSong.form.flatMap(k => curSong.ph[k].m); CHORDS = curSong.form.flatMap(k => curSong.ph[k].c);
+}
+pickSong(1);
 let song = {slots: [], score: 0, hits: 0, bestCombo: 0};
-let mBest = {score: 0, grade: '-'}, sched = null, useAudioClock = false, songStart = 0, fallbackT = 0, lat = 0;
+let mBests = {};   // best {score, grade} for each song
+try { mBests = JSON.parse(localStorage.getItem('overtake-mbests')) || {}; } catch (e) {}
+try { const old = JSON.parse(localStorage.getItem('overtake-mbest')); if (old && old.score && !mBests.desert) mBests.desert = old; } catch (e) {}
+function openSongs() {
+  $('songList').innerHTML = SONGS.map((sg, i) => {
+    const b = mBests[sg.id];
+    return `<button data-i="${i}"><b>${sg.name}</b><span class="d ${sg.diff.toLowerCase()}">${sg.diff} · ${sg.bpm} BPM</span>` +
+      `<small>${b ? `BEST ${b.grade} ${b.score}` : 'NOT PLAYED YET'}</small></button>`;
+  }).join('');
+  show('ovSongs');
+}
+let sched = null, useAudioClock = false, songStart = 0, fallbackT = 0, lat = 0;
 
 function setupSong() {
   const T0 = COUNT_IN * BEAT, lead = 8 / (140 + .25 * MV);   // lead: time the car needs to leave its lane
@@ -859,6 +904,7 @@ function setupSong() {
   song = {slots, score: 0, hits: 0, combo: 0, bestCombo: 0, n: {PERFECT: 0, GOOD: 0, OFF: 0, MISS: 0},
           end: T0 + MELODY.length * BEAT + 2 * BEAT, count: -1, nextEighth: 0};
   pl = 1; px = tx = LANES[1]; v = MV;
+  pop(curSong.name);
   useAudioClock = !!(ac && ac.state === 'running');
   lat = ac ? (ac.outputLatency || ac.baseLatency || 0) : 0;
   songStart = ac ? ac.currentTime + .5 : 0; fallbackT = -.5;
@@ -908,13 +954,12 @@ function finishSong() {
   const n = song.n, total = song.slots.length;
   const acc = (n.PERFECT + .7 * n.GOOD + .3 * n.OFF) / total;
   const grade = acc >= .95 ? 'S' : acc >= .85 ? 'A' : acc >= .7 ? 'B' : acc >= .5 ? 'C' : 'D';
-  const isBest = song.score > mBest.score;
-  if (isBest) { mBest = {score: song.score, grade}; try { localStorage.setItem('overtake-mbest', JSON.stringify(mBest)); } catch (e) {} }
+  const isBest = song.score > (mBests[curSong.id]?.score || 0);
+  if (isBest) { mBests[curSong.id] = {score: song.score, grade}; try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); } catch (e) {} }
   $('grade').textContent = grade;
   $('mfinal').textContent = song.score;
   $('mNewBest').hidden = !isBest;
   $('mstats').textContent = `Perfect ${n.PERFECT}  Good ${n.GOOD}\nOff ${n.OFF}  Miss ${n.MISS}\nBest combo ${song.bestCombo}`;
-  $('mbest1').textContent = `${mBest.grade} ${mBest.score}`;
   canRetry = performance.now() + 900;
   $('mretry').style.visibility = 'hidden';
   setTimeout(() => { $('mretry').style.visibility = ''; show('ovDone'); }, 400);
@@ -1598,12 +1643,17 @@ function songTick() {
     const i = song.nextEighth++, at = songStart + i * BEAT / 2, beat = i / 2 | 0, onBeat = i % 2 === 0;
     if (beat < COUNT_IN) { if (onBeat) hit(at, {freq: beat ? 1200 : 1600, type: 'square', vol: .08, dur: .05}); continue; }
     const j = beat - COUNT_IN, inBar = j % 4;
-    hit(at, {vol: onBeat ? .06 : .035, dur: .04, hp: 7000});                       // hi-hat
+    const st = curSong.style;
+    if (st === 'chill') { if (onBeat) hit(at, {vol: .03, dur: .05, hp: 8000}); }       // soft hats on the beat only
+    else hit(at, {vol: onBeat ? .06 : (st === 'drive' ? .07 : .035), dur: st === 'drive' && !onBeat ? .08 : .04, hp: 7000});   // hi-hat
     if (j >= MELODY.length) { if (onBeat && inBar === 0) hit(at, {freq: 110, to: 40, vol: .5, dur: .4}); continue; }
-    if (onBeat && (inBar === 0 || inBar === 2)) hit(at, {freq: 120, to: 45, vol: .5, dur: .18});   // kick
-    if (onBeat && (inBar === 1 || inBar === 3)) hit(at, {vol: .22, dur: .13, hp: 1500});            // snare
+    const kick = st === 'drive' ? onBeat : st === 'chill' ? (onBeat && inBar === 0) || (!onBeat && inBar === 2) : onBeat && (inBar === 0 || inBar === 2);
+    const snare = st === 'chill' ? onBeat && inBar === 2 : onBeat && (inBar === 1 || inBar === 3);
+    if (kick) hit(at, {freq: 120, to: 45, vol: st === 'chill' ? .38 : .5, dur: .18});   // kick
+    if (snare) hit(at, {vol: st === 'chill' ? .12 : .22, dur: st === 'chill' ? .08 : .13, hp: st === 'chill' ? 2500 : 1500});   // snare / rim
     const root = CHORDS[j / 4 | 0];
-    hit(at, {freq: mtof(onBeat ? root : root + 12), type: 'triangle', vol: .16, dur: BEAT / 2 * .9});  // bass
+    if (st === 'chill') { if (onBeat) hit(at, {freq: mtof(root), type: 'triangle', vol: .17, dur: BEAT * .9}); }   // slow, round bass
+    else hit(at, {freq: mtof(onBeat ? root : root + 12), type: 'triangle', vol: .16, dur: BEAT / 2 * .9});  // bass
   }
 }
 function playNote(m, cents) {
@@ -1769,7 +1819,7 @@ addEventListener('keydown', e => {
   const d = (e.key === 'ArrowLeft' || e.key === 'a') ? -1 : (e.key === 'ArrowRight' || e.key === 'd') ? 1 : 0;
   if (d) { if (off && air <= 0) keyDir = d; else if (!e.repeat) shift(d); }
   else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') startMode('endless'); else { audio(); startOrResume(); } }
-  else if (e.key === 'm' && state === 'title') startMode('music');
+  else if (e.key === 'm' && state === 'title') openSongs();
   else if (e.key === 'p' || e.key === 'Escape') togglePause();
   else if (e.key === 'o') toggleOff();
   else if (e.key === 'h') toggleHyper();
@@ -1789,7 +1839,8 @@ function togglePause() {
   else if (state === 'pause') resumeGame();
 }
 $('bEndless').addEventListener('click', () => startMode('endless'));
-$('bMusic').addEventListener('click', () => startMode('music'));
+$('bMusic').addEventListener('click', openSongs);
+$('songList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickSong(+b.dataset.i); startMode('music'); } });
 $('bMath').addEventListener('click', () => startMode('math', 'math'));
 $('bSpan').addEventListener('click', () => startMode('math', 'es'));
 for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', toMenu);
@@ -1815,8 +1866,7 @@ function start(data) {
   best = Math.max(saved, +(data?.best) || 0);
   setMuted(data?.muted ?? m);
   $('best1').textContent = $('best2').textContent = best;
-  try { mBest = JSON.parse(localStorage.getItem('overtake-mbest')) || mBest; } catch (e) {}
-  $('mbest1').textContent = mBest.score ? `${mBest.grade} ${mBest.score}` : '-';
+
   try { xBest = +localStorage.getItem('overtake-xbest') || 0; } catch (e) {}
   $('xbest1').textContent = xBest || '-';
   try { esBest = +localStorage.getItem('overtake-esbest') || 0; } catch (e) {}
