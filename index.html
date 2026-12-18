@@ -82,6 +82,7 @@ button svg{display:block;margin:auto}
 @keyframes pop{0%{opacity:1;transform:translateY(0) scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
 .ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:24px;background:#1b1420b8}
 .ov.on{display:flex}
+#overTitle{white-space:pre-line}
 h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);text-shadow:4px 4px 0 #000;font-weight:400}
 .ov p{margin:0;max-width:22em;text-shadow:2px 2px 0 #000}
 .big{font-size:22px;color:var(--gold)}
@@ -102,7 +103,18 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #bEndless{height:70px!important;min-width:230px!important;font-size:24px!important;background:var(--gold);color:#1b1420;border-color:#fff8ec}
 #bEndless small{color:#1b1420b0!important}
 #ovTitle .menu button.link{height:auto;min-width:0;flex-direction:row;background:#1b1420cc;border:2px solid #fff8ecaa;font-size:11px;color:#fff8ec;padding:12px 16px;margin-top:4px}
-#ovTitle .menu button.link .mb{font-size:8px;color:#d8c8b8;margin-left:4px}
+#ovTitle .menu button.link .mb{display:block;font-size:8px;color:#d8c8b8;margin-top:6px}
+.alts{display:flex;gap:10px;justify-content:center}
+#ovTitle .alts button.link{flex-direction:column;min-width:108px}
+#mathQ{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);margin:0 auto;width:fit-content;max-width:62%;text-align:center;background:#1b1420d8;border:2px solid var(--gold);padding:10px 12px 8px;box-shadow:3px 3px 0 #000a;pointer-events:none}
+#mathQ[hidden]{display:none}
+#mathQ b{display:block;font-size:clamp(14px,5vw,20px);font-weight:400;color:#fff8ec;white-space:nowrap}
+#mathQ small{display:block;font-size:8px;color:var(--gold);margin-top:8px}
+#mathQ.new b{animation:qpop .35s ease-out}
+@keyframes qpop{0%{transform:scale(1.4);color:var(--gold)}100%{transform:scale(1)}}
+#lives{color:#e83b3b;letter-spacing:2px}
+#lives i{font-style:normal;color:#5a4a5a}
+#modeCard.math h2{color:#7fd6ff;text-shadow:3px 3px 0 #1b4f96,6px 6px 0 #000;transform:rotate(-3deg)}
 .menu button.alt{min-width:120px;height:44px;font-size:13px}
 .grade{font-size:56px;line-height:1;color:var(--gold);text-shadow:4px 4px 0 #000}
 .blink{animation:bl 1s steps(2,start) infinite}
@@ -128,9 +140,11 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
   <div id="hud2">
     <div class="stat" id="powLabel">POWER<div id="segs"></div></div>
     <div class="stat" id="comboBox" hidden>COMBO<b id="combo">0</b></div>
+    <div class="stat" id="mathBox" hidden>LIVES<b id="lives"></b></div>
     <div class="stat right">MPH<b id="mph">0</b></div>
   </div>
   <div id="pop"></div>
+  <div id="mathQ" hidden><b id="mq"></b><small id="mlv"></small></div>
   <div id="edgeCount"></div>
   <div id="offTip" hidden></div>
   <div id="modeCard"><h2 id="mcTitle"></h2><p id="mcSub"></p></div>
@@ -155,11 +169,11 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p class="tag">WEAVE THROUGH TRAFFIC</p>
     <div class="menu">
       <button id="bEndless">START<small>BEST <span id="best1">0</span></small></button>
-      <button id="bMusic" class="link">&#9834; MUSIC MODE <span class="mb">BEST <span id="mbest1">-</span></span></button>
+      <div class="alts"><button id="bMusic" class="link">&#9834; MUSIC<span class="mb">BEST <span id="mbest1">-</span></span></button><button id="bMath" class="link">&divide; MATH<span class="mb">BEST <span id="xbest1">-</span></span></button></div>
     </div>
   </div>
   <div class="ov" id="ovOver">
-    <h1>WRECKED</h1>
+    <h1 id="overTitle">WRECKED</h1>
     <p class="big" id="final">0</p>
     <p id="newBest" class="blink" hidden>NEW BEST!</p>
     <p class="dim">BEST <span id="best2">0</span></p>
@@ -310,7 +324,7 @@ let scroll = 0, nextRow = 60, nextDeco = 0, shake = 0, flash = 0, canRetry = 0, 
 const py = () => (H - 30) - (1 - morph) * Math.max(0, H * .4 - 30);   // freestyle: car moves up toward the middle
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const rnd = (a, b) => a + Math.random() * (b - a);
-const score = () => mode === 'music' ? song.score : Math.floor(dist / 8) + bonus;
+const score = () => mode === 'music' ? song.score : mode === 'math' ? mth.score : Math.floor(dist / 8) + bonus;
 const mphOf = x => Math.round(x / 2.2 + 30);
 const mph = () => mphOf(v);
 
@@ -602,9 +616,9 @@ let cardUntil = 0, hintUntil = 0;
 let hintSeen = +localStorage.getItem('overtake-hints') || 0;   // the controls reminder shows automatically 3 times
 function showCard(kind) {
   cardUntil = performance.now() + 2300; setTimeout(offUI, 2350);
-  const c = $('modeCard'), name = kind === 'freestyle' ? 'FREESTYLE' : 'OVERTAKE';
+  const c = $('modeCard'), name = kind === 'freestyle' ? 'FREESTYLE' : kind === 'math' ? 'MATH' : 'OVERTAKE';
   $('mcTitle').innerHTML = [...name].map((ch, i) => `<span style="animation-delay:${i * .07}s">${ch}</span>`).join('');
-  $('mcSub').textContent = kind === 'freestyle' ? 'DRAG TO STEER' : 'TAP TO STEER';
+  $('mcSub').textContent = kind === 'freestyle' ? 'DRAG TO STEER' : kind === 'math' ? 'STEER TO THE ANSWER' : 'TAP TO STEER';
   c.className = kind; void c.offsetWidth; c.className = kind + ' on';
 }
 function toggleHyper(on = !hyper) {
@@ -901,6 +915,128 @@ function finishSong() {
   setTimeout(() => { $('mretry').style.visibility = ''; show('ovDone'); }, 400);
 }
 
+// ---------- Math mode ----------
+// Each gate: a barrier in the middle lane and an answer in each side lane. Steer into the right answer
+// before the gate reaches you. Then the car glides back to the middle and the next question comes.
+let mth = {gates: [], cur: null}, xBest = 0;
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));   // random whole number a..b
+function makeQ(lv) {
+  const kinds = lv <= 1 ? ['add1'] : lv === 2 ? ['sub1'] : lv === 3 ? ['add2', 'sub1'] : lv === 4 ? ['mul1'] :
+    lv === 5 ? ['mul2', 'sub2'] : lv === 6 ? ['div', 'mul2'] : ['add2', 'sub2', 'mul2', 'div', 'add3'];
+  const k = kinds[ri(0, kinds.length - 1)];
+  let a, b, op, ans;
+  if (k === 'add1') { a = ri(1, 9); b = ri(1, 9); op = '+'; ans = a + b; }
+  else if (k === 'sub1') { a = ri(5, 18); b = ri(1, a - 1); op = '-'; ans = a - b; }
+  else if (k === 'add2') { a = ri(10, 49); b = ri(2, 29); op = '+'; ans = a + b; }
+  else if (k === 'add3') { a = ri(25, 99); b = ri(11, 99); op = '+'; ans = a + b; }
+  else if (k === 'sub2') { a = ri(20, 99); b = ri(5, a - 5); op = '-'; ans = a - b; }
+  else if (k === 'mul1') { a = ri(2, 5); b = ri(2, 10); op = '×'; ans = a * b; }
+  else if (k === 'mul2') { a = ri(3, 12); b = ri(3, 12); op = '×'; ans = a * b; }
+  else { b = ri(2, 10); ans = ri(2, 10); a = b * ans; op = '÷'; }
+  // A believable wrong answer: close to the right one (and for times tables, a neighbouring row)
+  let wrong;
+  do {
+    const r = Math.random();
+    if (op === '×' && r < .5) wrong = a * (b + (Math.random() < .5 ? -1 : 1));
+    else if (ans >= 20 && r < .7) wrong = ans + (Math.random() < .5 ? -10 : 10);
+    else wrong = ans + (Math.random() < .5 ? -1 : 1) * ri(1, ans < 10 ? 3 : 5);
+  } while (wrong === ans || wrong < 0);
+  return {text: `${a} ${op} ${b} = ?`, ans, wrong};
+}
+const mLevel = () => Math.min(8, 1 + Math.floor(mth.correct / 5));
+function mathGate() {
+  const lv = mLevel(), q = makeQ(lv), side = Math.random() < .5 ? 0 : 2;
+  mth.T = Math.max(2.6, 5.4 - .35 * (lv - 1)) + (mth.asked === 0 ? 1 : 0);   // seconds to read and choose
+  mth.v = (py() + 24) / mth.T;
+  const gt = {y: -24, q, side, vals: side === 0 ? [q.ans, null, q.wrong] : [q.wrong, null, q.ans], done: false, broke: -1};
+  mth.gates.push(gt); mth.cur = gt;
+  $('mq').textContent = q.text;
+  $('mlv').textContent = `LEVEL ${lv}` + (mth.streak >= 3 ? `  STREAK x${mMult()}` : '');
+  const box = $('mathQ'); box.classList.remove('new'); void box.offsetWidth; box.classList.add('new');
+}
+const mMult = () => Math.min(5, 1 + Math.floor(mth.streak / 3));
+function mathLives() { $('lives').innerHTML = '♥'.repeat(mth.lives) + `<i>${'♥'.repeat(3 - mth.lives)}</i>`; }
+function setupMath() {
+  mth = {gates: [], cur: null, lives: 3, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, T: 6, v: 40, next: 0, glide: false, lock: 0, endIn: 0};
+  pl = 1; px = tx = LANES[1];
+  mathLives(); mathGate();
+}
+function burst(x, y, cols, n = 18) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = rnd(15, 55);
+    parts.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 10, life: rnd(.3, .7), col: cols[i % cols.length]});
+  }
+}
+function updateMath(dt) {
+  const P = py(), M = mth;
+  v = M.v;
+  if (M.glide) {                                 // back to the middle: the lane you picked becomes the centre
+    px += (LANES[1] - px) * Math.min(1, dt * 7);
+    if (Math.abs(px - LANES[1]) < .4) { px = tx = LANES[1]; M.glide = false; }
+  } else { const st = (140 + M.v * .25) * dt; px += clamp(tx - px, -st, st); }
+  if (M.lock > 0) M.lock -= dt;
+  for (const gt of M.gates) gt.y += M.v * dt;
+  const gt = M.cur;
+  if (gt && !gt.done && gt.y >= P - 10) {
+    gt.done = true; M.asked++;
+    const lane = laneAt(px);
+    if (lane === 1) {                            // stayed in the middle: hit the barrier
+      M.lives--; M.streak = 0; pop(`BONK! ${gt.q.text.replace('?', gt.q.ans)}`);
+      burst(LANES[1], gt.y, ['#e83b3b', '#fff8ec', '#1b1a22'], 24); shake = .3; noise(.25, .25);
+      try { navigator.vibrate?.(120); } catch (e) {}
+    } else if (lane === gt.side) {               // right answer
+      M.streak++; M.correct++; M.bestStreak = Math.max(M.bestStreak, M.streak);
+      const pts = 10 * mMult(); M.score += pts;
+      pop(M.streak >= 3 ? `CORRECT! +${pts}  x${mMult()}` : `CORRECT! +${pts}`);
+      burst(LANES[lane], gt.y, ['#ffd23f', '#fff8ec', '#4fa548']); gt.broke = lane;
+      beep(660, .08, 'triangle', .1); beep(990, .14, 'triangle', .08);
+      if (M.correct % 5 === 0 && mLevel() > 1) setTimeout(() => state === 'play' && mode === 'math' && pop(`LEVEL ${mLevel()}!`), 700);
+    } else {                                     // wrong answer
+      M.lives--; M.streak = 0; pop(`NOPE! ${gt.q.text.replace('?', gt.q.ans)}`);
+      burst(LANES[lane], gt.y, ['#e83b3b', '#1b1a22']); gt.broke = lane; shake = .2; wrongNote();
+      try { navigator.vibrate?.(80); } catch (e) {}
+    }
+    mathLives();
+    if (M.lives <= 0) M.endIn = .9;
+    else M.next = .3;
+  }
+  if (M.next > 0 && (M.next -= dt) <= 0) {       // glide back to the middle, then the next question
+    M.glide = true; pl = 1; tx = LANES[1]; M.lock = .12; mathGate();
+  }
+  if (M.endIn > 0 && (M.endIn -= dt) <= 0) mathOver();
+  M.gates = M.gates.filter(g2 => g2.y < H + 30);
+}
+function mathOver() {
+  state = 'over'; $('mathQ').hidden = true;
+  const sc = mth.score, isBest = sc > xBest;
+  if (isBest) { xBest = sc; try { localStorage.setItem('overtake-xbest', xBest); } catch (e) {} }
+  $('overTitle').textContent = 'OUT OF\nLIVES';
+  $('final').textContent = sc;
+  $('best2').textContent = xBest; $('xbest1').textContent = xBest;
+  $('newBest').hidden = !isBest;
+  $('stats').textContent = `Correct ${mth.correct} / ${mth.asked}\nBest streak ${mth.bestStreak}\nLevel ${mLevel()}`;
+  canRetry = performance.now() + 900;
+  $('retry').style.visibility = 'hidden';
+  setTimeout(() => { $('retry').style.visibility = ''; show('ovOver'); }, 300);
+}
+function drawGate(gt) {
+  const y = Math.round(gt.y);
+  if (!(gt.done && gt.broke === -2)) {           // middle barrier: red and white stripes
+    for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(41 + i * 3.5, y - 3, 3.5, 6); }
+    g.fillStyle = '#1b1a22'; g.fillRect(41, y + 3, 1, 3); g.fillRect(54, y + 3, 1, 3);
+  }
+  for (const L of [0, 2]) {
+    if (gt.broke === L) continue;                // smashed through it
+    const x = LANES[L], val = String(gt.vals[L]);
+    g.fillStyle = '#1b1a22'; g.fillRect(x - 7.5, y - 5.5, 15, 11);
+    g.fillStyle = '#fff8ec'; g.fillRect(x - 7, y - 5, 14, 10);
+    g.fillStyle = '#1b1420';
+    g.font = `${val.length >= 3 ? 4 : 6}px "Press Start 2P", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(val, x + .3, y + .5);
+  }
+  g.textBaseline = 'alphabetic';
+}
+
 // ---------- Main update ----------
 function update(dt) {
   let vs = 0;
@@ -922,6 +1058,7 @@ function update(dt) {
   }
   if (state === 'title') vs = 45;
   if (state === 'play' && mode === 'music') { updateMusic(dt); vs = MV; }
+  else if (state === 'play' && mode === 'math') { updateMath(dt); vs = mth.v; }
   else if (state === 'play') {
     if (!off) t += dt;                              // offroad: speed, score and power are frozen
     tipTick(dt);
@@ -1275,6 +1412,7 @@ function draw() {
     }
   }
 
+  if (mode === 'math' && state !== 'title') for (const gt of mth.gates) drawGate(gt);
   // Traffic
   const blinkOn = (performance.now() / 150 | 0) % 2 === 0;
   for (const c of cars) {
@@ -1434,8 +1572,10 @@ function setMuted(m) {
 // ---------- Controls ----------
 function startMode(m) {
   mode = m; audio();
-  $('dirt').hidden = $('powLabel').hidden = m === 'music';
+  $('dirt').hidden = $('powLabel').hidden = m !== 'endless';
   $('comboBox').hidden = m !== 'music';
+  $('mathBox').hidden = $('mathQ').hidden = m !== 'math';
+  $('overTitle').textContent = 'WRECKED';
   reset(); state = 'play'; show(null);
   tipNow = null; tipDone = new Set(); freeT = 0; showOffTip(null);
   if (menuMan && menuMan.st === 'wave') {
@@ -1444,10 +1584,11 @@ function startMode(m) {
     Object.assign(menuMan, {st: 'startle', t: 0, dir: 1, ph: 0, sp: 0, y0: menuMan.y, say: first ? 'AAAH!' : 'CATCH ME!', puff: 0});
     if (first) playScream();
   }
+  if (m === 'math') { setupMath(); showCard('math'); }
   if (m === 'endless') showCard('overtake');
 }
 function toMenu() {
-  stopSong(); stopMusic(); state = 'title'; cars = []; parts = []; off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
+  stopSong(); stopMusic(); state = 'title'; cars = []; parts = []; $('mathQ').hidden = true; mth.gates = []; off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
   menuMan = {st: 'wave', t: 0, dir: -1, x: 0, y: 0};
   show('ovTitle');
 }
@@ -1460,6 +1601,13 @@ function startOrResume() {
 // Tap left half = one lane left, right half = one lane right
 function shift(d) {
   if (state !== 'play') return;
+  if (mode === 'math') {
+    if (mth.lock > 0) return;
+    mth.glide = false;                           // a tap during the glide back takes over straight away
+    const n = clamp(pl + d, 0, LANES.length - 1);
+    if (n !== pl) { pl = n; tx = LANES[pl]; beep(440, .04, 'square', .04); }
+    return;
+  }
   if (mode === 'music') {
     musicTap(d);
     const n = clamp(pl + d, 0, LANES.length - 1);
@@ -1578,6 +1726,7 @@ function togglePause() {
 }
 $('bEndless').addEventListener('click', () => startMode('endless'));
 $('bMusic').addEventListener('click', () => startMode('music'));
+$('bMath').addEventListener('click', () => startMode('math'));
 for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', toMenu);
 $('pause').addEventListener('click', togglePause);
 $('dirt').addEventListener('click', toggleOff);
@@ -1603,6 +1752,8 @@ function start(data) {
   $('best1').textContent = $('best2').textContent = best;
   try { mBest = JSON.parse(localStorage.getItem('overtake-mbest')) || mBest; } catch (e) {}
   $('mbest1').textContent = mBest.score ? `${mBest.grade} ${mBest.score}` : '-';
+  try { xBest = +localStorage.getItem('overtake-xbest') || 0; } catch (e) {}
+  $('xbest1').textContent = xBest || '-';
   fit();
   drawMeter();
   requestAnimationFrame(frame);
