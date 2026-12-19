@@ -73,6 +73,8 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 14b. **More visuals:** Spain and Caribbean scenery, Spanish road signs (ALTO, CURVA), papel picado trim around the question box.
 
 ## Parked ideas (not scheduled; owner decides later)
+- **16. Location words (new, owner 2026-12-19):** each place (México, Cusco, Aguas Calientes, Machu Picchu…) should bring up some words that fit that place and not the others, so the words and the trip feel like one game. Not every word has to match. Claude to propose word ideas per place. Needs planning (not in Batch 3).
+- **17. Spanish progress tracking for the owner's Claude project (new, owner 2026-12-19):** a way to track the owner's Spanish progress from the game so it can feed the Claude project they use to learn Spanish. Owner-only first; maybe for all players later. Needs a plan (not in Batch 3).
 - **Big word expansion (KEEP, owner asked not to lose it):** the full plan of ~200–300 new words, so every category has plenty of words at every difficulty. Moved out of Batch 3 to save usage; do it in a later batch.
 - **10. Pronunciation (hear the word):** test first. The owner worries it might feel clunky.
 - **11. Listening mode:** its own separate mode, not mixed in. It needs a "turn your sound on" screen, because the game can't detect the phone's silent switch.
