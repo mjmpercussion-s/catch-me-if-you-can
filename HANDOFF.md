@@ -26,7 +26,7 @@ This file is for the next chat or developer picking up the project. It was writt
 Chat log:
 - A01-01: "Vibe coding": original build, wrote HANDOFF.md (handed off to A01-02)
 - A01-02: Batches 1–2 + Spanish planning (handed off to A01-03)
-- A01-03: Batch 3 · Spanish words (current)
+- A01-03: Batch 3 · Spanish words (Batch 3 done; current)
 
 ## 1. What the app is
 
@@ -132,6 +132,8 @@ Other one-off autopilot scripts used during development were **not saved**: song
 | `README.md` | Two-line description + play link. |
 | `ROADMAP.md` | Running log of "Done" batches and the "Next" list. Written as work happened, so a few older lines are out of date (see section 10). |
 | `HANDOFF.md` | This file. |
+| `words.csv` | **The Spanish word list** (english, spanish, category, difficulty, region). Editable on GitHub. The game loads it at start; bad rows are skipped. |
+| `tools/syncwords.py` | Copies `words.csv` into the backup list inside `index.html` (`WORDS_BACKUP`). Run after editing the CSV. |
 | `tools/loadcheck.js` | Load-error check (Playwright). |
 | `tools/sim/make.py`, `tools/sim/run.js` | Traffic fairness simulation. |
 | `tools/songmaker/index.html` | Separate "Overtake song maker" page: a note grid, chords per bar and tempo. **COPY SONG** exports text (`OVERTAKE SONG / name / bpm / melody / chords`) that the owner can paste to Claude to turn into a song. Not linked from the game. It uses one note per beat, so it can't express Neon Sprint's eighth-note grid. |
@@ -365,6 +367,16 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - **Places (Spanish only):** `PLACES` = México → Cusco → Aguas Calientes → Machu Picchu (loops). Every 10 correct answers `arrive(i)` plays a 3.2 s zoomed-out scene (`#arrive`, SVG symbols `s-MX/s-CU/s-AC/s-MP`) with a "BIENVENIDOS A …" banner. Questions are held while `mth.arr > 0`. Peru uses the `grass` ground.
 - **Roadside icons (Spanish only):** smooth SVG icons in `#scen` (`spawnIcon`/`placeIcons`). Pixel deco is off in Spanish mode. The flags of Argentina, Chile and Colombia show up 15% of the time (no scenery for them yet).
 
+### Batch 3 changes (2026-12-19)
+- **Words in `words.csv`** (171 words). `loadWords()` parses it (`parseCSV`), skips bad/repeated rows. Fetched at start (not on `file://`); `WORDS_BACKUP` (same CSV text inside `index.html`) is used until/unless the file loads. Keep them in sync with `tools/syncwords.py`.
+- **Categories** `CATS` (10). The CSV category column only needs the first word (Animals, Numbers, Calendar, Colours/Colors, Food, People, Home, Places, Nature, Actions).
+- **Wrong answers** come from the same pairing group (`PAIR_GROUPS`: colours, days, seasons, holidays, greetings, family, body, clothes, transport), else the same category. `PAIR_BY_GROUP = false` switches to "any word in the category". A wrong answer never has the same English or Spanish as the right one (carro/coche safety rule).
+- **Setup screen** `#ovEs` (`openEsSetup`, `drawEsSetup`, `esStart`): EASY / MEDIUM / HARD / CLIMB, explanation line `ES_INFO`, category buttons with word counts, SELECT ALL, warnings when too few words (`fixedPool` borrows the nearest difficulty if under 6 words).
+- **CLIMB** (`climbDs`): level 1 easy, 2 easy+medium, 3 medium, 4 medium+hard, 5 hard, 6+ all. Levels are every 5 right answers in every difficulty (reading time shrinks per level).
+- **Missed words** on game over (`mth.missed`, `showMissed`, `#missed`). Spanish only.
+- **Region tag** under the question (`#mathQ .rg`), e.g. [MEXICO]. `fitQ()` shrinks long questions to fit.
+- **Arrival** is now a framed box (`#arrive`) over most of the screen; its bottom is set in `arrive()` so the player's car stays visible below. Fade + slight grow instead of the big zoom. Roadside icons are no longer cleared at arrival (old ones scroll away).
+
 ### Math mode (`mode='math'`, `pack='math'`)
 - **Gates:**
   - Each gate has a red/white barrier in the middle lane and two answer boards (crisp HTML text) in the side lanes. Question box at the top.
@@ -422,6 +434,9 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 | `overtake-menuscream` | Menu scream already played |
 | `overtake-manintro` | First-timer stick man progress |
 | `overtake-esdir` | Spanish direction: `es` (answer in Spanish) or `en` (answer in English) |
+| `overtake-esbest` | Spanish **CLIMB** best (the old single Spanish best, kept) |
+| `overtake-esbests` | Spanish bests `{easy, medium, hard}` |
+| `overtake-esset` | Spanish setup `{diff, cats}` |
 
 Bests are **not** split by speed setting yet.
 

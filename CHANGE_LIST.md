@@ -11,6 +11,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Watch the chat's context size.** At the end of each batch (or sooner if the chat gets long), tell the owner if it's time to start a fresh chat, and make sure everything is saved here and in `HANDOFF.md` first.
 
 ## Reminders for the owner (Claude must bring these up)
+- **Batch 3 to test on your phone:** the CLIMB explanation line, colours paired with colours (rojo vs azul; may change after testing, it's one setting: `PAIR_BY_GROUP`), the bigger arrival box.
 - **Firebase leaderboard:** on hold (owner hasn't set up Firebase yet). Remind after each batch.
 - **When Batch 3 is done:** ask about "missed words come up more often" (item 9b).
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
@@ -19,7 +20,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 ## Status
 - **Batch 1: DONE, live.** Pause MAIN MENU button (quitting counts toward your best, every mode), wider road in Math/Spanish, clear bold text for questions and answers, reverse-translate switch (TO ESP / TO ENG), MPH hidden in Math/Spanish.
 - **Batch 2: DONE, live.** Final answer layout (below), arrival scenes every 10 correct answers (México → Cusco → Aguas Calientes → Machu Picchu, loops), smooth roadside icons and flags, TEXT EN / TEXTO ES switch for Spanish mode, quiz buttons moved to the bottom right.
-- **Batch 3: NEXT, not started.** The word system (items 2, 3, 4, 9).
+- **Batch 3: DONE, live (2026-12-19).** Words now in `words.csv` (171 words, 39 new), new SPANISH setup screen (EASY / MEDIUM / HARD / CLIMB + 10 category checkboxes, remembered), a best score per difficulty (CLIMB keeps the old Spanish best), missed words on the game-over screen, region tags (e.g. [MEXICO], [SPAIN]), and the bigger framed arrival box with the game still moving around it (item 15).
 - **Batch 4: later.** Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b).
 
 ## Final decisions already built (don't undo)
@@ -30,7 +31,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Sombreros and ponchos are in**, shown as real clothing in real scenes, never as joke characters.
 - **Flags so far:** Mexico, Peru (with scenery); Argentina, Chile, Colombia (roadside flags only). Brazil is left out (Portuguese-speaking); add it only if the owner asks.
 
-## Batch 3: the word system (next)
+## Batch 3: the word system (DONE, details kept for reference)
 2. **Words in a CSV file** in the repo, editable on GitHub in the browser.
    - Columns: English, Spanish, category, difficulty (Easy/Medium/Hard), region (optional, e.g. SPAIN or MEXICO).
    - The game reads it at start. Bad rows are skipped. A built-in backup copy keeps the game working if the file can't load.

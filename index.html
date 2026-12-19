@@ -132,14 +132,15 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #boards{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #scen{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #scen svg{position:absolute}
-#arrive{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;transform-origin:50% 88%;opacity:0}
+#arrive{position:absolute;z-index:1;top:calc(env(safe-area-inset-top) + 64px);left:14px;right:14px;bottom:30%;pointer-events:none;overflow:hidden;opacity:0;
+  border:4px solid var(--gold);box-shadow:0 0 0 4px #1b1420,6px 6px 0 6px #0008}
 #arrive[hidden]{display:none}
 #arrive.on{animation:arr 3.2s ease-in-out forwards}
-@keyframes arr{0%{opacity:0;transform:scale(3)}20%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+@keyframes arr{0%{opacity:0;transform:scale(.9)}14%{opacity:1;transform:scale(1)}86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
 #arrive .ascene{position:absolute;inset:0;width:100%;height:100%}
 #arrive .aroad{position:absolute;top:0;bottom:0;left:50%;background:#3b3946;border-left:3px solid #f2c230;border-right:3px solid #f2efe6}
 #arrive .acar{position:absolute;left:50%;bottom:12%;background:#2f7fd6;border:2px solid #1b1a22}
-#arrive .aban{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 90px);transform:translateX(-50%);background:#1b1420e0;border:2px solid var(--gold);padding:10px 16px;text-align:center;font:800 13px var(--clear);letter-spacing:2px;white-space:nowrap;box-shadow:3px 3px 0 #000a}
+#arrive .aban{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#1b1420e0;border:2px solid var(--gold);padding:10px 16px;text-align:center;font:800 13px var(--clear);letter-spacing:2px;white-space:nowrap;box-shadow:3px 3px 0 #000a}
 #arrive .aban b{display:block;font-size:28px;letter-spacing:1px;margin-top:4px}
 #arrive .aban small{display:block;font-size:12px;margin-top:4px;color:var(--gold)}
 #arrive .aban small:empty{display:none}
@@ -151,6 +152,35 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #mathQ small{display:block;font-size:8px;color:var(--gold);margin-top:8px}
 #mathQ.new b{animation:qpop .35s ease-out}
 @keyframes qpop{0%{transform:scale(1.4);color:var(--gold)}100%{transform:scale(1)}}
+#mathQ .rg{display:block;font-size:11px;color:var(--gold);margin-top:4px;letter-spacing:1px}
+#missed{width:min(100%,340px);background:#1b1420e6;border:2px solid #ff7a6a;padding:8px 12px;text-align:left;font:800 15px/1.25 var(--clear);text-shadow:none}
+#missed[hidden]{display:none}
+#missed h3{margin:0 0 6px;font:400 10px 'Press Start 2P',monospace;color:#ff7a6a;text-align:center}
+#missed table{width:100%;border-collapse:collapse}
+#missed td{padding:4px 2px;border-top:1px solid #fff8ec22}
+#missed .a{color:#7fe07f;text-align:right;padding-left:10px}
+#missed .rg{color:var(--gold);font-size:11px}
+#ovEs{z-index:3;background:#1b1420f2;gap:clamp(5px,1.4vh,14px);padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px);overflow-y:auto;justify-content:safe center}
+#ovOver.ms{gap:9px}
+#ovEs>*{flex-shrink:0}
+#ovEs h1{font-size:clamp(24px,8vw,30px)}
+#ovEs .lbl{font-size:10px;color:#d8c8b8}
+#esDiff{display:flex;gap:6px;width:min(100%,360px)}
+#esDiff button{flex:1;width:auto;height:auto;padding:8px 2px;font-size:clamp(8px,2.6vw,10px);display:flex;flex-direction:column;gap:6px;align-items:center}
+#esDiff small{font-size:7px;color:#d8c8b8}
+#esDiff .on{background:var(--gold);color:#1b1420!important}
+#esDiff .on small{color:#1b1420b0}
+#esInfo{font:700 13px/1.3 var(--clear);color:#7fd0ff;max-width:340px;min-height:2.6em}
+#esInfo i{display:block;font-style:normal;color:#ffb36a;margin-top:3px}
+#esCats{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(100%,360px)}
+#esCats button{width:auto;height:auto;min-height:clamp(32px,5.6vh,42px);display:flex;align-items:center;gap:7px;padding:4px 6px;font:800 12.5px/1.15 var(--clear);text-align:left;border-color:#fff8ec88;box-shadow:2px 2px 0 #000a}
+#esCats button .n{color:#d8c8b8;font-weight:600;font-size:11px;margin-left:auto}
+#esCats button.off{color:#8a8290;border-color:#8a829066}
+#esCats button.all{grid-column:1/3;justify-content:center;border-color:var(--gold);color:var(--gold)}
+#esCats .bx{width:16px;height:16px;border:2px solid currentColor;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+#esCats .bx.x{background:var(--gold);color:#1b1420;border-color:var(--gold)}
+#esGo{background:var(--gold);color:#1b1420;border-color:#fff8ec;height:56px!important;min-width:200px!important;font-size:20px!important}
+#ovEs .menu{gap:10px}
 #lives{color:#e83b3b;letter-spacing:2px}
 #lives i{font-style:normal;color:#5a4a5a}
 #modeCard.spanish h2{color:#ffd23f;text-shadow:3px 3px 0 #e83b3b,6px 6px 0 #000;transform:rotate(-3deg)}
@@ -276,6 +306,7 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p id="newBest" class="blink" hidden>NEW BEST!</p>
     <p class="dim"><span id="lBest">BEST</span> <span id="best2">0</span></p>
     <p class="dim" id="stats"></p>
+    <div id="missed" hidden><h3 id="missedT">MISSED WORDS</h3><table><tbody id="missedL"></tbody></table></div>
     <p class="blink" id="retry">TAP TO RETRY</p>
     <div class="menu"><button class="alt mnu" id="overMenu">MENU</button></div>
   </div>
@@ -284,6 +315,15 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <div id="mspd"></div>
     <div id="songList"></div>
     <div class="menu"><button class="alt mnu">BACK</button></div>
+  </div>
+  <div class="ov" id="ovEs">
+    <h1>SPANISH</h1>
+    <p class="lbl">DIFFICULTY</p>
+    <div id="esDiff"></div>
+    <p id="esInfo"></p>
+    <p class="lbl">WORDS</p>
+    <div id="esCats"></div>
+    <div class="menu"><button id="esGo">START</button><button class="alt mnu">BACK</button></div>
   </div>
   <div class="ov" id="ovDone">
     <h1>SONG<br>CLEAR</h1>
@@ -475,7 +515,7 @@ function reset() {
 }
 
 function show(id) {
-  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs']) $(o).classList.toggle('on', o === id);
+  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs', 'ovEs']) $(o).classList.toggle('on', o === id);
   $('scen').style.visibility = id === 'ovPause' ? 'hidden' : '';
   $('boards').style.visibility = id === 'ovPause' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
   $('arrive').style.animationPlayState = id === 'ovPause' ? 'paused' : 'running';
@@ -1131,37 +1171,288 @@ function finishSong() {
 }
 
 // ---------- Spanish words ----------
-// [English, Spanish, tier, group]. Tier 1 = most common. Wrong answers come from the same group so they look believable.
-// Every Spanish word appears once, and each English word has one clear standard translation.
-const ES = [
-  ['DOG','perro',1,'an'], ['CAT','gato',1,'an'], ['HORSE','caballo',2,'an'], ['COW','vaca',2,'an'], ['MOUSE','ratón',2,'an'], ['BIRD','pájaro',2,'an'],
-  ['RED','rojo',1,'co'], ['BLUE','azul',1,'co'], ['GREEN','verde',1,'co'], ['BLACK','negro',1,'co'], ['WHITE','blanco',1,'co'], ['YELLOW','amarillo',1,'co'],
-  ['ONE','uno',1,'nu'], ['TWO','dos',1,'nu'], ['THREE','tres',1,'nu'], ['FOUR','cuatro',1,'nu'], ['FIVE','cinco',1,'nu'],
-  ['SIX','seis',1,'nu'], ['SEVEN','siete',1,'nu'], ['EIGHT','ocho',1,'nu'], ['NINE','nueve',1,'nu'], ['TEN','diez',1,'nu'],
-  ['HELLO','hola',1,'gr'], ['GOODBYE','adiós',1,'gr'], ['YES','sí',1,'gr'], ['PLEASE','por favor',1,'gr'], ['THANK YOU','gracias',1,'gr'],
-  ['HOUSE','casa',1,'ho'], ['BOOK','libro',1,'ho'], ['DOOR','puerta',2,'ho'], ['WINDOW','ventana',2,'ho'], ['TABLE','mesa',2,'ho'],
-  ['CHAIR','silla',2,'ho'], ['BED','cama',2,'ho'], ['KITCHEN','cocina',2,'ho'],
-  ['WATER','agua',1,'fo'], ['MILK','leche',1,'fo'], ['BREAD','pan',1,'fo'], ['APPLE','manzana',1,'fo'], ['CHEESE','queso',2,'fo'],
-  ['EGG','huevo',2,'fo'], ['RICE','arroz',2,'fo'], ['COFFEE','café',2,'fo'], ['SALT','sal',2,'fo'], ['SUGAR','azúcar',2,'fo'], ['LEMON','limón',2,'fo'],
-  ['MOTHER','madre',1,'pe'], ['FATHER','padre',1,'pe'], ['BOY','niño',1,'pe'], ['GIRL','niña',1,'pe'],
-  ['MAN','hombre',5,'pe'], ['WOMAN','mujer',5,'pe'], ['BROTHER','hermano',5,'pe'], ['SISTER','hermana',5,'pe'],
-  ['SUN','sol',1,'na'], ['MOON','luna',1,'na'], ['TREE','árbol',2,'na'], ['FLOWER','flor',2,'na'], ['SEA','mar',5,'na'], ['RAIN','lluvia',5,'na'], ['SNOW','nieve',5,'na'],
-  ['HAND','mano',2,'bo'], ['FOOT','pie',2,'bo'], ['HEAD','cabeza',2,'bo'], ['EYE','ojo',2,'bo'], ['MOUTH','boca',2,'bo'], ['NOSE','nariz',2,'bo'], ['HEART','corazón',2,'bo'],
-  ['TO EAT','comer',3,'ve'], ['TO DRINK','beber',3,'ve'], ['TO RUN','correr',3,'ve'], ['TO SLEEP','dormir',3,'ve'], ['TO READ','leer',3,'ve'],
-  ['TO WRITE','escribir',3,'ve'], ['TO SPEAK','hablar',3,'ve'], ['TO OPEN','abrir',3,'ve'], ['TO CLOSE','cerrar',3,'ve'], ['TO BUY','comprar',3,'ve'],
-  ['TO SING','cantar',3,'ve'], ['TO DANCE','bailar',3,'ve'], ['TO SWIM','nadar',3,'ve'], ['TO COOK','cocinar',3,'ve'], ['TO LEARN','aprender',3,'ve'],
-  ['TO HELP','ayudar',3,'ve'], ['TO WORK','trabajar',3,'ve'], ['TO LIVE','vivir',3,'ve'], ['TO WALK','caminar',3,'ve'], ['TO LISTEN','escuchar',3,'ve'],
-  ['BIG','grande',4,'ad'], ['SMALL','pequeño',4,'ad'], ['HOT','caliente',4,'ad'], ['COLD','frío',4,'ad'], ['HAPPY','feliz',4,'ad'],
-  ['SAD','triste',4,'ad'], ['FAST','rápido',4,'ad'], ['SLOW','lento',4,'ad'], ['NEW','nuevo',4,'ad'], ['OLD','viejo',4,'ad'],
-  ['GOOD','bueno',4,'ad'], ['BAD','malo',4,'ad'], ['EASY','fácil',4,'ad'], ['DIFFICULT','difícil',4,'ad'], ['UGLY','feo',4,'ad'],
-  ['TODAY','hoy',4,'ti'], ['TOMORROW','mañana',4,'ti'], ['YESTERDAY','ayer',4,'ti'], ['DAY','día',4,'ti'], ['NIGHT','noche',4,'ti'], ['WEEK','semana',4,'ti'], ['YEAR','año',4,'ti'],
-  ['CITY','ciudad',5,'pl'], ['STREET','calle',5,'pl'], ['SCHOOL','escuela',5,'pl'], ['BEACH','playa',5,'pl'], ['MONEY','dinero',5,'pl'],
-  ['TRAIN','tren',5,'tr'], ['PLANE','avión',5,'tr'], ['BICYCLE','bicicleta',5,'tr'],
-  ['SHIRT','camisa',5,'cl'], ['SHOE','zapato',5,'cl'], ['HAT','sombrero',5,'cl'],
-  ['SPRING','primavera',5,'se'], ['SUMMER','verano',5,'se'], ['WINTER','invierno',5,'se'], ['AUTUMN','otoño',5,'se'],
-  ['MONDAY','lunes',5,'da'], ['TUESDAY','martes',5,'da'], ['WEDNESDAY','miércoles',5,'da'], ['THURSDAY','jueves',5,'da'],
-  ['FRIDAY','viernes',5,'da'], ['SATURDAY','sábado',5,'da'], ['SUNDAY','domingo',5,'da'],
-];
+// The word list lives in words.csv (columns: english, spanish, category, difficulty, region), which can be edited on GitHub.
+// The game loads it at start and skips bad rows. WORDS_BACKUP is a copy that keeps the game working if the file can't
+// load (e.g. inside the Claude artifact). After editing words.csv, run tools/syncwords.py to refresh this copy.
+const WORDS_BACKUP = `english,spanish,category,difficulty,region
+dog,perro,Animals,Easy,
+cat,gato,Animals,Easy,
+fish,pez,Animals,Easy,
+bear,oso,Animals,Easy,
+duck,pato,Animals,Easy,
+lion,león,Animals,Easy,
+horse,caballo,Animals,Medium,
+cow,vaca,Animals,Medium,
+mouse,ratón,Animals,Medium,
+bird,pájaro,Animals,Medium,
+pig,cerdo,Animals,Medium,
+rabbit,conejo,Animals,Medium,
+monkey,mono,Animals,Medium,
+frog,rana,Animals,Medium,
+elephant,elefante,Animals,Medium,
+snake,serpiente,Animals,Hard,
+turtle,tortuga,Animals,Hard,
+butterfly,mariposa,Animals,Hard,
+one,uno,Numbers,Easy,
+two,dos,Numbers,Easy,
+three,tres,Numbers,Easy,
+four,cuatro,Numbers,Easy,
+five,cinco,Numbers,Easy,
+six,seis,Numbers,Medium,
+seven,siete,Numbers,Medium,
+eight,ocho,Numbers,Medium,
+nine,nueve,Numbers,Medium,
+ten,diez,Numbers,Medium,
+today,hoy,Calendar & time,Easy,
+day,día,Calendar & time,Easy,
+night,noche,Calendar & time,Easy,
+year,año,Calendar & time,Easy,
+tomorrow,mañana,Calendar & time,Medium,
+yesterday,ayer,Calendar & time,Medium,
+week,semana,Calendar & time,Medium,
+summer,verano,Calendar & time,Medium,
+winter,invierno,Calendar & time,Medium,
+Monday,lunes,Calendar & time,Medium,
+Tuesday,martes,Calendar & time,Medium,
+Friday,viernes,Calendar & time,Medium,
+Sunday,domingo,Calendar & time,Medium,
+Christmas,Navidad,Calendar & time,Medium,
+birthday,cumpleaños,Calendar & time,Medium,
+New Year's Day,Año Nuevo,Calendar & time,Medium,
+spring,primavera,Calendar & time,Hard,
+autumn,otoño,Calendar & time,Hard,
+Wednesday,miércoles,Calendar & time,Hard,
+Thursday,jueves,Calendar & time,Hard,
+Saturday,sábado,Calendar & time,Hard,
+Christmas Eve,Nochebuena,Calendar & time,Hard,
+Easter,Pascua,Calendar & time,Hard,
+Day of the Dead,Día de Muertos,Calendar & time,Hard,MEXICO
+red,rojo,Colours & describing,Easy,
+blue,azul,Colours & describing,Easy,
+green,verde,Colours & describing,Easy,
+black,negro,Colours & describing,Easy,
+white,blanco,Colours & describing,Easy,
+big,grande,Colours & describing,Easy,
+good,bueno,Colours & describing,Easy,
+bad,malo,Colours & describing,Easy,
+new,nuevo,Colours & describing,Easy,
+yellow,amarillo,Colours & describing,Medium,
+small,pequeño,Colours & describing,Medium,
+cold,frío,Colours & describing,Medium,
+happy,feliz,Colours & describing,Medium,
+sad,triste,Colours & describing,Medium,
+fast,rápido,Colours & describing,Medium,
+old,viejo,Colours & describing,Medium,
+easy,fácil,Colours & describing,Medium,
+hot,caliente,Colours & describing,Hard,
+slow,lento,Colours & describing,Hard,
+difficult,difícil,Colours & describing,Hard,
+ugly,feo,Colours & describing,Hard,
+water,agua,Food & drink,Easy,
+milk,leche,Food & drink,Easy,
+bread,pan,Food & drink,Easy,
+coffee,café,Food & drink,Easy,
+apple,manzana,Food & drink,Medium,
+cheese,queso,Food & drink,Medium,
+rice,arroz,Food & drink,Medium,
+salt,sal,Food & drink,Medium,
+lemon,limón,Food & drink,Medium,
+egg,huevo,Food & drink,Hard,
+sugar,azúcar,Food & drink,Hard,
+hello,hola,People & body,Easy,
+goodbye,adiós,People & body,Easy,
+yes,sí,People & body,Easy,
+please,por favor,People & body,Easy,
+thank you,gracias,People & body,Easy,
+mother,madre,People & body,Easy,
+father,padre,People & body,Easy,
+boy,niño,People & body,Easy,
+girl,niña,People & body,Easy,
+man,hombre,People & body,Medium,
+woman,mujer,People & body,Medium,
+brother,hermano,People & body,Medium,
+sister,hermana,People & body,Medium,
+hand,mano,People & body,Medium,
+foot,pie,People & body,Medium,
+head,cabeza,People & body,Medium,
+eye,ojo,People & body,Medium,
+mouth,boca,People & body,Medium,
+nose,nariz,People & body,Hard,
+heart,corazón,People & body,Hard,
+house,casa,Home & clothes,Easy,
+book,libro,Home & clothes,Easy,
+table,mesa,Home & clothes,Easy,
+bed,cama,Home & clothes,Easy,
+door,puerta,Home & clothes,Medium,
+chair,silla,Home & clothes,Medium,
+shirt,camisa,Home & clothes,Medium,
+shoe,zapato,Home & clothes,Medium,
+hat,sombrero,Home & clothes,Medium,
+window,ventana,Home & clothes,Hard,
+kitchen,cocina,Home & clothes,Hard,
+train,tren,Places & travel,Easy,
+car,carro,Places & travel,Easy,
+park,parque,Places & travel,Easy,
+beach,playa,Places & travel,Easy,
+city,ciudad,Places & travel,Medium,
+street,calle,Places & travel,Medium,
+school,escuela,Places & travel,Medium,
+plane,avión,Places & travel,Medium,
+store,tienda,Places & travel,Medium,
+market,mercado,Places & travel,Medium,
+boat,barco,Places & travel,Medium,
+bus,autobús,Places & travel,Medium,
+restaurant,restaurante,Places & travel,Medium,
+money,dinero,Places & travel,Medium,
+car,coche,Places & travel,Medium,SPAIN
+bicycle,bicicleta,Places & travel,Hard,
+church,iglesia,Places & travel,Hard,
+airport,aeropuerto,Places & travel,Hard,
+library,biblioteca,Places & travel,Hard,
+sun,sol,Nature & weather,Easy,
+moon,luna,Nature & weather,Easy,
+sea,mar,Nature & weather,Easy,
+flower,flor,Nature & weather,Easy,
+sky,cielo,Nature & weather,Easy,
+tree,árbol,Nature & weather,Medium,
+rain,lluvia,Nature & weather,Medium,
+snow,nieve,Nature & weather,Medium,
+star,estrella,Nature & weather,Medium,
+cloud,nube,Nature & weather,Medium,
+wind,viento,Nature & weather,Medium,
+river,río,Nature & weather,Medium,
+lake,lago,Nature & weather,Medium,
+sand,arena,Nature & weather,Medium,
+mountain,montaña,Nature & weather,Hard,
+forest,bosque,Nature & weather,Hard,
+stone,piedra,Nature & weather,Hard,
+to eat,comer,Actions (verbs),Easy,
+to drink,beber,Actions (verbs),Easy,
+to live,vivir,Actions (verbs),Easy,
+to sing,cantar,Actions (verbs),Easy,
+to dance,bailar,Actions (verbs),Easy,
+to speak,hablar,Actions (verbs),Easy,
+to run,correr,Actions (verbs),Medium,
+to sleep,dormir,Actions (verbs),Medium,
+to read,leer,Actions (verbs),Medium,
+to write,escribir,Actions (verbs),Medium,
+to open,abrir,Actions (verbs),Medium,
+to close,cerrar,Actions (verbs),Medium,
+to buy,comprar,Actions (verbs),Medium,
+to swim,nadar,Actions (verbs),Medium,
+to cook,cocinar,Actions (verbs),Medium,
+to work,trabajar,Actions (verbs),Medium,
+to walk,caminar,Actions (verbs),Medium,
+to learn,aprender,Actions (verbs),Hard,
+to help,ayudar,Actions (verbs),Hard,
+to listen,escuchar,Actions (verbs),Hard,
+`;
+const CATS = [
+  {id: 'an', key: 'animals', name: 'Animals'}, {id: 'nu', key: 'numbers', name: 'Numbers'},
+  {id: 'ca', key: 'calendar', name: 'Calendar & time'}, {id: 'co', key: 'colours', name: 'Colours & describing'},
+  {id: 'fo', key: 'food', name: 'Food & drink'}, {id: 'pe', key: 'people', name: 'People & body'},
+  {id: 'ho', key: 'home', name: 'Home & clothes'}, {id: 'pl', key: 'places', name: 'Places & travel'},
+  {id: 'na', key: 'nature', name: 'Nature & weather'}, {id: 'ac', key: 'actions', name: 'Actions (verbs)'}];
+// Category column: the first word is enough ("Animals", "food", "Colors & describing" all work)
+function catOf(s) {
+  const k = String(s || '').trim().toLowerCase().split(/[^a-z]/)[0].replace(/^colors$/, 'colours');
+  const c = CATS.find(c2 => c2.key === k); return c ? c.id : null;
+}
+// Believable wrong answers: true = a colour's wrong answer is another colour, a day's is another day, etc.
+// false = any word from the same category. (Owner may change this after testing.)
+const PAIR_BY_GROUP = true;
+const PAIR_GROUPS = {
+  colours: 'red|blue|green|black|white|yellow',
+  days: 'monday|tuesday|wednesday|thursday|friday|saturday|sunday',
+  seasons: 'spring|summer|autumn|winter',
+  holidays: "christmas|christmas eve|easter|new year's day|day of the dead|birthday",
+  greetings: 'hello|goodbye|yes|please|thank you',
+  family: 'mother|father|boy|girl|man|woman|brother|sister',
+  body: 'hand|foot|head|eye|mouth|nose|heart',
+  clothes: 'shirt|shoe|hat',
+  transport: 'train|car|plane|boat|bus|bicycle'};
+const GROUP_OF = {};
+for (const [gname, list] of Object.entries(PAIR_GROUPS)) for (const w of list.split('|')) GROUP_OF[w] = gname;
+const DIFFS = ['easy', 'medium', 'hard'];
+function parseCSV(txt) {
+  const out = []; let row = [], f = '', q = false;
+  txt = String(txt).replace(/^\uFEFF/, '');
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) { if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(f); out.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); out.push(row); }
+  return out;
+}
+// Each word: {en (shown in capitals), es, cat, d (0 easy, 1 medium, 2 hard), region, grp (who it's paired with)}
+function loadWords(txt) {
+  const words = [], seen = new Set(); let skipped = 0;
+  parseCSV(txt).forEach((r, i) => {
+    const en = (r[0] || '').trim(), es = (r[1] || '').trim();
+    if (i === 0 && en.toLowerCase() === 'english') return;          // header row
+    if (!r.join('').trim()) return;                                  // blank line
+    const cat = catOf(r[2]), d = DIFFS.indexOf((r[3] || '').trim().toLowerCase()), region = (r[4] || '').trim().toUpperCase();
+    const k = en.toLowerCase() + '|' + es.toLowerCase();
+    if (!en || !es || !cat || d < 0 || seen.has(k)) { skipped++; return; }   // bad or repeated row: skip it
+    seen.add(k);
+    const g2 = GROUP_OF[en.toLowerCase()];
+    words.push({en: en.toUpperCase(), es, cat, d, region, grp: PAIR_BY_GROUP && g2 ? g2 : 'cat-' + cat});
+  });
+  return {words, skipped};
+}
+let WORDS = loadWords(WORDS_BACKUP).words, wordsFrom = 'backup';
+if (location.protocol !== 'file:') try {   // a file opened straight from the computer can't load other files
+  fetch('words.csv', {cache: 'no-cache'}).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
+    const w = loadWords(t);
+    if (w.words.length >= 10) { WORDS = w.words; wordsFrom = 'file'; if ($('ovEs').classList.contains('on')) drawEsSetup(); }
+  }).catch(() => {});
+} catch (e) {}
+// Spanish setup (difficulty + categories), remembered between visits
+const ES_DIFFS = ['easy', 'medium', 'hard', 'climb'];
+const ES_DNAME = {easy: ['EASY', 'FÁCIL'], medium: ['MEDIUM', 'MEDIO'], hard: ['HARD', 'DIFÍCIL'], climb: ['CLIMB', 'PROGRESIVO']};
+const ES_INFO = {easy: 'EASY: short, common words. It gets faster as you go.',
+  medium: 'MEDIUM: everyday words. It gets faster as you go.',
+  hard: 'HARD: longer, trickier words. It gets faster as you go.',
+  climb: 'CLIMB: starts with easy words and gets harder every 5 right answers.'};
+let esSet = {diff: 'climb', cats: CATS.map(c => c.id)};
+try {
+  const s = JSON.parse(localStorage.getItem('overtake-esset'));
+  if (s && ES_DIFFS.includes(s.diff) && Array.isArray(s.cats)) esSet = {diff: s.diff, cats: s.cats.filter(id => CATS.some(c => c.id === id))};
+} catch (e) {}
+const saveEsSet = () => { try { localStorage.setItem('overtake-esset', JSON.stringify(esSet)); } catch (e) {} };
+// Bests: CLIMB keeps the old single Spanish best (overtake-esbest); Easy/Medium/Hard have their own
+let esBests = {easy: 0, medium: 0, hard: 0};
+try { const b = JSON.parse(localStorage.getItem('overtake-esbests')); if (b) for (const k of DIFFS) esBests[k] = +b[k] || 0; } catch (e) {}
+const esBestOf = d => d === 'climb' ? esBest : esBests[d];
+function setEsBest(d, sc) {
+  try {
+    if (d === 'climb') { esBest = sc; localStorage.setItem('overtake-esbest', sc); }
+    else { esBests[d] = sc; localStorage.setItem('overtake-esbests', JSON.stringify(esBests)); }
+  } catch (e) {}
+  $('esbest1').textContent = Math.max(esBest, ...Object.values(esBests)) || '-';
+}
+const esPool = ds => WORDS.filter(w => esSet.cats.includes(w.cat) && ds.includes(w.d));
+// Words for a fixed difficulty; if the ticked categories have too few, borrow from the nearest difficulty
+const NEAR = [[0, 1, 2], [1, 0, 2], [2, 1, 0]];
+function fixedPool(d) {
+  let ds = [d], pool = esPool(ds);
+  for (const n of NEAR[d].slice(1)) { if (pool.length >= 6) break; ds = [...ds, n]; pool = esPool(ds); }
+  return {pool, borrowed: ds.length > 1};
+}
+// CLIMB: level 1 easy, 2 easy+medium, 3 medium, 4 medium+hard, 5 hard, 6+ everything (each level = 5 right answers)
+function climbDs(lv) {
+  const r = Math.random();
+  if (lv <= 1) return [0];
+  if (lv === 2) return [r < .5 ? 0 : 1];
+  if (lv === 3) return r < .3 ? [0] : [1];
+  if (lv === 4) return [r < .5 ? 1 : 2];
+  if (lv === 5) return r < .3 ? [0, 1] : [2];
+  return [0, 1, 2];
+}
 let esRecent = [];
 // Language of the game's own text in Spanish mode (saved): 'en' or 'es'
 let lang = 'en';
@@ -1195,18 +1486,22 @@ function cycleDir() {
   pop(esDir === 'es' ? L('NEXT: ANSWER IN SPANISH', 'AHORA: RESPONDE EN ESPAÑOL') : L('NEXT: ANSWER IN ENGLISH', 'AHORA: RESPONDE EN INGLÉS')); beep(660, .08, 'triangle', .08);
 }
 function makeWordQ(lv) {
-  // Levels 1-5 focus on that tier (with some review of easier words); level 6+ mixes everything
-  let pool = lv >= 6 ? ES : ES.filter(w => Math.random() < .7 ? w[2] === lv : w[2] < lv);
-  if (!pool.length) pool = ES.filter(w => w[2] <= lv);
-  let fresh = pool.filter(w => !esRecent.includes(w[0]));
+  let pool = esSet.diff === 'climb' ? esPool(climbDs(lv)) : fixedPool(DIFFS.indexOf(esSet.diff)).pool;
+  if (!pool.length) pool = esPool([0, 1, 2]);
+  if (!pool.length) pool = WORDS;                // safety net: never run out of words
+  let fresh = pool.filter(w2 => !esRecent.includes(w2));
   if (!fresh.length) fresh = pool;
   const w = fresh[ri(0, fresh.length - 1)];
-  esRecent = [w[0], ...esRecent].slice(0, 10);
-  let others = ES.filter(o => o[3] === w[3] && o !== w);
-  if (!others.length) others = ES.filter(o => o !== w);
+  esRecent = [w, ...esRecent].slice(0, Math.min(10, Math.floor(pool.length / 2)));
+  // Wrong answer: same pairing group, else same category, else anything. Never a word with the same English or the
+  // same Spanish (so carro / coche, which are both right in different countries, are never right vs wrong).
+  const ok = o => o !== w && o.en !== w.en && o.es.toLowerCase() !== w.es.toLowerCase();
+  let others = WORDS.filter(o => o.grp === w.grp && ok(o));
+  if (!others.length) others = WORDS.filter(o => o.cat === w.cat && ok(o));
+  if (!others.length) others = WORDS.filter(ok);
   const o = others[ri(0, others.length - 1)];
-  if (esDir === 'en') return {text: w[1], ans: w[0], wrong: o[0], word: true, dir: 'en'};   // Spanish shown, pick the English
-  return {text: w[0], ans: w[1], wrong: o[1], word: true, dir: 'es'};
+  if (esDir === 'en') return {text: w.es, ans: w.en, wrong: o.en, word: true, dir: 'en', tag: w.region};   // Spanish shown, pick the English
+  return {text: w.en, ans: w.es, wrong: o.es, word: true, dir: 'es', tag: w.region};
 }
 
 // ---------- Spanish-mode places ----------
@@ -1234,7 +1529,11 @@ function placeIcons() {
   for (const ic of icons) Object.assign(ic.el.style, {left: (OX + ic.x - ic.w / 2) * S + 'px', top: (ic.y - ic.h) * S + 'px', width: ic.w * S + 'px', height: ic.h * S + 'px'});
 }
 function arrive(i) {
-  const pl2 = PLACES[i], a = $('arrive'), r = stage.getBoundingClientRect(), k = Math.min(r.width / 412, r.height / 640);
+  // A framed box over most of the screen; the road, traffic and your car keep moving around it (car stays visible below)
+  const pl2 = PLACES[i], a = $('arrive'), r = stage.getBoundingClientRect();
+  a.style.bottom = Math.max(0, r.height - (py() - 13) * S) + 'px';
+  a.hidden = false;
+  const k = Math.min(a.offsetWidth / 412, a.offsetHeight / 640);   // offset sizes ignore the pop-in animation's scaling
   $('aUse').setAttribute('href', '#s-' + pl2.id); $('aName').textContent = pl2.name; $('aSub').textContent = pl2.sub;
   a.style.background = pl2.ground === 'grass' ? '#7d9a4a' : '#e0a458';
   Object.assign(a.querySelector('.aroad').style, {width: 72 * k + 'px', marginLeft: -36 * k + 'px'});
@@ -1290,16 +1589,26 @@ function mathGate() {
 }
 function qLabel() {
   const q = mth.cur && mth.cur.q; if (!q) return;
-  if (q.word) { $('mq').innerHTML = `<span class="pre"></span>`; $('mq').firstChild.textContent = q.dir === 'en' ? L('IN ENGLISH:', 'EN INGLÉS:') : L('IN SPANISH:', 'EN ESPAÑOL:'); $('mq').append(q.text); }
+  if (q.word) {
+    $('mq').innerHTML = `<span class="pre"></span>`; $('mq').firstChild.textContent = q.dir === 'en' ? L('IN ENGLISH:', 'EN INGLÉS:') : L('IN SPANISH:', 'EN ESPAÑOL:'); $('mq').append(q.text);
+    if (q.tag) { const t = document.createElement('span'); t.className = 'rg'; t.textContent = `[${q.tag}]`; $('mq').append(t); }   // word used in one country
+  }
   else $('mq').textContent = q.text;
+  fitQ();
   $('mlv').textContent = `${L('LEVEL', 'NIVEL')} ${mLevel()}` + (mth.streak >= 3 ? `  ${L('STREAK', 'RACHA')} x${mMult()}` : '');
+}
+// Shrink the question text if a long word (e.g. DAY OF THE DEAD) doesn't fit its box
+function fitQ() {
+  const b = $('mq'); b.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(b).fontSize);
+  while (b.scrollWidth > b.clientWidth + 1 && fs > 13) b.style.fontSize = --fs + 'px';
 }
 const ansText = q => q.word ? `${q.text} = ${q.ans}` : q.text.replace('?', q.ans);
 const mMult = () => Math.min(5, 1 + Math.floor(mth.streak / 3));
 function mathLives() { $('lives').innerHTML = '♥'.repeat(mth.lives) + `<i>${'♥'.repeat(3 - mth.lives)}</i>`; }
 function setupMath() {
   $('boards').innerHTML = ''; esRecent = [];
-  mth = {gates: [], cur: null, lives: 3, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, T: 6, v: 40, next: 0, glide: false, lock: 0, endIn: 0, place: 0, arr: 0, goPlace: 0};
+  mth = {gates: [], cur: null, lives: 3, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, missed: [], T: 6, v: 40, next: 0, glide: false, lock: 0, endIn: 0, place: 0, arr: 0, goPlace: 0};
   clearIcons(); endArrive();
   pl = 1; px = tx = LANES[1];
   mathLives(); mathGate();
@@ -1324,7 +1633,7 @@ function updateMath(dt) {
     gt.done = true; M.asked++;
     const lane = laneAt(px);
     if (lane === 1) {                            // stayed in the middle: hit the barrier
-      M.lives--; M.streak = 0; pop(`${L('BONK!', '¡PUM!')} ${ansText(gt.q)}`);
+      M.lives--; M.streak = 0; M.missed.push(gt.q); pop(`${L('BONK!', '¡PUM!')} ${ansText(gt.q)}`);
       burst(LANES[1], gt.y, ['#e83b3b', '#fff8ec', '#1b1a22'], 24); shake = .3; noise(.25, .25);
       try { navigator.vibrate?.(120); } catch (e) {}
     } else if (lane === gt.side) {               // right answer
@@ -1336,7 +1645,7 @@ function updateMath(dt) {
       if (pack === 'es' && M.correct % 10 === 0) arrive((M.place + 1) % PLACES.length);
       if (M.correct % 5 === 0 && mLevel() > 1) setTimeout(() => state === 'play' && mode === 'math' && pop(L(`LEVEL ${mLevel()}!`, `¡NIVEL ${mLevel()}!`)), 700);
     } else {                                     // wrong answer
-      M.lives--; M.streak = 0; pop(`${L('NOPE!', '¡NO!')} ${ansText(gt.q)}`);
+      M.lives--; M.streak = 0; M.missed.push(gt.q); pop(`${L('NOPE!', '¡NO!')} ${ansText(gt.q)}`);
       burst(LANES[lane], gt.y, ['#e83b3b', '#1b1a22']); gt.broke = lane; shake = .2; wrongNote();
       try { navigator.vibrate?.(80); } catch (e) {}
     }
@@ -1346,7 +1655,7 @@ function updateMath(dt) {
   }
   if (M.arr > 0) {                               // arriving somewhere new: no questions until the scene has played
     M.arr -= dt;
-    if (M.place !== M.goPlace && M.arr < 2.5) { M.place = M.goPlace; clearIcons(); }   // swap scenery while the scene covers the road
+    if (M.place !== M.goPlace && M.arr < 2.5) M.place = M.goPlace;   // new roadside scenery from here on (old icons scroll away)
     if (M.arr <= 0) endArrive();
   }
   if (pack === 'es') { spawnIcon(dt); for (const ic of icons) ic.y += v * dt; icons = icons.filter(ic => { if (ic.y < H + 20) return true; ic.el.remove(); return false; }); }
@@ -1358,20 +1667,34 @@ function updateMath(dt) {
 }
 function mathOver() {
   state = 'over'; $('mathQ').hidden = true;
-  const sc = mth.score, key = pack === 'es' ? 'esBest' : 'xBest';
-  const prev = pack === 'es' ? esBest : xBest, isBest = sc > prev;
+  const sc = mth.score, es = pack === 'es';
+  const prev = es ? esBestOf(esSet.diff) : xBest, isBest = sc > prev;
   if (isBest) {
-    if (pack === 'es') esBest = sc; else xBest = sc;
-    try { localStorage.setItem(pack === 'es' ? 'overtake-esbest' : 'overtake-xbest', sc); } catch (e) {}
+    if (es) setEsBest(esSet.diff, sc);
+    else { xBest = sc; try { localStorage.setItem('overtake-xbest', sc); } catch (e) {} }
   }
   $('overTitle').textContent = L('OUT OF\nLIVES', 'SIN\nVIDAS');
   $('final').textContent = sc;
-  $('best2').textContent = Math.max(sc, prev); $(pack === 'es' ? 'esbest1' : 'xbest1').textContent = Math.max(sc, prev);
+  $('best2').textContent = Math.max(sc, prev); if (!es) $('xbest1').textContent = Math.max(sc, prev);
+  $('lBest').textContent = L('BEST', 'RÉCORD') + (es ? ` (${L(...ES_DNAME[esSet.diff])})` : '');
+  showMissed(es ? mth.missed : []);
   $('newBest').hidden = !isBest;
   $('stats').textContent = L(`Correct ${mth.correct} / ${mth.asked}\nBest streak ${mth.bestStreak}\nLevel ${mLevel()}`, `Correctas ${mth.correct} / ${mth.asked}\nMejor racha ${mth.bestStreak}\nNivel ${mLevel()}`);
   canRetry = performance.now() + 900;
   $('retry').style.visibility = 'hidden';
   setTimeout(() => { $('retry').style.visibility = ''; show('ovOver'); }, 300);
+}
+// Game over: the words you got wrong, with the right answers
+function showMissed(list) {
+  const box = $('missed'); box.hidden = !list.length; $('ovOver').classList.toggle('ms', !!list.length); if (!list.length) return;
+  $('missedT').textContent = L('MISSED WORDS', 'PALABRAS FALLADAS');
+  const tb = $('missedL'); tb.replaceChildren();
+  for (const q of list) {
+    const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
+    a.className = 'q'; a.textContent = q.text;
+    if (q.tag) { const t = document.createElement('span'); t.className = 'rg'; t.textContent = ` [${q.tag}]`; a.append(t); }
+    b.className = 'a'; b.textContent = q.ans; tr.append(a, b); tb.append(tr);
+  }
 }
 // Barrier in the narrow middle lane, just below the answer boards (so it doesn't take board space)
 function drawGate(gt) {
@@ -1984,7 +2307,7 @@ function startMode(m, pk = pack) {
   applyLang();
   if (m === 'math') spdBtn();
   if (m === 'math' && pk === 'es') dirBtn();
-  $('overTitle').textContent = 'WRECKED';
+  $('overTitle').textContent = 'WRECKED'; $('missed').hidden = true; $('ovOver').classList.remove('ms');
   reset(); state = 'play'; show(null);
   tipNow = null; tipDone = new Set(); freeT = 0; showOffTip(null);
   if (m !== 'endless') menuMan = null;           // the stick man only lives in the main game
@@ -2114,7 +2437,7 @@ addEventListener('keyup', e => {
 addEventListener('keydown', e => {
   const d = (e.key === 'ArrowLeft' || e.key === 'a') ? -1 : (e.key === 'ArrowRight' || e.key === 'd') ? 1 : 0;
   if (d) { if (off && air <= 0) keyDir = d; else if (!e.repeat) shift(d); }
-  else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') startMode('endless'); else { audio(); startOrResume(); } }
+  else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') $('ovEs').classList.contains('on') ? esStart() : $('ovSongs').classList.contains('on') ? 0 : startMode('endless'); else { audio(); startOrResume(); } }
   else if (e.key === 'm' && state === 'title') openSongs();
   else if (e.key === 'p' || e.key === 'Escape') togglePause();
   else if (e.key === 'o') toggleOff();
@@ -2139,7 +2462,47 @@ $('bMusic').addEventListener('click', openSongs);
 $('mspd').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { spd.music = +b.dataset.k; saveSpd(); openSongs(); } });
 $('songList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickSong(+b.dataset.i); startMode('music'); } });
 $('bMath').addEventListener('click', () => startMode('math', 'math'));
-$('bSpan').addEventListener('click', () => startMode('math', 'es'));
+$('bSpan').addEventListener('click', openEsSetup);
+// The SPANISH setup screen (opened from the menu)
+function openEsSetup() { menuMan = null; drawEsSetup(); show('ovEs'); }
+function drawEsSetup() {
+  const dcol = {easy: '#7fe07f', medium: '#ffd23f', hard: '#ff7a6a', climb: '#7fd0ff'};
+  $('esDiff').replaceChildren(...ES_DIFFS.map(d => {
+    const b = document.createElement('button'), n = document.createElement('span'), sm = document.createElement('small');
+    b.dataset.d = d; b.className = esSet.diff === d ? 'on' : ''; n.textContent = ES_DNAME[d][0]; if (esSet.diff !== d) n.style.color = dcol[d];
+    sm.textContent = 'BEST ' + (esBestOf(d) || '-'); b.append(n, sm); return b;
+  }));
+  const di = DIFFS.indexOf(esSet.diff), cnt = c => WORDS.filter(w => w.cat === c && (di < 0 || w.d === di)).length;
+  const all = CATS.every(c => esSet.cats.includes(c.id));
+  const box = on => { const x = document.createElement('span'); x.className = 'bx' + (on ? ' x' : ''); x.textContent = on ? '✓' : ''; return x; };
+  const sa = document.createElement('button'); sa.className = 'all'; sa.dataset.c = 'all'; sa.append(box(all), 'SELECT ALL');
+  $('esCats').replaceChildren(sa, ...CATS.map(c => {
+    const b = document.createElement('button'), on = esSet.cats.includes(c.id), n = document.createElement('span');
+    b.dataset.c = c.id; b.className = on ? '' : 'off'; n.className = 'n'; n.textContent = cnt(c.id);
+    b.append(box(on), c.name, n); return b;
+  }));
+  // Explanation line, plus a warning if the ticked categories are short of words
+  const info = $('esInfo'); info.textContent = ES_INFO[esSet.diff];
+  let warn = '';
+  if (!esSet.cats.length) warn = 'Tick at least one category.';
+  else if (esPool([0, 1, 2]).length < 2) warn = 'Not enough words: tick more categories.';
+  else if (di >= 0 && fixedPool(di).borrowed) warn = `Few ${ES_DNAME[esSet.diff][0].toLowerCase()} words here, so some others are mixed in.`;
+  if (warn) { const i = document.createElement('i'); i.textContent = warn; info.append(i); }
+}
+function esStart() {
+  if (!esSet.cats.length || esPool([0, 1, 2]).length < 2) { drawEsSetup(); wrongNote(); return; }
+  startMode('math', 'es');
+}
+$('esDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; esSet.diff = b.dataset.d; saveEsSet(); drawEsSetup(); beep(660, .05, 'triangle', .06); });
+$('esCats').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.dataset.c;
+  if (id === 'all') esSet.cats = CATS.every(c => esSet.cats.includes(c.id)) ? [] : CATS.map(c => c.id);
+  else esSet.cats = esSet.cats.includes(id) ? esSet.cats.filter(x => x !== id) : [...esSet.cats, id];
+  saveEsSet(); drawEsSetup(); beep(520, .04, 'square', .04);
+});
+$('esGo').addEventListener('click', () => { audio(); esStart(); });
+
 for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', toMenu);
 $('pause').addEventListener('click', togglePause);
 // Quit from the pause screen: the run still counts toward your best
@@ -2150,11 +2513,10 @@ function quitToMenu() {
     if (sc > best) { best = sc; try { localStorage.setItem('overtake-best', best); } catch (e) {} }
     $('best1').textContent = best;
   } else if (mode === 'math') {
-    const sc = mth.score, es = pack === 'es', prev = es ? esBest : xBest;
+    const sc = mth.score, es = pack === 'es', prev = es ? esBestOf(esSet.diff) : xBest;
     if (sc > prev) {
-      if (es) esBest = sc; else xBest = sc;
-      try { localStorage.setItem(es ? 'overtake-esbest' : 'overtake-xbest', sc); } catch (e) {}
-      $(es ? 'esbest1' : 'xbest1').textContent = sc;
+      if (es) setEsBest(esSet.diff, sc);
+      else { xBest = sc; try { localStorage.setItem('overtake-xbest', sc); } catch (e) {} $('xbest1').textContent = sc; }
     }
   } else if (mode === 'music' && curSong) {
     const old = mBests[curSong.id];
@@ -2194,7 +2556,7 @@ function start(data) {
   try { xBest = +localStorage.getItem('overtake-xbest') || 0; } catch (e) {}
   $('xbest1').textContent = xBest || '-';
   try { esBest = +localStorage.getItem('overtake-esbest') || 0; } catch (e) {}
-  $('esbest1').textContent = esBest || '-';
+  $('esbest1').textContent = Math.max(esBest, ...Object.values(esBests)) || '-';
   fit();
   drawMeter();
   requestAnimationFrame(frame);
