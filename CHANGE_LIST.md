@@ -20,7 +20,8 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - Needs more words: today's 132 aren't enough for every category at every difficulty. Claude will add words; the owner should proofread new ones.
    - Remember the player's ticked categories between visits.
 4. **Spanish difficulty modes (Easy / Medium / Hard)** based on the words themselves (how common, how long, how tricky), not car speed. Separate from the existing speed button.
-   - OPEN QUESTIONS: does the run still get harder as you go? Is the best score saved per difficulty?
+   - DECIDED (owner): words stay at the chosen difficulty for the whole run; only the reading time shrinks as you go.
+   - OPEN QUESTION: is the best score saved per difficulty?
 5. **Three answer choices instead of two, on a wider road.** No barrier in the middle; each lane holds a word. The road is widened in this mode so the words fit.
    - OPEN QUESTION: Spanish only, or Math too?
 6. **Clearer, less pixelly text** for the English prompt and the Spanish answer words. Smooth, bold, easy to read.
