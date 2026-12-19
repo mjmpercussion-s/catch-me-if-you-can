@@ -14,6 +14,13 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 - **Batch 3:** items 2, 3, 4, 9 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words, mistake review.
 - **Batch 4:** item 14, part 2 (Spain and Caribbean scenery, Spanish road signs, papel picado trim; owner OK'd these) plus items 8 and 13 — mixed Spanish question types (conjugation, tense spotter, reverse translate first; plus phrases and accent spotting).
 
+## Batch 2 board layout: LOCKED IN (owner, 2026-12-19), replaces items 5's third choice and item 7
+- **2 answers only** (third choice dropped: with 3 lanes the car would start on the middle answer by default).
+- **Narrow middle lane** (just wider than the car), **wide side lanes**, Math and Spanish.
+- **Rectangle boards centred on their lanes**, wider, spilling a little onto the desert; **two-line wrap** for the longest answers.
+- **Barrier sits just below the boards** in the middle lane, so it doesn't take board space.
+- Rejected after mockups: staggered boards, trapezoid boards, 3 boards in a row.
+
 ## Items
 
 1. **Pause menu: add a "MAIN MENU" button.** Takes you back to the main menu from the pause screen. Works in every mode.
