@@ -28,6 +28,7 @@ Chat log:
 - A01-02: Batches 1–2 + Spanish planning (handed off to A01-03)
 - A01-03: Batch 3 · Spanish words: Batch 3 built and live; planned tracking (handed off to A01-04)
 - A01-04: Plan tracking + more words: planned Batches 4–6, made the tracking sheet + friends' guide in Drive, built Batch 4 (save box)
+- A01-05: Batch 5 · More words: the big word expansion
 
 ## 1. What the app is
 
