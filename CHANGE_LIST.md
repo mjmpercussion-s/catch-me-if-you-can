@@ -21,12 +21,16 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Batch 1: DONE, live.** Pause MAIN MENU button (quitting counts toward your best, every mode), wider road in Math/Spanish, clear bold text for questions and answers, reverse-translate switch (TO ESP / TO ENG), MPH hidden in Math/Spanish.
 - **Batch 2: DONE, live.** Final answer layout (below), arrival scenes every 10 correct answers (México → Cusco → Aguas Calientes → Machu Picchu, loops), smooth roadside icons and flags, TEXT EN / TEXTO ES switch for Spanish mode, quiz buttons moved to the bottom right.
 - **Batch 3: DONE, live (2026-12-19).** Words now in `words.csv` (171 words, 39 new), new SPANISH setup screen (EASY / MEDIUM / HARD / CLIMB + 10 category checkboxes, remembered), a best score per difficulty (CLIMB keeps the old Spanish best), missed words on the game-over screen, region tags (e.g. [MEXICO], [SPAIN]), and the bigger framed arrival box with the game still moving around it (item 15).
-- **Batch 4 (planning in A01-04, waiting for "go"):** item 17 tracking, the big word expansion (~350 words, 30–40 per category), item 16 location words. Mixed question types move to Batch 5 (proposed, owner to confirm).
+- **New batch order (owner, 2026-12-19, A01-04):**
+  - **Batch 4: ONLY the "Don't save this run" box**, for every player, controlling whether the run counts toward the in-game best. No tracking export yet. (Open: every mode or Spanish only? Asked.)
+  - **Batch 5: the big word expansion** on its own (~350 words, 30–40 per category; ~1.5 h).
+  - **Batch 6: the rest:** item 17 tracking export to Google Sheets + item 16 location words.
+  - **Batch 7: later** (was Batch 4). Mixed question types etc. (see below).
   - **Decided (owner, 2026-12-19): the "Don't save this run" box is shown to EVERY player.** For normal players it means "this run doesn't count toward my best". For tracked players it means: no best AND no export. (Open: every mode, or Spanish only? Asked.)
   - **Decided: one separate Google Sheet per tracked person** (own sheet, own script, own private code), so each can be shared, moved or deleted without touching anyone else's. The phone stores that person's script link + code (given once by a special link), so adding a friend needs no game change.
   - Sheet script: `tools/tracking/Code.gs` (Runs tab + Words tab; skips repeat sends; checks the code). The private code is NEVER put in the repo.
   - Owner setup steps for their own sheet: given in A01-04.
-- **Batch 5: later** (was Batch 4). Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b).
+- **Batch 7: later** (was Batch 4). Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b).
 
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.
