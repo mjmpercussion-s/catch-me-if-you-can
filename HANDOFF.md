@@ -17,6 +17,16 @@ This file is for the next chat or developer picking up the project. It was writt
 
 ---
 
+## 0. Chat naming rule and chat log
+- Every chat is named `CM-<number> · <what it's for>` (CM = Catch Me). The number goes up by 1 for each new chat.
+- When a chat hands off, the old chat is renamed `✅ DONE → CM-<new number> · …`.
+- The full rule is in CLAUDE.md (Claude Code reads it automatically in every new chat).
+
+Chat log:
+- CM-01: older chat that wrote HANDOFF.md (the owner renames it by hand if it's not a Claude Code chat)
+- CM-02: Batches 1–2 + Spanish planning (handed off to CM-03)
+- CM-03: Batch 3 (next)
+
 ## 1. What the app is
 
 **Catch Me If You Can** is a retro pixel-art arcade driving game for phones, held upright and played with taps and drags.
