@@ -43,3 +43,6 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
      b. Questions come in short runs of the same type (3–5 in a row) with a quick "NEXT: OPPOSITES" card when it changes, not a random switch every question.
      c. Wrong answers never include a "trap" from another type (e.g. for "opposite of GRANDE", never offer "big").
    - Tense questions must name the exact tense and person (Spanish has two common past tenses: estuvo vs estaba).
+9. **Mistake review after a run** (owner likes it). The game-over screen shows the questions you got wrong with the right answers. Proposed batch: 2.
+   - OPEN QUESTION: should missed words also come up more often in later runs, or just be shown after the run?
+10. **Hear the word spoken (pronunciation).** Owner unsure whether it would feel clunky or annoying. **Not to be built yet**: do a small test first, then the owner decides. (Would use the phone's built-in voice, so quality varies by phone and it needs sound on.)
