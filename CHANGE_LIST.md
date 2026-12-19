@@ -54,7 +54,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Which Spanish:** Latin American by default. A word specific to one place gets a small region tag, e.g. [SPAIN]. Safety rule: two answers that are each correct in different countries (carro / coche) must never appear as right vs wrong in the same question.
 - Today's word list is still inside `index.html` (`ES`, 132 words with old tiers 1–5 and short group codes). Batch 3 converts it.
 - Rough estimate: about 1.5 h (option B).
-- **Decided (owner, 2026-12-19):** the old single Spanish best carries over as the **Medium** best (close, not exact: the old mode started easy and got harder).
+- **Decided (owner, 2026-12-19):** add a **4th difficulty that climbs** from easier to harder words, like the old mode. It keeps the old Spanish best. The new Easy, Medium and Hard start with no best. (Name not chosen yet; Claude suggested CLIMB.)
 - **Proposed, waiting for the owner:** wrong answers stay within a hidden sub-group (e.g. colours vs colours) so they stay believable.
 15. **Smoother arrival scene (new, owner 2026-12-19, after a test):** the switch from the moving game to the still "BIENVENIDOS A …" picture and back feels clunky. Options mocked up: A) see-through scene over the moving road, B) the scene in a framed box with the moving road visible around it. Owner to pick; also decide whether it goes in Batch 3.
 
