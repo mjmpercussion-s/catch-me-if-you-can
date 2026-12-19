@@ -10,7 +10,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 
 ## Batch split (APPROVED by owner, 2026-12-19). Don't start Batch 1 until the owner says go.
 - **Batch 1: DONE and live (2026-12-19).** items 1, 5 (wider road only), 6, 15, 17 — pause MAIN MENU button, wider road (still 2 choices + middle barrier), clearer text, reverse translate toggle, hide MPH in Spanish and Math modes. Uses the existing 132 words.
-- **Batch 2:** item 14, part 1 — Spanish-mode visuals: Mexican desert (with snakes and lizards), Peru route (Cusco → Aguas Calientes → Machu Picchu, alpacas, ponchos), the 5 starting flags; plus item 16 (Spanish-mode text option) the **third answer choice** from item 5, and item 7 (staggered boards / two-line wrap / minimum text size) — both moved from Batch 1 by the owner. Moved up by the owner to come right after Batch 1.
+- **Batch 2: DONE and live (2026-12-19).** Was: item 14, part 1 — Spanish-mode visuals: Mexican desert (with snakes and lizards), Peru route (Cusco → Aguas Calientes → Machu Picchu, alpacas, ponchos), the 5 starting flags; plus item 16 (Spanish-mode text option) the **third answer choice** from item 5, and item 7 (staggered boards / two-line wrap / minimum text size) — both moved from Batch 1 by the owner. Moved up by the owner to come right after Batch 1.
 - **Batch 3:** items 2, 3, 4, 9 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words, mistake review.
 - **Batch 4:** item 14, part 2 (Spain and Caribbean scenery, Spanish road signs, papel picado trim; owner OK'd these) plus items 8 and 13 — mixed Spanish question types (conjugation, tense spotter, reverse translate first; plus phrases and accent spotting).
 

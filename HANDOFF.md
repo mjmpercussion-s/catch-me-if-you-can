@@ -345,6 +345,13 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - **Reverse translate:** a HUD button `#dir` (TO ESP / TO ENG), Spanish only. It takes effect from the next question and is saved in `overtake-esdir`. The prompt label reads "IN SPANISH:" or "IN ENGLISH:".
 - Answer boards are hidden while paused (they used to cover the pause screen).
 
+### Batch 2 changes (2026-12-19)
+- **Answer layout (Math and Spanish):** narrow middle lane (lane lines `DIVS=[41,55]`), wide boards (`BOARD_W=43` game px) centred on lanes 0 and 2. The barrier sits just **below** the boards (`drawGate` uses `gt.bhG`). `boardLayout()` picks one line or two lines (whichever gives bigger text). Measured once per gate (`gt._S`).
+- **Quiz buttons** (`#spd`, `#dir`, `#lang`) now sit in a row at the **bottom right** (`#qbtns`), where MPH used to be; MPH is hidden in Math/Spanish.
+- **Spanish text switch** (`#lang`, TEXT EN / TEXTO ES, saved in `overtake-eslang`). `L(en, es)` returns the right string; `applyLang()` updates the HUD, pause and game-over text. Spanish text uses the clear font (`#stage.es`), because the pixel font can't show accented capitals. Only Spanish mode switches; the main menu stays English.
+- **Places (Spanish only):** `PLACES` = México → Cusco → Aguas Calientes → Machu Picchu (loops). Every 10 correct answers `arrive(i)` plays a 3.2 s zoomed-out scene (`#arrive`, SVG symbols `s-MX/s-CU/s-AC/s-MP`) with a "BIENVENIDOS A …" banner. Questions are held while `mth.arr > 0`. Peru uses the `grass` ground.
+- **Roadside icons (Spanish only):** smooth SVG icons in `#scen` (`spawnIcon`/`placeIcons`). Pixel deco is off in Spanish mode. The flags of Argentina, Chile and Colombia show up 15% of the time (no scenery for them yet).
+
 ### Math mode (`mode='math'`, `pack='math'`)
 - **Gates:**
   - Each gate has a red/white barrier in the middle lane and two answer boards (crisp HTML text) in the side lanes. Question box at the top.
