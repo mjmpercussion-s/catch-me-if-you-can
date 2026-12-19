@@ -511,6 +511,7 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
 - Give honest bad news.
 - Progress updates on long tasks.
 - Say "updated the artifact", not "published".
+- **Pushing to `main`:** the owner allows Claude to push finished, **tested** changes straight to `main` (given 2026-12-19), so they go live at the play link. Run the syntax check, load check and fairness sim first.
 
 ---
 
