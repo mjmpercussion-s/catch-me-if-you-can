@@ -24,7 +24,8 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **New batch order (owner, 2026-12-19, A01-04):**
   - **Batch 4: ONLY the "Don't save this run" box**, for every player, controlling whether the run counts toward the in-game best. No tracking export yet. **Decided: in EVERY mode** (Overtake, Music, Math, Spanish). Best is saved when leaving the game-over screen (retry/menu/app hidden), not instantly; ticked box shows NOT SAVED instead of NEW BEST. Box starts unticked each run; tapping it must not trigger retry.
   - **Decided (owner, 2026-12-19): quitting from the pause menu NO LONGER counts toward the best** (reverses the Batch 1 decision), so nothing gets saved or tracked by accident.
-  - **Update (owner, same day): the pause screen gets its own box, "Save this run if I quit", UNTICKED by default.** Tick it, then MAIN MENU = the run counts toward the best (and, from Batch 6, is exported for tracked players). Untouched = not saved. Tapping the box must not resume the game. (Mockup shown; wording proposed. Closing the app is still never saved.) This replaces "unfinished runs are never tracked" for pause-quits only.
+  - **Replaced (owner, same day): NO box on the pause screen.** Instead, tapping MAIN MENU from pause shows a pop-up ONLY if the current score is a new best: "NEW BEST! Save this score as your new best?" with the score, the old best, and SAVE / DON'T SAVE. Not a new best = straight to the menu, nothing saved. (Mockup shown.) Open: for tracked phones (Batch 6), should a pause-quit pop-up appear for every run so it can be exported? Asked.
+  - The game-over "Don't save this run" box (unticked = save) stays as planned.
   - **Batch 5: the big word expansion** on its own (~350 words, 30–40 per category; ~1.5 h).
   - **Batch 6: the rest:** item 17 tracking export to Google Sheets + item 16 location words.
   - **Batch 7: later** (was Batch 4). Mixed question types etc. (see below).
