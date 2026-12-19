@@ -162,6 +162,19 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #missed .rg{color:var(--gold);font-size:11px}
 #ovEs{z-index:3;background:#1b1420f2;gap:clamp(5px,1.4vh,14px);padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px);overflow-y:auto;justify-content:safe center}
 #ovOver.ms{gap:9px}
+.savebox{width:auto;height:auto;display:flex;align-items:center;gap:8px;padding:6px 10px;font:700 13px var(--clear);color:#d8c8b8;border:1px solid #fff8ec44;background:#1b1420aa;box-shadow:none;pointer-events:auto}
+.savebox[hidden]{display:none}
+.savebox .bx{width:18px;height:18px;border:2px solid #fff8ec;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold)}
+#qsave{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:5}
+#qsave[hidden]{display:none}
+#qsave .qbox{background:#1b1420;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:20px 18px;width:min(78%,320px);display:flex;flex-direction:column;align-items:center;gap:10px}
+#qsave .qnew{font-size:13px;color:var(--gold)}
+#qsave .qnew[hidden]{display:none}
+#qsave .qq{font:800 15px var(--clear)}
+#qsave .qsc{font-size:28px;color:var(--gold)}
+#qsave .qb{display:flex;gap:10px;margin-top:6px}
+#qsave .qb button{width:auto;height:auto;white-space:nowrap;font-size:11px;padding:12px 10px}
+#qYes{background:var(--gold);color:#1b1420;border-color:#000}
 #ovEs>*{flex-shrink:0}
 #ovEs h1{font-size:clamp(24px,8vw,30px)}
 #ovEs .lbl{font-size:10px;color:#d8c8b8}
@@ -307,6 +320,7 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p class="dim"><span id="lBest">BEST</span> <span id="best2">0</span></p>
     <p class="dim" id="stats"></p>
     <div id="missed" hidden><h3 id="missedT">MISSED WORDS</h3><table><tbody id="missedL"></tbody></table></div>
+    <button class="savebox" id="noSave"><span class="bx"></span><span class="t">Don't save this run</span></button>
     <p class="blink" id="retry">TAP TO RETRY</p>
     <div class="menu"><button class="alt mnu" id="overMenu">MENU</button></div>
   </div>
@@ -331,6 +345,7 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p class="big" id="mfinal">0</p>
     <p id="mNewBest" class="blink" hidden>NEW BEST!</p>
     <p class="dim" id="mstats"></p>
+    <button class="savebox" id="mNoSave"><span class="bx"></span><span class="t">Don't save this run</span></button>
     <p class="blink" id="mretry">TAP TO PLAY AGAIN</p>
     <div class="menu"><button class="alt mnu">MENU</button></div>
   </div>
@@ -344,6 +359,12 @@ SWIPE UP / DOWN = HYPER ON / OFF
 TAP IN THE AIR = SPIN
 STAY ON THE ROAD = BACK TO OVERTAKE</p>
     <div class="menu"><button class="alt" id="pMenu">MAIN MENU</button></div>
+    <div id="qsave" hidden><div class="qbox">
+      <p class="qnew" id="qNew">NEW BEST!</p>
+      <p class="qq" id="qQ">Save this run?</p>
+      <p class="qsc" id="qSc">0</p>
+      <div class="qb"><button id="qYes">SAVE</button><button id="qNo" class="alt">DON'T SAVE</button></div>
+    </div></div>
   </div>
 </div>
 
@@ -668,6 +689,33 @@ function drawMeter() {
   segs.classList.toggle('warn', power > 0 && power < WARN_AT);
 }
 
+// ---------- Saving a run ----------
+// A finished run's best is held until you leave the game-over screen (retry, menu, or closing the app),
+// so the "Don't save this run" box can still stop it. The box starts unticked every run.
+let pendingSave = null, noSave = false;
+function offerSave(isBest, fn, bestEl, prev, sc, newEl, boxId) {
+  pendingSave = isBest ? {fn, bestEl, prev, sc, newEl} : null; noSave = false;
+  for (const id of ['noSave', 'mNoSave']) $(id).hidden = id !== boxId;
+  $(newEl).hidden = !isBest;
+  saveUI();
+}
+function saveUI() {
+  for (const id of ['noSave', 'mNoSave']) {
+    $(id).querySelector('.bx').textContent = noSave ? '✓' : '';
+    $(id).querySelector('.t').textContent = L("Don't save this run", 'No guardar esta partida');
+  }
+  const P = pendingSave; if (!P) return;
+  $(P.newEl).textContent = noSave ? L('NOT SAVED', 'NO GUARDADO') : L('NEW BEST!', '¡NUEVO RÉCORD!');
+  $(P.newEl).classList.toggle('blink', !noSave);
+  if (P.bestEl) $(P.bestEl).textContent = noSave ? P.prev : P.sc;
+}
+function toggleNoSave() { noSave = !noSave; saveUI(); beep(520, .04, 'square', .04); }
+function commitSave() {
+  const P = pendingSave; pendingSave = null;
+  $('noSave').hidden = $('mNoSave').hidden = true;
+  if (P && !noSave) P.fn();
+}
+
 function crash(c) {
   state = 'over'; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
   stopMusic();
@@ -684,18 +732,17 @@ function crash(c) {
   if (mode === 'music') {
     stopSong();
     $('final').textContent = sc;
-    $('newBest').hidden = true;
+    $('newBest').hidden = true; pendingSave = null; $('noSave').hidden = $('mNoSave').hidden = true;   // a crashed song saves nothing
     $('stats').textContent = `Notes ${song.hits} / ${song.slots.length}\nBest combo ${song.bestCombo}`;
     canRetry = performance.now() + 900;
     $('retry').style.visibility = 'hidden';
     setTimeout(() => { $('retry').style.visibility = ''; show('ovOver'); }, 500);
     return;
   }
-  const isBest = sc > best;
-  if (isBest) { best = sc; try { localStorage.setItem('overtake-best', best); } catch (e) {} }
+  const isBest = sc > best, prev = best;
   $('final').textContent = sc;
-  $('best1').textContent = $('best2').textContent = best;
-  $('newBest').hidden = !isBest;
+  $('best2').textContent = Math.max(sc, prev);
+  offerSave(isBest, () => saveBest(sc), 'best2', prev, sc, 'newBest', 'noSave');
   $('stats').textContent = `Passed ${passed}\nClose calls ${closes}` + (stunts ? `\nStunts ${stunts}` : '');
   canRetry = performance.now() + 900;
   $('retry').style.visibility = 'hidden';
@@ -1159,11 +1206,10 @@ function finishSong() {
   const n = song.n, total = song.slots.length;
   const acc = (n.PERFECT + .7 * n.GOOD + .3 * n.OFF) / total;
   const grade = acc >= .95 ? 'S' : acc >= .85 ? 'A' : acc >= .7 ? 'B' : acc >= .5 ? 'C' : 'D';
-  const isBest = song.score > (mBests[curSong.id]?.score || 0);
-  if (isBest) { mBests[curSong.id] = {score: song.score, grade}; try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); } catch (e) {} }
+  const isBest = song.score > (mBests[curSong.id]?.score || 0), id = curSong.id, scs = song.score;
   $('grade').textContent = grade;
   $('mfinal').textContent = song.score;
-  $('mNewBest').hidden = !isBest;
+  offerSave(isBest, () => { mBests[id] = {score: scs, grade}; try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); } catch (e) {} }, null, 0, scs, 'mNewBest', 'mNoSave');
   $('mstats').textContent = `Perfect ${n.PERFECT}  Good ${n.GOOD}\nOff ${n.OFF}  Miss ${n.MISS}\nBest combo ${song.bestCombo}`;
   canRetry = performance.now() + 900;
   $('mretry').style.visibility = 'hidden';
@@ -1427,6 +1473,8 @@ const saveEsSet = () => { try { localStorage.setItem('overtake-esset', JSON.stri
 // Bests: CLIMB keeps the old single Spanish best (overtake-esbest); Easy/Medium/Hard have their own
 let esBests = {easy: 0, medium: 0, hard: 0};
 try { const b = JSON.parse(localStorage.getItem('overtake-esbests')); if (b) for (const k of DIFFS) esBests[k] = +b[k] || 0; } catch (e) {}
+function saveBest(sc) { if (sc > best) { best = sc; try { localStorage.setItem('overtake-best', best); } catch (e) {} } $('best1').textContent = best; }
+function saveXBest(sc) { if (sc > xBest) { xBest = sc; try { localStorage.setItem('overtake-xbest', sc); } catch (e) {} } $('xbest1').textContent = xBest; }
 const esBestOf = d => d === 'climb' ? esBest : esBests[d];
 function setEsBest(d, sc) {
   try {
@@ -1668,17 +1716,13 @@ function updateMath(dt) {
 function mathOver() {
   state = 'over'; $('mathQ').hidden = true;
   const sc = mth.score, es = pack === 'es';
-  const prev = es ? esBestOf(esSet.diff) : xBest, isBest = sc > prev;
-  if (isBest) {
-    if (es) setEsBest(esSet.diff, sc);
-    else { xBest = sc; try { localStorage.setItem('overtake-xbest', sc); } catch (e) {} }
-  }
+  const prev = es ? esBestOf(esSet.diff) : xBest, isBest = sc > prev, d = esSet.diff;
   $('overTitle').textContent = L('OUT OF\nLIVES', 'SIN\nVIDAS');
   $('final').textContent = sc;
-  $('best2').textContent = Math.max(sc, prev); if (!es) $('xbest1').textContent = Math.max(sc, prev);
+  $('best2').textContent = Math.max(sc, prev);
   $('lBest').textContent = L('BEST', 'RÉCORD') + (es ? ` (${L(...ES_DNAME[esSet.diff])})` : '');
   showMissed(es ? mth.missed : []);
-  $('newBest').hidden = !isBest;
+  offerSave(isBest, () => es ? setEsBest(d, sc) : saveXBest(sc), 'best2', prev, sc, 'newBest', 'noSave');
   $('stats').textContent = L(`Correct ${mth.correct} / ${mth.asked}\nBest streak ${mth.bestStreak}\nLevel ${mLevel()}`, `Correctas ${mth.correct} / ${mth.asked}\nMejor racha ${mth.bestStreak}\nNivel ${mLevel()}`);
   canRetry = performance.now() + 900;
   $('retry').style.visibility = 'hidden';
@@ -2321,13 +2365,14 @@ function startMode(m, pk = pack) {
   if (m === 'endless') showCard('overtake');
 }
 function toMenu() {
+  commitSave(); $('qsave').hidden = true;
   stopSong(); stopMusic(); state = 'title'; cars = []; parts = []; $('mathQ').hidden = true; mth.gates = []; $('boards').innerHTML = ''; clearIcons(); endArrive(); off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
   menuMan = {st: 'wave', t: 0, dir: -1, x: 0, y: 0}; setRoad(false); $('mphBox').hidden = false; $('qbtns').hidden = true; mode = 'endless'; applyLang();
   show('ovTitle');
 }
 function startOrResume() {
   if (state === 'title') return true;              // pick a mode with the buttons
-  if ((state === 'over' || state === 'done') && performance.now() > canRetry) { startMode(mode); return true; }
+  if ((state === 'over' || state === 'done') && performance.now() > canRetry) { commitSave(); startMode(mode); return true; }
   if (state === 'pause') { resumeGame(); return true; }
   return state !== 'play';
 }
@@ -2389,7 +2434,7 @@ function shift(d) {
   beep(440, .04, 'square', .05);
 }
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button')) return;
+  if (e.target.closest('button, #qsave')) return;   // buttons, and the save pop-up, never count as a game tap
   audio();
   if (startOrResume()) return;
   const r = stage.getBoundingClientRect(), side = e.clientX < r.left + r.width / 2 ? -1 : 1;
@@ -2447,6 +2492,7 @@ addEventListener('keydown', e => {
 });
 
 function resumeGame() {
+  $('qsave').hidden = true;
   state = 'play'; show(null); offUI();
   if (mode === 'music' && ac) ac.resume();         // the song clock continues where it stopped
 }
@@ -2505,28 +2551,29 @@ $('esGo').addEventListener('click', () => { audio(); esStart(); });
 
 for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', toMenu);
 $('pause').addEventListener('click', togglePause);
-// Quit from the pause screen: the run still counts toward your best
+// Quit from the pause screen: nothing is saved, unless it's a new best and you tap SAVE on the pop-up
+let quitSave = null;
 function quitToMenu() {
   if (state !== 'pause') return;
-  if (mode === 'endless') {
-    const sc = score();
-    if (sc > best) { best = sc; try { localStorage.setItem('overtake-best', best); } catch (e) {} }
-    $('best1').textContent = best;
-  } else if (mode === 'math') {
-    const sc = mth.score, es = pack === 'es', prev = es ? esBestOf(esSet.diff) : xBest;
-    if (sc > prev) {
-      if (es) setEsBest(esSet.diff, sc);
-      else { xBest = sc; try { localStorage.setItem('overtake-xbest', sc); } catch (e) {} $('xbest1').textContent = sc; }
-    }
+  let sc = 0, isBest = false, fn = null;
+  if (mode === 'endless') { sc = score(); isBest = sc > best; fn = () => saveBest(sc); }
+  else if (mode === 'math') {
+    const es = pack === 'es', d = esSet.diff; sc = mth.score;
+    isBest = sc > (es ? esBestOf(d) : xBest); fn = () => es ? setEsBest(d, sc) : saveXBest(sc);
   } else if (mode === 'music' && curSong) {
-    const old = mBests[curSong.id];
-    if (song.score > (old?.score || 0)) {        // unfinished song: keep the grade from a finished run (if any)
-      mBests[curSong.id] = {score: song.score, grade: old?.grade || '-'};
-      try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); } catch (e) {}
-    }
+    const id = curSong.id, old = mBests[id]; sc = song.score; isBest = sc > (old?.score || 0);
+    fn = () => { mBests[id] = {score: sc, grade: old?.grade || '-'}; try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); } catch (e) {} };   // unfinished song: keep the grade from a finished run (if any)
   }
-  toMenu();
+  if (!isBest) { toMenu(); return; }
+  quitSave = fn;
+  $('qNew').textContent = L('NEW BEST!', '¡NUEVO RÉCORD!'); $('qQ').textContent = L('Save this run?', '¿Guardar esta partida?');
+  $('qSc').textContent = sc; $('qYes').textContent = L('SAVE', 'GUARDAR'); $('qNo').textContent = L("DON'T SAVE", 'NO GUARDAR');
+  $('qsave').hidden = false; beep(660, .06, 'triangle', .06);
 }
+$('qYes').addEventListener('click', () => { const f = quitSave; quitSave = null; f?.(); toMenu(); });
+$('qNo').addEventListener('click', () => { quitSave = null; toMenu(); });
+$('noSave').addEventListener('click', toggleNoSave);
+$('mNoSave').addEventListener('click', toggleNoSave);
 $('pMenu').addEventListener('click', quitToMenu);
 $('dirt').addEventListener('click', toggleOff);
 $('hyper').addEventListener('click', () => toggleHyper());
@@ -2535,7 +2582,11 @@ $('dir').addEventListener('click', cycleDir);
 $('lang').addEventListener('click', cycleLang);
 
 $('snd').addEventListener('click', () => { audio(); setMuted(!muted); });
-document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && state === 'play') togglePause();
+  if (document.hidden && (state === 'over' || state === 'done')) commitSave();   // closing the app on the game-over screen
+});
+addEventListener('pagehide', () => { if (state === 'over' || state === 'done') commitSave(); });
 addEventListener('resize', fit);
 document.addEventListener('contextmenu', e => e.preventDefault());
 

@@ -13,7 +13,7 @@ This file is for the next chat or developer picking up the project. It was writt
 
 **Pending reminders and the current change list live in `CHANGE_LIST.md`. Read it too, and bring up its reminders at the right time.** `CHANGE_LIST.md` is newer than sections 7–8 below; where they disagree, it wins.
 
-**Starting a new chat:** clone `mjmpercussion-s/catch-me-if-you-can`, read `HANDOFF.md` and `CHANGE_LIST.md`, then say what's next (as of 2026-12-19, end of A01-03: Batch 3 is done and live. Next: **plan** item 17 (Spanish progress tracking: Google Sheet via a private Apps Script link, private code per phone, "don't save this run" checkbox, unfinished runs never saved) and the **big word expansion** (about 30–40 words per category), plus item 16 (location words). Plan with the owner before building).
+**Starting a new chat:** clone `mjmpercussion-s/catch-me-if-you-can`, read `HANDOFF.md` and `CHANGE_LIST.md`, then say what's next (as of 2026-12-19 in A01-04: Batch 4 (save box + pause pop-up) is done and live; next is Batch 5, the big word expansion, in a NEW chat. Older note, end of A01-03: Batch 3 is done and live. Next: **plan** item 17 (Spanish progress tracking: Google Sheet via a private Apps Script link, private code per phone, "don't save this run" checkbox, unfinished runs never saved) and the **big word expansion** (about 30–40 words per category), plus item 16 (location words). Plan with the owner before building).
 
 ---
 
@@ -27,7 +27,7 @@ Chat log:
 - A01-01: "Vibe coding": original build, wrote HANDOFF.md (handed off to A01-02)
 - A01-02: Batches 1–2 + Spanish planning (handed off to A01-03)
 - A01-03: Batch 3 · Spanish words: Batch 3 built and live; planned tracking (handed off to A01-04)
-- A01-04: Plan tracking + more words (current: planning item 17 tracking, big word expansion, item 16 location words)
+- A01-04: Plan tracking + more words: planned Batches 4–6, made the tracking sheet + friends' guide in Drive, built Batch 4 (save box)
 
 ## 1. What the app is
 
@@ -354,7 +354,7 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - No power bar, freestyle, tips or lane-changing traffic in this mode.
 
 ### Batch 1 changes (2026-12-19)
-- **Pause screen** has a **MAIN MENU** button (`#pMenu`, `quitToMenu()`). Quitting counts toward your best in every mode (owner's decision). For music, an unfinished song keeps the grade from a finished run, or shows "-".
+- **Pause screen** has a **MAIN MENU** button (`#pMenu`, `quitToMenu()`). ~~Quitting counts toward your best in every mode~~ (changed in Batch 4: only via the SAVE pop-up on a new best). For music, an unfinished song keeps the grade from a finished run, or shows "-".
 - **Math and Spanish use a wider road:** `setRoad(true)` sets `RL=8, RR=88, LANES=[24,48,72], LG=24`. `startMode` and `toMenu` switch it. `RL`/`RR`/`LANES` are now `let`, not `const`. Still 2 answers + the middle barrier.
 - **Clearer text:** the question (`#mathQ b`) and answer boards use a bold system font (`--clear`) instead of the pixel font. `fitFont()` sizes each board's text to fit (measured once). The smallest current word is 16px on a 320px-wide phone.
 - **MPH is hidden** in Math and Spanish (`#mphBox`).
@@ -377,6 +377,11 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - **Missed words** on game over (`mth.missed`, `showMissed`, `#missed`). Spanish only.
 - **Region tag** under the question (`#mathQ .rg`), e.g. [MEXICO]. `fitQ()` shrinks long questions to fit.
 - **Arrival** is now a framed box (`#arrive`) over most of the screen; its bottom is set in `arrive()` so the player's car stays visible below. Fade + slight grow instead of the big zoom. Roadside icons are no longer cleared at arrival (old ones scroll away).
+
+### Batch 4 changes (2026-12-19, A01-04)
+- **Saving a run** (`// ---------- Saving a run`): `offerSave()` holds a finished run's best in `pendingSave`; `commitSave()` writes it when you leave the game-over/song-clear screen (`startOrResume` retry, `toMenu`, `visibilitychange`/`pagehide`). The box `#noSave` (game over) / `#mNoSave` (song clear) sets `noSave`; ticked = nothing saved, NEW BEST! reads NOT SAVED. Helpers `saveBest`, `saveXBest`. A crashed song shows no box (it never saved anything).
+- **Quitting from pause** (`quitToMenu`): no longer saves automatically. Not a new best = straight to the menu. New best = pop-up `#qsave` ("Save this run?", score, SAVE `#qYes` / DON'T SAVE `#qNo`). Taps on the pop-up never resume the game (pointerdown ignores `#qsave`); resuming hides it. This replaces the Batch 1 rule below.
+- Batch 6 will reuse these: tracked phones export on save, and the pop-up also shows for non-best Spanish runs on tracked phones.
 
 ### Math mode (`mode='math'`, `pack='math'`)
 - **Gates:**
