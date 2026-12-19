@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overtake song maker</title>
+<meta name="claude:search" content="A retro pixel-styled song maker for the Overtake music mode. Tap squares on a note grid to write a one-note-per-beat melody, pick a chord for each bar, set the tempo and play it back with chiptune drums and bass. The finished song copies out as plain text. Works like a simple piano roll or step sequencer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#24222d;--panel:#2f2c3a;--line:#46425a;--ink:#fff8ec;--dim:#b9b0c4;--gold:#ffd23f;--red:#e83b3b;--sand:#e0a458;--cell:#34313f;--cellw:40px;--cellh:32px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.25 VT323,ui-monospace,monospace;overflow-x:clip}
+header{background:var(--sand);color:#2a1a10;padding:12px 16px 10px;border-bottom:6px solid #c98a3e}
+header div{max-width:1240px;margin:0 auto}
+h1{font:400 clamp(22px,6vw,34px)/1.1 'Press Start 2P',monospace;margin:0 0 8px;color:var(--red);text-shadow:3px 3px 0 #2a1a10}
+header p{margin:0}
+main{max-width:1240px;margin:0 auto;padding:14px 16px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+button,.btn{font:13px 'Press Start 2P',monospace;color:var(--ink);background:var(--panel);border:2px solid var(--ink);min-height:44px;padding:0 12px;cursor:pointer;box-shadow:3px 3px 0 #000}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.c:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.go{background:var(--red)}
+button[disabled]{opacity:.4;cursor:default}
+label{display:inline-flex;align-items:center;gap:8px}
+input[type=text]{font:inherit;font-size:20px;color:var(--ink);background:var(--panel);border:2px solid var(--line);height:44px;padding:0 10px;width:12em}
+input[type=range]{width:140px;accent-color:var(--gold)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+select{font:inherit;font-size:20px;color:var(--ink);background:var(--panel);border:2px solid var(--line);height:40px;width:100%}
+.stats{color:var(--dim);margin:2px 0 10px}
+.stats b{color:var(--gold);font-weight:400}
+.scroll{overflow-x:auto;border:2px solid var(--line);background:var(--panel)}
+#grid{display:grid;width:max-content}
+#grid>*{height:var(--cellh)}
+.lbl{position:sticky;left:0;z-index:2;background:var(--panel);display:flex;align-items:center;padding-left:8px;width:64px;border-right:2px solid var(--line);font-size:19px}
+.lbl.sh{color:var(--dim)}
+.bh{display:flex;align-items:center;justify-content:center;font:12px 'Press Start 2P',monospace;background:var(--bg);border-left:3px solid var(--line);cursor:pointer;color:var(--dim)}
+.bh.sel{background:var(--gold);color:#2a1a10}
+.c{width:var(--cellw);min-height:0;background:var(--cell);border:0;border-left:1px solid #46425a;border-top:1px solid #46425a;box-shadow:none;cursor:pointer;position:relative;padding:0}
+.c:active{transform:none;box-shadow:none}
+.c.sh{background:#2b2835}
+.c.b0{border-left:3px solid var(--line)}
+.c.on::after{content:'';position:absolute;inset:4px;background:var(--gold);box-shadow:inset -3px -3px 0 #c99a12,2px 2px 0 #000}
+.c.ph{background:#4a4560}
+.c.on.ph::after{background:#fff1a8}
+.ch{border-left:3px solid var(--line);padding:2px 4px;height:auto!important;min-height:44px;display:flex;align-items:center}
+.cap{color:var(--dim);font-size:18px;margin:6px 0 16px}
+h2{font:400 15px/1.3 'Press Start 2P',monospace;color:var(--gold);margin:26px 0 10px}
+textarea{width:100%;min-height:150px;font:18px/1.3 ui-monospace,monospace;color:var(--ink);background:var(--panel);border:2px solid var(--line);padding:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+#msg{color:var(--gold);min-height:1.3em}
+ol{padding-left:1.3em;margin:0}
+li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header><div>
+  <h1>SONG MAKER</h1>
+  <p>Write a tune for Overtake's music mode. Each column is one beat, and each note is one lane change in the game.</p>
+</div></header>
+<main>
+  <div class="bar">
+    <button id="play" class="go">PLAY</button>
+    <button id="undo">UNDO</button>
+    <label><input type="checkbox" id="loop" checked> Loop</label>
+    <label>Tempo <input type="range" id="bpm" min="70" max="140" step="1" value="96"> <span id="bpmv">96</span></label>
+  </div>
+  <p class="stats" id="stats"></p>
+  <div class="scroll" id="sc"><div id="grid"></div></div>
+  <p class="cap">Tap a square to place a note, tap it again to remove it. Tap a bar number to pick which bar the bar buttons change. Pick a chord under each bar. Scroll sideways for more bars.</p>
+  <div class="bar">
+    <button id="addBar">+ BAR</button>
+    <button id="dupBar">DUPLICATE BAR</button>
+    <button id="clrBar">CLEAR BAR</button>
+    <button id="delBar">DELETE BAR</button>
+  </div>
+  <div class="bar">
+    <label>Name <input type="text" id="name" value="My song" maxlength="40"></label>
+    <label><input type="checkbox" id="sharps"> Show sharps/flats</label>
+  </div>
+
+  <div class="cols">
+    <section>
+      <h2>Send it to Claude</h2>
+      <div class="bar"><button id="copy" class="go">COPY SONG</button><span id="msg"></span></div>
+      <textarea id="out" readonly aria-label="Song as text"></textarea>
+    </section>
+    <section>
+      <h2>Load a song</h2>
+      <p class="cap">Paste song text here (from COPY SONG) and press LOAD. You can undo it.</p>
+      <textarea id="inp" aria-label="Paste song text"></textarea>
+      <div class="bar" style="margin-top:10px"><button id="load">LOAD</button><button id="example">LOAD GAME SONG</button><button id="newSong">NEW (EMPTY)</button></div>
+    </section>
+  </div>
+
+  <h2>Tips</h2>
+  <ol>
+    <li>Leave some beats empty. Rests give players a breather, and a song that's all notes is very hard to play.</li>
+    <li>Going up in pitch usually moves the player right, going down moves them left.</li>
+    <li>Repeating a bar with DUPLICATE BAR is the quickest way to build a catchy song.</li>
+    <li>The game plays your song with these same drums, bass and lead sounds.</li>
+  </ol>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const nn = m => NAMES[m % 12] + (Math.floor(m / 12) - 1);
+const WHITE = [0, 2, 4, 5, 7, 9, 11];
+const CHORDS = ['C', 'Cm', 'D', 'Dm', 'E', 'Em', 'F', 'Fm', 'G', 'Gm', 'A', 'Am', 'Bb', 'B', 'Bm', 'none'];
+const ROOT = {C: 48, D: 50, E: 40, F: 41, G: 43, A: 45, Bb: 46, B: 47};
+const chordNotes = c => {
+  if (c === 'none') return null;
+  const minor = c.endsWith('m'), r = ROOT[minor ? c.slice(0, -1) : c];
+  return {root: r, triad: [r + 12, r + 12 + (minor ? 3 : 4), r + 19]};
+};
+
+// The song currently in the game, as a starting point
+const GAME = {
+  name: 'Desert Run', bpm: 96,
+  mel: [64,67,69,0, 67,64,62,0, 64,67,72,71, 69,67,0,0,  69,71,72,0, 74,72,71,69, 67,69,71,0, 72,0,0,0,
+        64,67,69,0, 67,64,62,0, 64,67,72,71, 69,67,0,0,  69,71,72,0, 74,72,71,69, 67,69,71,0, 72,0,0,0,
+        69,72,76,0, 74,72,69,0, 65,69,72,74, 71,0,67,0,  64,67,69,0, 67,64,62,64, 67,69,72,74, 76,74,72,0],
+  chords: ['C','G','Am','G', 'F','G','C','C', 'C','G','Am','G', 'F','G','C','C', 'Am','F','Dm','G', 'C','G','F','C']
+};
+const KEY = 'overtake-songmaker';
+let st, sel = 0, undo = [];
+
+function rows() {
+  const r = [];
+  for (let m = 84; m >= 60; m--) if ($('sharps').checked || WHITE.includes(m % 12)) r.push(m);
+  return r;
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+}
+function change(fn) {
+  undo.push(JSON.stringify(st)); if (undo.length > 100) undo.shift();
+  fn(); save(); render();
+}
+
+// ---------- Drawing the grid ----------
+function render() {
+  const R = rows(), bars = st.chords.length, n = bars * 4;
+  sel = Math.min(sel, bars - 1);
+  const g = $('grid');
+  g.style.gridTemplateColumns = `64px repeat(${n}, var(--cellw))`;
+  let h = '<div class="lbl" style="top:0">Bar</div>';
+  for (let b = 0; b < bars; b++) h += `<div class="bh${b === sel ? ' sel' : ''}" data-bar="${b}" style="grid-column:span 4" role="button" tabindex="0" aria-label="Select bar ${b + 1}">${b + 1}</div>`;
+  for (const m of R) {
+    const sh = !WHITE.includes(m % 12) ? ' sh' : '';
+    h += `<div class="lbl${sh}">${nn(m)}</div>`;
+    for (let c = 0; c < n; c++) {
+      h += `<button class="c${sh}${c % 4 === 0 ? ' b0' : ''}${st.mel[c] === m ? ' on' : ''}" data-c="${c}" data-m="${m}" aria-label="Beat ${c + 1}, ${nn(m)}${st.mel[c] === m ? ', on' : ''}"></button>`;
+    }
+  }
+  h += '<div class="lbl" style="height:auto">Chord</div>';
+  for (let b = 0; b < bars; b++) {
+    h += `<div class="ch" style="grid-column:span 4"><select data-chord="${b}" aria-label="Chord for bar ${b + 1}">${CHORDS.map(c => `<option${c === st.chords[b] ? ' selected' : ''}>${c}</option>`).join('')}</select></div>`;
+  }
+  g.innerHTML = h;
+  $('bpm').value = st.bpm; $('bpmv').textContent = st.bpm;
+  if (document.activeElement !== $('name')) $('name').value = st.name;
+  $('undo').disabled = !undo.length;
+  $('delBar').disabled = bars <= 1;
+  const notes = st.mel.filter(Boolean).length, secs = Math.round(n * 60 / st.bpm);
+  $('stats').innerHTML = `<b>${bars}</b> bars · <b>${notes}</b> notes (taps) · <b>${n - notes}</b> rests · about <b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b> long`;
+  $('out').value = toText();
+}
+
+// ---------- Song text (what you send to Claude) ----------
+function toText() {
+  const bars = [];
+  for (let b = 0; b < st.chords.length; b++) bars.push(st.mel.slice(b * 4, b * 4 + 4).map(m => m ? nn(m) : '-').join(' '));
+  return `OVERTAKE SONG\nname: ${st.name}\nbpm: ${st.bpm}\nmelody: ${bars.join(' | ')}\nchords: ${st.chords.join(' ')}`;
+}
+function fromText(t) {
+  const get = k => (t.match(new RegExp('^\\s*' + k + '\\s*:\\s*(.*)$', 'im')) || [])[1];
+  const mel = (get('melody') || '').split(/[\s|]+/).filter(Boolean).map(x => {
+    if (x === '-' || x === '0') return 0;
+    const m = x.match(/^([A-Ga-g])(#|b)?(-?\d)$/);
+    if (!m) throw new Error('I could not read the note "' + x + '"');
+    let v = NAMES.indexOf(m[1].toUpperCase()) + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (+m[3] + 1) * 12;
+    return Math.max(48, Math.min(96, v));
+  });
+  if (!mel.length) throw new Error('No "melody:" line found');
+  while (mel.length % 4) mel.push(0);
+  const bars = mel.length / 4;
+  const chords = (get('chords') || '').split(/\s+/).filter(c => CHORDS.includes(c));
+  while (chords.length < bars) chords.push(chords.at(-1) || 'C');
+  const bpm = Math.max(70, Math.min(140, parseInt(get('bpm')) || 96));
+  return {name: (get('name') || 'Loaded song').slice(0, 40), bpm, mel, chords: chords.slice(0, bars)};
+}
+
+// ---------- Sound (same instruments as the game) ----------
+let ac = null, master, noiseBuf;
+const mtof = m => 440 * 2 ** ((m - 69) / 12);
+function audio() {
+  if (ac) { ac.resume?.(); return; }
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = .5; master.connect(ac.destination);
+    noiseBuf = ac.createBuffer(1, ac.sampleRate * .5, ac.sampleRate);
+    const ch = noiseBuf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  } catch (e) { ac = null; }
+}
+function hit(at, {freq = 0, to = 0, type = 'sine', vol = .3, dur = .15, hp = 0}) {
+  const gn = ac.createGain();
+  gn.gain.setValueAtTime(vol, at); gn.gain.exponentialRampToValueAtTime(.001, at + dur);
+  let src;
+  if (freq) { src = ac.createOscillator(); src.type = type; src.frequency.setValueAtTime(freq, at); if (to) src.frequency.exponentialRampToValueAtTime(to, at + dur); }
+  else { src = ac.createBufferSource(); src.buffer = noiseBuf; }
+  let node = src;
+  if (hp) { const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; src.connect(f); node = f; }
+  node.connect(gn); gn.connect(master); src.start(at); src.stop(at + dur + .02);
+}
+function lead(m, at) {
+  for (const [type, mult, vol] of [['square', 1, .07], ['triangle', 2, .05]]) {
+    const o = ac.createOscillator(), gn = ac.createGain();
+    o.type = type; o.frequency.value = mtof(m) * mult;
+    gn.gain.setValueAtTime(vol, at); gn.gain.exponentialRampToValueAtTime(.001, at + .4);
+    o.connect(gn); gn.connect(master); o.start(at); o.stop(at + .42);
+  }
+}
+
+// ---------- Playback ----------
+let play = null;   // {start, next, from}
+function startPlay() {
+  audio(); if (!ac) return;
+  const n = st.chords.length * 4;
+  const from = sel * 4 < n ? sel * 4 : 0;
+  play = {start: ac.currentTime + .1, i: 0, from};
+  $('play').textContent = 'STOP';
+}
+function stopPlay() {
+  play = null; $('play').textContent = 'PLAY';
+  for (const e of document.querySelectorAll('.ph')) e.classList.remove('ph');
+}
+function tick() {
+  if (play && ac) {
+    const beat = 60 / st.bpm, n = st.chords.length * 4, len = n - play.from;
+    while (play.start + play.i * beat / 2 < ac.currentTime + .15) {
+      const k = play.i++, at = play.start + k * beat / 2, on = k % 2 === 0;
+      let b = (k / 2 | 0);
+      if (b >= len) { if (!$('loop').checked) { if (b >= len + 1) { stopPlay(); break; } continue; } }
+      b = play.from + (b % len);
+      const inBar = b % 4, ch = chordNotes(st.chords[b / 4 | 0]);
+      hit(at, {vol: on ? .06 : .035, dur: .04, hp: 7000});
+      if (on && (inBar === 0 || inBar === 2)) hit(at, {freq: 120, to: 45, vol: .5, dur: .18});
+      if (on && (inBar === 1 || inBar === 3)) hit(at, {vol: .22, dur: .13, hp: 1500});
+      if (ch) {
+        hit(at, {freq: mtof(on ? ch.root : ch.root + 12), type: 'triangle', vol: .16, dur: beat / 2 * .9});
+        if (on && inBar === 0) for (const m of ch.triad) hit(at, {freq: mtof(m), type: 'triangle', vol: .035, dur: beat * 3.6});
+      }
+      if (on && st.mel[b]) lead(st.mel[b], at);
+    }
+    // playhead
+    const e = ac.currentTime - play.start;
+    if (play && e >= 0) {
+      const b = play.from + (Math.floor(e / beat) % len);
+      const prev = document.querySelectorAll('.ph');
+      if (!prev.length || +prev[0].dataset.c !== b) {
+        for (const x of prev) x.classList.remove('ph');
+        const col = document.querySelectorAll(`.c[data-c="${b}"]`);
+        for (const x of col) x.classList.add('ph');
+        const sc = $('sc'), x = 64 + b * 40;
+        if (x < sc.scrollLeft + 64 || x > sc.scrollLeft + sc.clientWidth - 60) sc.scrollLeft = x - 80;
+      }
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+// ---------- Events ----------
+$('grid').addEventListener('click', e => {
+  const c = e.target.closest('.c');
+  if (c) {
+    const col = +c.dataset.c, m = +c.dataset.m;
+    change(() => { st.mel[col] = st.mel[col] === m ? 0 : m; });
+    if (st.mel[col]) { audio(); if (ac) lead(m, ac.currentTime); }
+    $('grid').querySelector(`.c[data-c="${col}"][data-m="${m}"]`)?.focus();
+    return;
+  }
+  const bh = e.target.closest('.bh');
+  if (bh) { sel = +bh.dataset.bar; render(); }
+});
+$('grid').addEventListener('keydown', e => {
+  const bh = e.target.closest('.bh');
+  if (bh && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sel = +bh.dataset.bar; render(); }
+});
+$('grid').addEventListener('change', e => {
+  const s = e.target.closest('select');
+  if (s) change(() => { st.chords[+s.dataset.chord] = s.value; });
+});
+$('play').addEventListener('click', () => play ? stopPlay() : startPlay());
+$('bpm').addEventListener('input', () => { $('bpmv').textContent = $('bpm').value; });
+$('bpm').addEventListener('change', () => change(() => { st.bpm = +$('bpm').value; }));
+$('name').addEventListener('change', () => change(() => { st.name = $('name').value.trim() || 'My song'; }));
+$('sharps').addEventListener('change', render);
+$('undo').addEventListener('click', () => { if (undo.length) { st = JSON.parse(undo.pop()); save(); render(); } });
+$('addBar').addEventListener('click', () => change(() => { st.mel.push(0, 0, 0, 0); st.chords.push(st.chords.at(-1) || 'C'); sel = st.chords.length - 1; }));
+$('dupBar').addEventListener('click', () => change(() => {
+  st.mel.splice((sel + 1) * 4, 0, ...st.mel.slice(sel * 4, sel * 4 + 4));
+  st.chords.splice(sel + 1, 0, st.chords[sel]); sel++;
+}));
+$('clrBar').addEventListener('click', () => change(() => { st.mel.fill(0, sel * 4, sel * 4 + 4); }));
+$('delBar').addEventListener('click', () => change(() => { st.mel.splice(sel * 4, 4); st.chords.splice(sel, 1); }));
+$('copy').addEventListener('click', async () => {
+  const t = toText();
+  try { await navigator.clipboard.writeText(t); $('msg').textContent = 'Copied! Paste it in your chat with Claude.'; }
+  catch (e) { $('out').select(); $('msg').textContent = 'Select the text below and copy it.'; }
+});
+$('load').addEventListener('click', () => {
+  try { const s = fromText($('inp').value); change(() => { st = s; sel = 0; }); $('msg').textContent = 'Loaded "' + st.name + '"'; }
+  catch (e) { $('msg').textContent = e.message; }
+});
+$('example').addEventListener('click', () => change(() => { st = JSON.parse(JSON.stringify(GAME)); sel = 0; }));
+$('newSong').addEventListener('click', () => change(() => { st = {name: 'My song', bpm: 96, mel: Array(32).fill(0), chords: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C']}; sel = 0; }));
+
+function start(data) {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  st = (data && data.st) || saved || JSON.parse(JSON.stringify(GAME));
+  if (data && typeof data.sel === 'number') sel = data.sel;
+  render();
+  requestAnimationFrame(tick);
+}
+window.claude?.hot?.snapshot?.(() => ({st, sel}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
