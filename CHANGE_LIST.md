@@ -10,7 +10,18 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - DECIDED (owner): quitting mid-run **does** count toward your best, in every mode. An accidental quit shouldn't lose a new high score.
 
 2. **Spanish words in their own editable file** instead of buried in the game code, so the owner can add words themselves or ask Claude to.
-   - Each word has 4 columns: English, Spanish, level (1–5), group (e.g. animals, colours; wrong answers are picked from the same group).
+   - Each word has 4 columns: English, Spanish, category, difficulty (Easy / Medium / Hard). Wrong answers come from the same category (see items 3–4).
    - The game reads the file when it starts. Rows with mistakes (a missing column, a level that isn't 1–5) are skipped, not allowed to break the game.
    - A built-in backup copy of the list stays in the game, so it still works if the file can't load (e.g. opening `index.html` straight from your computer).
    - OPEN QUESTION: where the file lives, either a spreadsheet-style file (CSV) in the GitHub repo or a Google Sheet. Recommended: CSV on GitHub.
+
+3. **Spanish category picker.** Before starting, the player ticks boxes for which categories to include (any number), plus a SELECT ALL button. Claude organises the categories, **10 or fewer**. Proposed (awaiting owner OK):
+   Animals · Numbers · Calendar & time (days, months, seasons, today/tomorrow…) · Colours & shapes · Food & drink · People, body & clothes · Home & things · Places & travel · Nature & weather · Actions (verbs) — plus Describing words (adjectives) folded into whichever fits, or swapped in for one above.
+   - Needs more words: today's 132 aren't enough for every category at every difficulty. Claude will add words; the owner should proofread new ones.
+   - Remember the player's ticked categories between visits.
+4. **Spanish difficulty modes (Easy / Medium / Hard)** based on the words themselves (how common, how long, how tricky), not car speed. Separate from the existing speed button.
+   - OPEN QUESTIONS: does the run still get harder as you go? Is the best score saved per difficulty?
+5. **Three answer choices instead of two, on a wider road.** No barrier in the middle; each lane holds a word. The road is widened in this mode so the words fit.
+   - OPEN QUESTION: Spanish only, or Math too?
+6. **Clearer, less pixelly text** for the English prompt and the Spanish answer words. Smooth, bold, easy to read.
+   - OPEN QUESTION: Spanish only, or Math too?
