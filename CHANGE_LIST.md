@@ -25,4 +25,4 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 5. **Three answer choices instead of two, on a wider road.** No barrier in the middle; each lane holds a word. The road is widened in this mode so the words fit.
    - DECIDED (owner): Math gets three choices and the wider road too.
 6. **Clearer, less pixelly text** for the English prompt and the Spanish answer words. Smooth, bold, easy to read.
-   - OPEN QUESTION: Spanish only, or Math too?
+   - DECIDED (owner): Math gets the clearer text too.
