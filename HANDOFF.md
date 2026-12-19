@@ -43,7 +43,7 @@ This file is for the next chat or developer picking up the project. It was writt
 
 **Where it lives**
 - **GitHub repo:** https://github.com/mjmpercussion-s/catch-me-if-you-can (branch `main`).
-- **Play link (GitHub Pages):** https://mjmpercussion-s.github.io/catch-me-if-you-can/. UNVERIFIED that Pages is switched on (see section 10).
+- **Play link (GitHub Pages):** https://mjmpercussion-s.github.io/catch-me-if-you-can/. Confirmed working by the owner on 2026-12-19 (the game opens at this link).
 - **Claude artifact copy (private to the owner):** https://claude.ai/artifact/DUMrDoJjhYyjppccP8PtdZ
   - slug `64ff9819-4a79-4d82-a7ba-9e2eefb09454`
   - last version `1797624198-a3a5`
@@ -79,7 +79,7 @@ The whole game is **one file: `index.html`**. There is no build step, no install
 ### Update the live game after a change
 1. Edit `index.html`.
 2. Save it and test it (below).
-3. Commit and push to `main` on GitHub. GitHub Pages republishes automatically within a minute or two (if Pages is on).
+3. Commit and push to `main` on GitHub. GitHub Pages republishes automatically within a minute or two.
 4. Optionally update the Claude artifact with the same file. This needs the `claude-artifacts` tools, with slug and base version from section 1.
 
 ### Automated tests (in `tools/`; need Node.js plus the Playwright library with Chromium)
@@ -604,10 +604,7 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
 
 ---
 
-## 10. Unverified items and memory-vs-code disagreements
-
-**UNVERIFIED**
-- **GitHub Pages:** UNVERIFIED whether it's switched on and serving. This machine can't reach `github.io` or the Pages API. The owner was asked to enable it (Settings → Pages → `main` / root) and said things were working on GitHub, but that wasn't confirmed by a test here.
+## 10. Unverified items and memory-vs-code disagreem- ~~GitHub Pages~~: now VERIFIED. The owner confirmed on 2026-12-19 that the game opens at the play link.irmed by a test here.
 - **iPhone/Safari behaviour:** UNVERIFIED. Never tested.
 - **Flattening while the truck is airborne** correctly not happening: UNVERIFIED by a test (code reads correctly).
 - **Pixabay scream licence terms:** UNVERIFIED. Must be checked by the owner.
