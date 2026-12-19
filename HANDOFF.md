@@ -13,7 +13,7 @@ This file is for the next chat or developer picking up the project. It was writt
 
 **Pending reminders and the current change list live in `CHANGE_LIST.md`. Read it too, and bring up its reminders at the right time.** `CHANGE_LIST.md` is newer than sections 7–8 below; where they disagree, it wins.
 
-**Starting a new chat:** clone `mjmpercussion-s/catch-me-if-you-can`, read `HANDOFF.md` and `CHANGE_LIST.md`, then say what's next (as of 2026-12-19 in A01-05: Batch 5 (reset high scores) is DONE and live; next is Batch 6, the words. Batches renumbered; Batch 5 = reset high scores screen, Batch 6 = big word expansion, Batch 7 = tracking + location words, Batch 8 = mixed question types. Earlier, A01-04: Batch 4 (save box + pause pop-up) is done and live; next is Batch 5, the big word expansion, in a NEW chat. Older note, end of A01-03: Batch 3 is done and live. Next: **plan** item 17 (Spanish progress tracking: Google Sheet via a private Apps Script link, private code per phone, "don't save this run" checkbox, unfinished runs never saved) and the **big word expansion** (about 30–40 words per category), plus item 16 (location words). Plan with the owner before building).
+**Starting a new chat:** clone `mjmpercussion-s/catch-me-if-you-can`, read `HANDOFF.md` and `CHANGE_LIST.md`, then say what's next (as of 2026-12-19 in A01-05: Batches 5 (reset high scores) and 6 (361 words) are DONE and live; next is Batch 7, tracking + location words + the friends' guide upgrade (needs the owner's /exec link first). Batches renumbered; Batch 5 = reset high scores screen, Batch 6 = big word expansion, Batch 7 = tracking + location words, Batch 8 = mixed question types. Earlier, A01-04: Batch 4 (save box + pause pop-up) is done and live; next is Batch 5, the big word expansion, in a NEW chat. Older note, end of A01-03: Batch 3 is done and live. Next: **plan** item 17 (Spanish progress tracking: Google Sheet via a private Apps Script link, private code per phone, "don't save this run" checkbox, unfinished runs never saved) and the **big word expansion** (about 30–40 words per category), plus item 16 (location words). Plan with the owner before building).
 
 ---
 
@@ -386,6 +386,12 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 
 ### Batch 5 changes (2026-12-19, A01-05)
 - **Reset high scores** (`// ---------- Reset high scores`): menu link `#bReset` opens `#ovReset` (`openReset`, `drawReset`). `RESETS` lists every best with `get()` and `clear()`: Overtake (`overtake-best`), Math (`overtake-xbest`), each song in `mBests` (score AND grade; resetting Desert Drive also removes the old `overtake-mbest` key, or it would be migrated back on reload), Spanish Easy/Medium/Hard (`overtake-esbests`) and CLIMB (`overtake-esbest`). Confirm pop-up `#rcf` (`position:fixed` so it stays centred when the list is scrolled on small phones). No RESET ALL (owner). Space/M keys are ignored while the screen is open.
+
+### Batch 6 changes (2026-12-19, A01-05)
+- **Words:** `words.csv` now has **361 words** (190 new), 35–41 per category, about 12 Easy / 13 Medium / 10 Hard each. Backup synced with `tools/syncwords.py`.
+- **`PAIR_GROUPS`** extended: months, ordinals, colours (+orange, pink, purple, brown, gray), family, body, clothes, kitchenware, rooms, drinks, fruitveg, weather, greetings, transport. Group words must match the CSV's English exactly (lowercase).
+- Two rows share an English word on purpose (car = carro / coche [SPAIN]) and two share a Spanish word (tomorrow / morning = mañana); `makeWordQ`'s safety rule keeps them apart.
+- Tested: 27,000 generated questions (every category × difficulty × direction) with no clashes, every grouped word's wrong answer from its own group; smallest answer text 15px on a 320px-wide phone ("NEIGHBORHOOD").
 
 ### Math mode (`mode='math'`, `pack='math'`)
 - **Gates:**
