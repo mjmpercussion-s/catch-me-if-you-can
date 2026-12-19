@@ -16,7 +16,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - OPEN QUESTION: where the file lives, either a spreadsheet-style file (CSV) in the GitHub repo or a Google Sheet. Recommended: CSV on GitHub.
 
 3. **Spanish category picker.** Before starting, the player ticks boxes for which categories to include (any number), plus a SELECT ALL button. Claude organises the categories, **10 or fewer**. Proposed (awaiting owner OK):
-   Animals · Numbers · Calendar & time (days, months, seasons, today/tomorrow…) · Colours & shapes · Food & drink · People, body & clothes · Home & things · Places & travel · Nature & weather · Actions (verbs) — plus Describing words (adjectives) folded into whichever fits, or swapped in for one above.
+   1 Animals · 2 Numbers · 3 Calendar & time (days, months, seasons, today/tomorrow) · 4 Colours & describing words (big, small, hot, cold, happy…) · 5 Food & drink · 6 People & body (family, jobs, body parts) · 7 Home & clothes (everyday things) · 8 Places & travel (town, school, transport) · 9 Nature & weather · 10 Actions (verbs)
    - Needs more words: today's 132 aren't enough for every category at every difficulty. Claude will add words; the owner should proofread new ones.
    - Remember the player's ticked categories between visits.
 4. **Spanish difficulty modes (Easy / Medium / Hard)** based on the words themselves (how common, how long, how tricky), not car speed. Separate from the existing speed button.
