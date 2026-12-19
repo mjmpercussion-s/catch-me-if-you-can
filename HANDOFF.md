@@ -282,7 +282,7 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - **Fire hoops:** after some ramps. Being airborne as one passes you = +150.
 - **Double tap** on one side = **side flip**: a 0.45 s fake-3D barrel roll, about 44 px sideways. No points.
 - **Swipe up / down** = hyper on / off (also the HYPER button, or H). Hyper shows flames and streaks.
-- **Stunt points** go in the separate **STUNTS** counter, **not** the score (see section 7).
+- **Stunt points** count toward the **score** (owner's decision, 2026-12-19). The **STUNTS** counter still shows the stunt total separately.
 - **Traffic** (newest feature):
   - Cars keep driving on the road during freestyle.
   - Driving over one on the ground squashes it: a flat dark sprite, "CRUNCH! +10" (added to the **score**) and a crunch sound. No slowdown.
@@ -516,10 +516,6 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
 
 ## 7. Known bugs and quirks
 
-- **Stunts don't count toward the score.**
-  - `score()` = distance/8 + `bonus`. Stunt points (`stunts`) are shown separately and on the game-over stats only.
-  - Freestyle **crunches (+10) DO go into the score**. Inconsistent.
-  - Whether stunts should count is undecided (UNVERIFIED intent).
 - **Music game-over screen shows the wrong "BEST".** `crash()` in music mode never updates `#best2`, so it shows the Overtake best (or the last math/Spanish best).
 - **Keyboard O / H work in every mode.** `toggleOff()` doesn't check the mode, so pressing O on a keyboard during Music/Math could enter freestyle in a broken state. Phones are unaffected (the button is hidden). Not tested.
 - **`wipe` variable is dead code.** Wipeouts were removed but `wipe` is still checked everywhere (always 0). Harmless clutter.
@@ -537,7 +533,7 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
 
 ## 8. Open to-do list (priority order where known)
 
-1. **Public leaderboard (in progress, blocked on the owner).**
+1. **Public leaderboard (ON HOLD: the owner asked to hold off on 2026-12-19; remind them later).**
    - **Waiting for:** the owner to create the Firebase project and paste the `firebaseConfig` snippet:
      - Analytics off
      - Firestore in production mode
@@ -552,7 +548,7 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
      - Firestore security rules for the owner to paste; delete entries via the Firebase console.
      - Make local bests per speed too.
    - **Caveat:** the Claude artifact sandbox may block outside connections, so the leaderboard may only work on the GitHub Pages link.
-2. Decide whether stunts count toward the score, and fix the music "BEST" display (section 7).
+2. Fix the music "BEST" display (section 7). (Stunts now count toward the score: done 2026-12-19.)
 3. **Check the Pixabay scream licence** before any public or store release ("universfield male horror scream 08").
 4. **Themes:** same gameplay, swappable look. Penguin sledding past trees; sea turtle dodging jellyfish. Original characters only.
 5. **Android app via Capacitor**, plus a tilt (gyro) steering toggle for freestyle. Gyro doesn't work inside the Claude artifact.
@@ -608,8 +604,7 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
 - **iPhone/Safari behaviour:** UNVERIFIED. Never tested.
 - **Flattening while the truck is airborne** correctly not happening: UNVERIFIED by a test (code reads correctly).
 - **Pixabay scream licence terms:** UNVERIFIED. Must be checked by the owner.
-- **Whether stunt points were meant to be left out of the score:** UNVERIFIED intent.
-- **The owner's Firebase setup progress:** UNVERIFIED. No config has been received.
+- **Firebase:** the owner hasn't started it yet (confirmed 2026-12-19) and asked to hold off. **Remind the owner about it later**, e.g. after the current batch of changes.
 - **Exact wording of the owner's early requests** (before the GitHub repo existed): reconstructed from the roadmap and chat summaries, not the original chat. Details in section 5 items 1–14 may be slightly imprecise.
 
 **Where older notes disagree with the code (the code is correct)**

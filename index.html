@@ -351,7 +351,7 @@ let scroll = 0, nextRow = 60, nextDeco = 0, shake = 0, flash = 0, canRetry = 0, 
 const py = () => (H - 30) - (1 - morph) * Math.max(0, H * .4 - 30);   // freestyle: car moves up toward the middle
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const rnd = (a, b) => a + Math.random() * (b - a);
-const score = () => mode === 'music' ? song.score : mode === 'math' ? mth.score : Math.floor(dist / 8) + bonus;
+const score = () => mode === 'music' ? song.score : mode === 'math' ? mth.score : Math.floor(dist / 8) + bonus + stunts; // stunt points count toward the score (owner, 2026-12-19)
 const mphOf = x => Math.round(x / 2.2 + 30);
 const mph = () => mphOf(v);
 
