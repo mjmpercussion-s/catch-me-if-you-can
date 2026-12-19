@@ -10,9 +10,9 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 
 ## Batch split (APPROVED by owner, 2026-12-19). Don't start Batch 1 until the owner says go.
 - **Batch 1 (now):** items 1, 5, 6, 7 — pause MAIN MENU button, three choices on a wider road, clearer text, staggered boards. Uses the existing 132 words.
-- **Batch 2:** item 14 — Spanish-mode visuals (regional scenery, flags, signs). Moved up by the owner to come right after Batch 1.
+- **Batch 2:** item 14, part 1 — Spanish-mode visuals: Mexican desert (with snakes and lizards), Peru route (Cusco → Aguas Calientes → Machu Picchu, alpacas, ponchos), the 5 starting flags. Moved up by the owner to come right after Batch 1.
 - **Batch 3:** items 2, 3, 4, 9 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words, mistake review.
-- **Batch 4:** items 8 and 13 — mixed Spanish question types (conjugation, tense spotter, reverse translate first; plus phrases and accent spotting).
+- **Batch 4:** item 14, part 2 (Spain and Caribbean scenery, Spanish road signs, papel picado trim; owner OK'd these) plus items 8 and 13 — mixed Spanish question types (conjugation, tense spotter, reverse translate first; plus phrases and accent spotting).
 
 ## Items
 
@@ -69,7 +69,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - Scenery that changes by region as you play: Mexican desert (agave, cardón cactus, colourful adobe village, papel picado banners) → Andes (alpacas/llamas, mountains) → Spain (olive trees, white village, windmills) → Caribbean (palm trees, beach).
    - **Peru/Andes section (owner wants this):** a Machu Picchu section (stone terraces, ruins, the tall green peak behind) and the nearby town where visitors stay. DECIDED (owner): the drive follows the real route **Cusco** (old Inca capital, stone streets, colonial churches) → **Aguas Calientes** (small river-valley town, train) → **Machu Picchu** (terraces, ruins, green peak).
    - Roadside flags with the country name in Spanish. Flags must be accurate.
-     - **Start with (owner):** Mexico, Peru, Argentina, Chile, Colombia. PENDING: Brazil was requested but speaks Portuguese, not Spanish; owner to decide (keep, swap, or drop).
+     - **Start with (owner):** Mexico, Peru, Argentina, Chile, Colombia. Brazil left out for now (it speaks Portuguese, not Spanish); the owner can ask to add it back.
      - **Later list:** Spain, Bolivia, Ecuador, Venezuela, Uruguay, Paraguay, Cuba, Dominican Republic, Puerto Rico, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, Equatorial Guinea.
    - **Desert wildlife (owner):** snakes and lizards in the Mexican desert scenery (e.g. a rattlesnake, iguanas or geckos on rocks).
    - Spanish road signs: ALTO, CURVA, km markers, town signs.
