@@ -24,6 +24,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 ## Batch 2 visual style: APPROVED (owner, 2026-12-19, after mockups)
 - **Arrival moments:** when you reach a new country/stop, the camera zooms out ~3 s (questions paused) with a "BIENVENIDOS A …" banner and big **smooth (non-pixel) scenery**; then it zooms back in to play.
 - During play: road, car and HUD stay **pixel**; small **smooth** scenery icons in the thin side strips.
+- DECIDED (owner): a **new place arrives every 10 correct answers**. Argentina, Chile and Colombia appear as **roadside flags only** for now (no scenery yet).
 - Spanish-mode text uses the clear font (the pixel font can't show accented capitals like É, Ú).
 
 ## Items
