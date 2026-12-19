@@ -66,6 +66,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - **Accent spotting:** pick the right spelling where the accent changes the meaning (papa = potato / papá = dad; si = if / sí = yes; tu = your / tú = you; el = the / él = he). Only about 10–15 genuine pairs exist, so it's a small set that mixes in with the others.
 14. **Make Spanish mode look Spanish-speaking** (owner, 2026-12-19). Flags, alpacas, landscape like the Mexican (Baja) desert, etc. Claude to propose ideas. Spanish mode only; other modes keep the current desert. PENDING: owner to pick ideas and a batch. Ideas proposed:
    - Scenery that changes by region as you play: Mexican desert (agave, cardón cactus, colourful adobe village, papel picado banners) → Andes (alpacas/llamas, mountains) → Spain (olive trees, white village, windmills) → Caribbean (palm trees, beach).
+   - **Peru/Andes section (owner wants this):** a Machu Picchu section (stone terraces, ruins, the tall green peak behind) and the nearby town where visitors stay. PENDING: owner to confirm which town: Aguas Calientes (the small town right below Machu Picchu, by the river and train) or Cusco (the bigger old Inca city most people base their trip in).
    - Roadside flags of Spanish-speaking countries with the country name in Spanish (MÉXICO, ESPAÑA, PERÚ…). Flags must be accurate.
    - Spanish road signs: ALTO, CURVA, km markers, town signs.
    - Papel picado trim around the question box; Spanish-styled title card.
