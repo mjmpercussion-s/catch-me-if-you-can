@@ -11,7 +11,9 @@ This file is for the next chat or developer picking up the project. It was writt
 
 ---
 
-**Pending reminders and the current change list live in `CHANGE_LIST.md`. Read it too, and bring up its reminders at the right time.**
+**Pending reminders and the current change list live in `CHANGE_LIST.md`. Read it too, and bring up its reminders at the right time.** `CHANGE_LIST.md` is newer than sections 7–8 below; where they disagree, it wins.
+
+**Starting a new chat:** clone `mjmpercussion-s/catch-me-if-you-can`, read `HANDOFF.md` and `CHANGE_LIST.md`, then say what's next (as of 2026-12-19: Batch 3, the word system).
 
 ---
 
@@ -526,6 +528,10 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
 - Don't overload the small car with colours.
 
 **Working preferences**
+- **Short replies.** The owner often uses voice and can't interrupt long answers.
+- **Mockups before visual changes:** show a picture first, then build once it's approved.
+- **Batch workflow:** collect changes in `CHANGE_LIST.md`, build only on "go", push to `main` once per batch.
+- **Context watch:** at the end of each batch, or when the chat gets long, tell the owner if it's time to start a fresh chat, after making sure everything is saved in these two files.
 - Explain simply.
 - Ask before guessing.
 - Give honest bad news.
