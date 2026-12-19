@@ -46,3 +46,6 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 9. **Mistake review after a run** (owner likes it). The game-over screen shows the questions you got wrong with the right answers. Proposed batch: 2.
    - OPEN QUESTION: should missed words also come up more often in later runs, or just be shown after the run?
 10. **Hear the word spoken (pronunciation).** Owner unsure whether it would feel clunky or annoying. **Not to be built yet**: do a small test first, then the owner decides. (Would use the phone's built-in voice, so quality varies by phone and it needs sound on.)
+11. **Listening mode:** hear a Spanish word, steer to its meaning, nothing written on screen. Owner leans toward its **own separate mode, not mixed in** (not 100% sure). Reason: a player with sound off could ruin a run without realising.
+   - Depends on the item 10 voice test; decide after that. Not scheduled.
+   - Note: the game can see its own mute button, but **can't reliably detect the phone's silent switch**, so a "turn your sound on" warning before the mode starts would be needed.
