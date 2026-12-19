@@ -11,7 +11,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Watch the chat's context size.** At the end of each batch (or sooner if the chat gets long), tell the owner if it's time to start a fresh chat, and make sure everything is saved here and in `HANDOFF.md` first.
 
 ## Reminders for the owner (Claude must bring these up)
-- **Batch 4 to test on your phone:** the "Don't save this run" box (tick it, check your best didn't change), and the pause → MAIN MENU pop-up on a new best.
+- **Batch 4:** tested by the owner on their phone and approved (2026-12-19), plus the × follow-up.
 - **Tracking sheet:** owner still has to paste the script into the sheet and deploy it (steps in A01-04), then send Claude the /exec link. Needed before Batch 6.
 - **Batch 3 to test on your phone:** the CLIMB explanation line, colours paired with colours (rojo vs azul; may change after testing, it's one setting: `PAIR_BY_GROUP`), the bigger arrival box.
 - **Firebase leaderboard:** on hold (owner hasn't set up Firebase yet). Remind after each batch.
@@ -29,7 +29,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
   - **Decided (owner, 2026-12-19): quitting from the pause menu NO LONGER counts toward the best** (reverses the Batch 1 decision), so nothing gets saved or tracked by accident.
   - **Replaced (owner, same day): NO box on the pause screen.** Instead, tapping MAIN MENU from pause shows a pop-up (every mode) **only if it's a new best OR the phone is tracked** (owner, same day; tracked phones only exist from Batch 6, so in Batch 4 it's new bests only). Otherwise straight to the menu, nothing saved: "Save this run?" + the score + SAVE / DON'T SAVE, nothing else (owner wanted it short). A new best adds a "NEW BEST!" tag on top. No old-best line. SAVE = counts toward the best (and, from Batch 6, exported on tracked phones). DON'T SAVE = nothing saved. (Mockup shown.)
   - The game-over "Don't save this run" box (unticked = save) stays as planned.
-  - **Batch 5: the big word expansion** on its own (~350 words, 30–40 per category; ~1.5 h).
+  - **Batch 5: the big word expansion** on its own (~350 words, 30–40 per category; ~1.5 h). **Owner rule: the Batch 5 chat must first give a short review of what Batch 5 includes and how long it takes, and wait for "go".**
   - **Batch 6: the rest:** item 17 tracking export to Google Sheets + item 16 location words.
     - **Added (owner, 2026-12-19):** on tracked phones, the "Save this run?" pop-up (and the game-over save box) gets a small "i" info button explaining exactly what saving does, e.g. "Saves your best score and sends this run's words to your Spanish tracking sheet." Keep it small.
   - **Batch 7: later** (was Batch 4). Mixed question types etc. (see below).
