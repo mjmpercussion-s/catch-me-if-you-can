@@ -71,6 +71,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - Roadside flags with the country name in Spanish. Flags must be accurate.
      - **Start with (owner):** Mexico, Peru, Argentina, Chile, Colombia. PENDING: Brazil was requested but speaks Portuguese, not Spanish; owner to decide (keep, swap, or drop).
      - **Later list:** Spain, Bolivia, Ecuador, Venezuela, Uruguay, Paraguay, Cuba, Dominican Republic, Puerto Rico, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, Equatorial Guinea.
+   - **Desert wildlife (owner):** snakes and lizards in the Mexican desert scenery (e.g. a rattlesnake, iguanas or geckos on rocks).
    - Spanish road signs: ALTO, CURVA, km markers, town signs.
    - Papel picado trim around the question box; Spanish-styled title card.
    - DECIDED (owner): **include sombreros and ponchos.** They're real, everyday clothing (owner saw them all over Peru). Show them as part of real scenes (e.g. an Andean farmer in a poncho and hat herding alpacas, hats at a Mexican roadside market stall), not as joke characters.
