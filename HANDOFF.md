@@ -11,6 +11,10 @@ This file is for the next chat or developer picking up the project. It was writt
 
 ---
 
+**Pending reminders and the current change list live in `CHANGE_LIST.md`. Read it too, and bring up its reminders at the right time.**
+
+---
+
 ## 1. What the app is
 
 **Catch Me If You Can** is a retro pixel-art arcade driving game for phones, held upright and played with taps and drags.

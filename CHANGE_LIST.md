@@ -3,6 +3,11 @@
 The owner is collecting changes here. **Nothing is built until the owner says "go".**
 Then: build everything, run the tests (syntax, load check, fairness sim), push to `main` once, and report item by item.
 
+## Reminders for the owner (Claude must bring these up)
+- **When Batch 2 is done:** remind the owner about the "missed words come up more often" idea (item 9) and ask if they want it now.
+- **After this batch of changes:** remind the owner about Firebase / the leaderboard (on hold).
+- **Later:** the voice test for items 10–11 (pronunciation, listening mode).
+
 ## Batch split (APPROVED by owner, 2026-12-19). Don't start Batch 1 until the owner says go.
 - **Batch 1 (now):** items 1, 5, 6, 7 — pause MAIN MENU button, three choices on a wider road, clearer text, staggered boards. Uses the existing 132 words.
 - **Batch 2:** items 2, 3, 4 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words.
