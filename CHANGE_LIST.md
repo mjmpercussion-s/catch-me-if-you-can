@@ -73,4 +73,6 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - DECIDED (owner): **include sombreros and ponchos.** They're real, everyday clothing (owner saw them all over Peru). Show them as part of real scenes (e.g. an Andean farmer in a poncho and hat herding alpacas, hats at a Mexican roadside market stall), not as joke characters.
 
 ## Open question for Batch 2
-- **Which Spanish?** Not decided yet. Current words are mostly the same everywhere, but some differ by country (car: carro in Mexico vs coche in Spain; juice: jugo vs zumo). Recommended: Mexican/Latin American Spanish, matching the desert theme.
+- **Which Spanish? DECIDED (owner):** **Latin American Spanish** by default. Words specific to one place (e.g. coche, Spain) are allowed when there's a good reason, shown with a small **region tag box** under the word, e.g. [SPAIN] or [MEXICO].
+  - The CSV gets an optional 5th column, **region**. Blank = used everywhere / Latin American.
+  - Safety rule: two answers that are both correct in different countries (carro / coche) must never appear in the same question as right vs wrong.
