@@ -69,4 +69,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - Roadside flags of Spanish-speaking countries with the country name in Spanish (MÉXICO, ESPAÑA, PERÚ…). Flags must be accurate.
    - Spanish road signs: ALTO, CURVA, km markers, town signs.
    - Papel picado trim around the question box; Spanish-styled title card.
-   - Avoid stereotypes/caricatures (e.g. no sombrero-and-poncho characters).
+   - DECIDED (owner): **include sombreros and ponchos.** They're real, everyday clothing (owner saw them all over Peru). Show them as part of real scenes (e.g. an Andean farmer in a poncho and hat herding alpacas, hats at a Mexican roadside market stall), not as joke characters.
+
+## Open question for Batch 2
+- **Which Spanish?** Not decided yet. Current words are mostly the same everywhere, but some differ by country (car: carro in Mexico vs coche in Spain; juice: jugo vs zumo). Recommended: Mexican/Latin American Spanish, matching the desert theme.
