@@ -28,6 +28,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
   - The game-over "Don't save this run" box (unticked = save) stays as planned.
   - **Batch 5: the big word expansion** on its own (~350 words, 30–40 per category; ~1.5 h).
   - **Batch 6: the rest:** item 17 tracking export to Google Sheets + item 16 location words.
+    - **Added (owner, 2026-12-19):** on tracked phones, the "Save this run?" pop-up (and the game-over save box) gets a small "i" info button explaining exactly what saving does, e.g. "Saves your best score and sends this run's words to your Spanish tracking sheet." Keep it small.
   - **Batch 7: later** (was Batch 4). Mixed question types etc. (see below).
   - **Decided (owner, 2026-12-19): the "Don't save this run" box is shown to EVERY player, in every mode.** For normal players it means "this run doesn't count toward my best". For tracked players it means: no best AND no export.
   - **Decided: one separate Google Sheet per tracked person** (own sheet, own script, own private code), so each can be shared, moved or deleted without touching anyone else's. The phone stores that person's script link + code (given once by a special link), so adding a friend needs no game change.
