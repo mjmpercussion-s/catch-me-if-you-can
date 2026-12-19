@@ -55,7 +55,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - Today's word list is still inside `index.html` (`ES`, 132 words with old tiers 1–5 and short group codes). Batch 3 converts it.
 - Rough estimate: about 1.5 h (option B).
 - **Decided (owner, 2026-12-19):** add a **4th difficulty that climbs** from easier to harder words, like the old mode. It keeps the old Spanish best. The new Easy, Medium and Hard start with no best. Name: **CLIMB** (approved). Proposed: a one-line explanation under the difficulty buttons that changes with the button picked (instead of an info button).
-- **Decided:** wrong answers stay within a hidden sub-group (e.g. colours vs colours) so they stay believable.
+- **Decided:** wrong answers stay within a hidden sub-group (e.g. colours vs colours) so they stay believable. The owner will test this and may change it later, so build it as one easy-to-flip setting.
 15. **Smoother arrival scene (new, owner 2026-12-19, after a test):** the switch from the moving game to the still "BIENVENIDOS A …" picture and back feels clunky. Options mocked up: A) see-through scene over the moving road, B) the scene in a framed box with the moving road visible around it. **Decided: option B, in Batch 3, with a bigger box** (about 85% of the screen; the player's car stays visible below it). The box fades and grows in gently instead of the big zoom.
 
 ## Batch 4: later
