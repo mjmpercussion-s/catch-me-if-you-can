@@ -10,6 +10,6 @@ Read HANDOFF.md and CHANGE_LIST.md first. CHANGE_LIST.md is the source of truth.
   - The chat number goes up by 1 for each new chat. The latest number is in the "Chat log" in HANDOFF.md.
   - Example: `A01-03 · Batch 3 · Spanish words`
 - Add the new chat to the "Chat log" in HANDOFF.md and push.
-- When a chat hands off to a new one, rename the OLD chat to: `✅ DONE → <new ID> · <old description>`
+- When a chat hands off to a new one, rename the OLD chat to: `<its own ID> ✅ DONE → <new ID> · <old description>` (e.g. `A01-01 ✅ DONE → A01-02 · Original build + handoff`). The old chat keeps its own ID at the front so the order stays clear.
   so the owner never continues work in an old chat by mistake.
 - All app-building chats happen in Claude Code. Side chats only for ideas or research are not numbered.

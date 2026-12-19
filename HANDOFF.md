@@ -20,7 +20,7 @@ This file is for the next chat or developer picking up the project. It was writt
 ## 0. Chat naming rule and chat log
 - This app's permanent ID is **A01** (it never changes, even if the game is renamed).
 - Every chat is named `A01-<number> · <what it's for>`. The number goes up by 1 for each new chat.
-- When a chat hands off, the old chat is renamed `✅ DONE → A01-<new number> · …`.
+- When a chat hands off, the old chat is renamed `<its own ID> ✅ DONE → <new ID> · …` (e.g. `A01-01 ✅ DONE → A01-02 · …`), keeping its own ID at the front.
 - The full rule is in CLAUDE.md (Claude Code reads it automatically in every new chat).
 
 Chat log:
