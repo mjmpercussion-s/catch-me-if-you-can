@@ -26,7 +26,7 @@ This file is for the next chat or developer picking up the project. It was writt
 Chat log:
 - A01-01: "Vibe coding": original build, wrote HANDOFF.md (handed off to A01-02)
 - A01-02: Batches 1–2 + Spanish planning (handed off to A01-03)
-- A01-03: Batch 3 (next)
+- A01-03: Batch 3 · Spanish words (current)
 
 ## 1. What the app is
 
