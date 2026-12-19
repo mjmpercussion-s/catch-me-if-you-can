@@ -27,7 +27,7 @@ Chat log:
 - A01-01: "Vibe coding": original build, wrote HANDOFF.md (handed off to A01-02)
 - A01-02: Batches 1–2 + Spanish planning (handed off to A01-03)
 - A01-03: Batch 3 · Spanish words: Batch 3 built and live; planned tracking (handed off to A01-04)
-- A01-04: Plan tracking + more words (next)
+- A01-04: Plan tracking + more words (current: planning item 17 tracking, big word expansion, item 16 location words)
 
 ## 1. What the app is
 
@@ -655,7 +655,9 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
 
 ---
 
-## 10. Unverified items and memory-vs-code disagreem- ~~GitHub Pages~~: now VERIFIED. The owner confirmed on 2026-12-19 that the game opens at the play link.irmed by a test here.
+## 10. Unverified items and memory-vs-code disagreements
+
+- ~~GitHub Pages~~: now VERIFIED. The owner confirmed on 2026-12-19 that the game opens at the play link.
 - **iPhone/Safari behaviour:** UNVERIFIED. Never tested.
 - **Flattening while the truck is airborne** correctly not happening: UNVERIFIED by a test (code reads correctly).
 - **Pixabay scream licence terms:** UNVERIFIED. Must be checked by the owner.
