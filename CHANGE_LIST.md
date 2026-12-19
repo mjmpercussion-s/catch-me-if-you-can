@@ -9,8 +9,8 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
 
 ## Batch split (APPROVED by owner, 2026-12-19). Don't start Batch 1 until the owner says go.
-- **Batch 1 (now):** items 1, 5, 6, 7, 15, 17 — pause MAIN MENU button, three choices on a wider road, clearer text, staggered boards, reverse translate toggle, hide MPH in Spanish and Math modes. Uses the existing 132 words.
-- **Batch 2:** item 14, part 1 — Spanish-mode visuals: Mexican desert (with snakes and lizards), Peru route (Cusco → Aguas Calientes → Machu Picchu, alpacas, ponchos), the 5 starting flags; plus item 16 (Spanish-mode text option). Moved up by the owner to come right after Batch 1.
+- **Batch 1 (now):** items 1, 5, 6, 7, 15, 17 — pause MAIN MENU button, wider road (still 2 choices + middle barrier), clearer text, staggered boards, reverse translate toggle, hide MPH in Spanish and Math modes. Uses the existing 132 words.
+- **Batch 2:** item 14, part 1 — Spanish-mode visuals: Mexican desert (with snakes and lizards), Peru route (Cusco → Aguas Calientes → Machu Picchu, alpacas, ponchos), the 5 starting flags; plus item 16 (Spanish-mode text option) and the **third answer choice** from item 5 (owner moved it from Batch 1). Moved up by the owner to come right after Batch 1.
 - **Batch 3:** items 2, 3, 4, 9 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words, mistake review.
 - **Batch 4:** item 14, part 2 (Spain and Caribbean scenery, Spanish road signs, papel picado trim; owner OK'd these) plus items 8 and 13 — mixed Spanish question types (conjugation, tense spotter, reverse translate first; plus phrases and accent spotting).
 
@@ -33,7 +33,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 4. **Spanish difficulty modes (Easy / Medium / Hard)** based on the words themselves (how common, how long, how tricky), not car speed. Separate from the existing speed button.
    - DECIDED (owner): words stay at the chosen difficulty for the whole run; only the reading time shrinks as you go.
    - DECIDED (owner): Easy, Medium and Hard each have their own best score (not per category combination).
-5. **Three answer choices instead of two, on a wider road.** No barrier in the middle; each lane holds a word. The road is widened in this mode so the words fit.
+5. **Three answer choices instead of two, on a wider road.** SPLIT (owner, 2026-12-19): the **wider road** is Batch 1 (keeping 2 choices + the middle barrier for now); the **third choice** is Batch 2. No barrier in the middle; each lane holds a word. The road is widened in this mode so the words fit.
    - DECIDED (owner): Math gets three choices and the wider road too.
 6. **Clearer, less pixelly text** for the English prompt and the Spanish answer words. Smooth, bold, easy to read.
    - DECIDED (owner): Math gets the clearer text too.
