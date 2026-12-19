@@ -81,6 +81,8 @@ button svg{display:block;margin:auto}
 #stage.es .ov p,#stage.es .ov button,#stage.es #pop,#stage.es #modeCard h2,#stage.es #modeCard p,#stage.es #mathQ .pre,#stage.es #mathQ small,#stage.es #spd,#stage.es #dir{font-family:var(--clear);font-weight:800}
 #stage.es #pop{font-size:20px}
 #hyper[hidden],#pause[hidden]{display:none}
+#stage.onmenu #hud .left,#stage.onmenu #hud2{visibility:hidden}   /* menus: no score, power or mph */
+#stage.onmenu #dirt{display:none}
 #hyper.on{background:var(--gold);color:#1b1420}
 #dirtOv{position:absolute;z-index:1;left:0;right:0;top:44%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none;text-shadow:3px 3px 0 #000;text-align:center}
 #dirtOv[hidden]{display:none}
@@ -287,7 +289,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
       <use href="#i-alp" x="40" y="380" width="44" height="55"/><use href="#i-alp" x="96" y="410" width="44" height="55"/><use href="#i-alp" x="300" y="360" width="44" height="55"/><use href="#i-pon" x="350" y="350" width="30" height="50"/><use href="#f-pe" x="290" y="470" width="40" height="60"/>
     </symbol>
   </defs></svg>
-<div id="stage">
+<div id="stage" class="onmenu">
   <canvas id="c" width="96" height="170"></canvas>
   <div id="scen"></div>
   <div id="arrive" hidden><div class="aroad"></div><svg class="ascene" preserveAspectRatio="xMidYMid meet"><use id="aUse" href="#s-MX"/></svg><div class="acar"></div><div class="aban">BIENVENIDOS A<b id="aName">MÉXICO</b><small id="aSub"></small></div></div>
@@ -580,7 +582,8 @@ function reset() {
 
 function show(id) {
   for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs', 'ovEs', 'ovReset']) $(o).classList.toggle('on', o === id);
-  $('pause').hidden = !!id && id !== 'ovPause';   // the pause button only shows while playing or paused (it does nothing on the menus)
+  $('pause').hidden = !!id && id !== 'ovPause';
+  stage.classList.toggle('onmenu', ['ovTitle', 'ovSongs', 'ovEs', 'ovReset'].includes(id));   // nothing on the menus that does nothing   // the pause button only shows while playing or paused (it does nothing on the menus)
   $('scen').style.visibility = id === 'ovPause' ? 'hidden' : '';
   $('boards').style.visibility = id === 'ovPause' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
   $('arrive').style.animationPlayState = id === 'ovPause' ? 'paused' : 'running';

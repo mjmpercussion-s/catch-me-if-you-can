@@ -398,7 +398,7 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - **Tracking** (`// ---------- Spanish tracking`, right after "Saving a run"): `linkFromAddress()` reads `#track=<url>&code=<code>` once (URL must match `TRACK_URL`, a script.google.com /exec link), stores `overtake-track` and clears the address bar. `logQ()` records every Spanish question into `mth.log`; `trackRun(ended)` builds the payload for `tools/tracking/Code.gs`. `pendingTrack` is set in `mathOver` and sent by `commitSave` unless `noSave`; `quitToMenu` shows the pop-up on tracked Spanish runs. `queueRun`/`sendQueue`: queue in `overtake-trackq` (last 40), POST as plain text; if the reply can't be read but the phone is online, it sends once with `no-cors` (the sheet skips repeat run IDs). Retries at start and on `online`.
 - **"i" buttons** `#qI`/`#qIT` (pop-up) and `#iSave`/`#iSaveT` (game over), tracked phones only. `.iinfo` taps never count as a retry tap.
 - **Place words:** `words.csv` column 6 `place` → `w.place` (`placeOf`, ids MX/CU/AC/MP). `makeWordQ` uses that place's words for `PLACE_SHARE` (1/3) of questions, only from the normal pool (difficulty + categories). Questions now carry `w` (the word).
-- **Pause icon** `#pause` is a plain two-bar SVG. It starts `hidden`; `show(id)` shows it only while playing (`show(null)`) or paused.
+- **Pause icon** `#pause` is a plain two-bar SVG. It starts `hidden`; `show(id)` shows it only while playing (`show(null)`) or paused. `show()` also sets `#stage.onmenu` on the menu screens, which hides SCORE, POWER, MPH and FREE STYLE there (CSS).
 - Overlays `.ov` now have `z-index:1` so `#scen` icons and `#boards` (also z-index 1, earlier in the page) stay behind them.
 
 ### Math mode (`mode='math'`, `pack='math'`)
