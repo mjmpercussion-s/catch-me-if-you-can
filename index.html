@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--ink:#fff8ec;--red:#e83b3b;--gold:#ffd23f}
+:root{color-scheme:light dark;--ink:#fff8ec;--red:#e83b3b;--gold:#ffd23f;--clear:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#6b3f22;overscroll-behavior:none}
 body{font:13px/1.6 'Press Start 2P',ui-monospace,monospace;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
@@ -70,6 +70,8 @@ button svg{display:block;margin:auto}
 #hyper{font-size:11px}
 #spd{font-size:9px;line-height:1.7}
 #spd[hidden]{display:none}
+#dir{font-size:9px;line-height:1.7}
+#dir[hidden]{display:none}
 #hyper[hidden]{display:none}
 #hyper.on{background:var(--gold);color:#1b1420}
 #dirtOv{position:absolute;z-index:1;left:0;right:0;top:44%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none;text-shadow:3px 3px 0 #000;text-align:center}
@@ -120,11 +122,11 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 .alts{display:flex;gap:10px;justify-content:center}
 #ovTitle .alts button.link{flex-direction:column;min-width:0;font-size:10px;padding:12px 9px}
 #boards{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-#boards div{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff8ec;color:#1b1420;border:2px solid #1b1a22;box-shadow:2px 2px 0 #0008;white-space:nowrap;line-height:1}
+#boards div{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff8ec;color:#1b1420;border:2px solid #1b1a22;box-shadow:2px 2px 0 #0008;white-space:nowrap;line-height:1;font-family:var(--clear);font-weight:800}
 #mathQ .pre{display:block;font-size:9px;color:#d8c8b8;margin-bottom:8px}
 #mathQ{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);margin:0 auto;width:fit-content;max-width:62%;text-align:center;background:#1b1420d8;border:2px solid var(--gold);padding:10px 12px 8px;box-shadow:3px 3px 0 #000a;pointer-events:none}
 #mathQ[hidden]{display:none}
-#mathQ b{display:block;font-size:clamp(14px,5vw,20px);font-weight:400;color:#fff8ec;white-space:nowrap}
+#mathQ b{display:block;font-size:clamp(20px,7vw,28px);font-family:var(--clear);font-weight:800;letter-spacing:.5px;color:#fff8ec;white-space:nowrap}
 #mathQ small{display:block;font-size:8px;color:var(--gold);margin-top:8px}
 #mathQ.new b{animation:qpop .35s ease-out}
 @keyframes qpop{0%{transform:scale(1.4);color:var(--gold)}100%{transform:scale(1)}}
@@ -153,13 +155,14 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
       <button id="dirt" aria-label="Freestyle">FREE<br>STYLE</button>
       <button id="hyper" aria-label="Hyper speed" aria-pressed="false" hidden>HYPER</button>
       <button id="spd" aria-label="Game speed" hidden>SPEED<br>1x</button>
+      <button id="dir" aria-label="Answer language" hidden>TO<br>ESP</button>
     </div>
   </div>
   <div id="hud2">
     <div class="stat" id="powLabel">POWER<div id="segs"></div></div>
     <div class="stat" id="comboBox" hidden>COMBO<b id="combo">0</b></div>
     <div class="stat" id="mathBox" hidden>LIVES<b id="lives"></b></div>
-    <div class="stat right">MPH<b id="mph">0</b></div>
+    <div class="stat right" id="mphBox">MPH<b id="mph">0</b></div>
   </div>
   <div id="boards"></div>
   <div id="pop"></div>
@@ -224,6 +227,7 @@ DRAG = STEER (HOLD TO KEEP TURNING)
 SWIPE UP / DOWN = HYPER ON / OFF
 TAP IN THE AIR = SPIN
 STAY ON THE ROAD = BACK TO OVERTAKE</p>
+    <div class="menu"><button class="alt" id="pMenu">MAIN MENU</button></div>
   </div>
 </div>
 
@@ -233,8 +237,14 @@ const $ = id => document.getElementById(id);
 const stage = $('stage'), cv = $('c'), g = cv.getContext('2d');
 
 // ---------- World layout (in game pixels; the canvas is scaled up) ----------
-const W = 96, RL = 24, RR = 72;            // road left/right edges
-const LANES = [32, 48, 64];            // lane centre x positions
+const W = 96;
+let RL = 24, RR = 72;                      // road left/right edges
+let LANES = [32, 48, 64], LG = 16;         // lane centre x positions, gap between lanes
+// Math and Spanish use a wider road so the answer boards have room
+function setRoad(wide) {
+  if (wide) { RL = 8; RR = 88; LANES = [24, 48, 72]; LG = 24; }
+  else { RL = 24; RR = 72; LANES = [32, 48, 64]; LG = 16; }
+}
 const TRAFFIC_SPD = 30;                    // traffic speed (player is always faster)
 const V0 = 70, ACC = 3, VMAX = 340;        // player start speed, speed-up per second, cap
 let H = 170, S = 4, WT = 96, OX = 0;     // WT: full canvas width, OX: extra desert on each side (wide screens)                        // canvas height, css px per game pixel
@@ -378,6 +388,7 @@ function reset() {
 
 function show(id) {
   for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs']) $(o).classList.toggle('on', o === id);
+  $('boards').style.visibility = id === 'ovPause' ? 'hidden' : '';   // answer boards would cover the pause screen
 }
 
 function pop(txt) {
@@ -706,7 +717,7 @@ function toggleOff() {
   offUI();
 }
 // Back to the road: zoom in, count down, traffic frozen until GO
-const laneAt = x => clamp(Math.round((x - LANES[0]) / 16), 0, 2);
+const laneAt = x => clamp(Math.round((x - LANES[0]) / LG), 0, 2);
 // On the road: start the countdown. You keep offroad control, so you can still drive off to cancel.
 // Countdown progress 0..1, weighted so most of the change happens in the second half
 const resumeEase = () => resume > 0 ? (1 - resume / 2.4) ** 2.2 : 0;
@@ -1061,6 +1072,16 @@ const ES = [
   ['FRIDAY','viernes',5,'da'], ['SATURDAY','sábado',5,'da'], ['SUNDAY','domingo',5,'da'],
 ];
 let esRecent = [];
+// Which way Spanish mode translates: 'es' = English shown, answer in Spanish; 'en' = the reverse (saved)
+let esDir = 'es';
+try { esDir = localStorage.getItem('overtake-esdir') === 'en' ? 'en' : 'es'; } catch (e) {}
+function dirBtn() { $('dir').innerHTML = esDir === 'es' ? 'TO<br>ESP' : 'TO<br>ENG'; }
+function cycleDir() {
+  if (state !== 'play' || mode !== 'math' || pack !== 'es') return;
+  esDir = esDir === 'es' ? 'en' : 'es'; dirBtn();
+  try { localStorage.setItem('overtake-esdir', esDir); } catch (e) {}
+  pop(esDir === 'es' ? 'NEXT: ANSWER IN SPANISH' : 'NEXT: ANSWER IN ENGLISH'); beep(660, .08, 'triangle', .08);
+}
 function makeWordQ(lv) {
   // Levels 1-5 focus on that tier (with some review of easier words); level 6+ mixes everything
   let pool = lv >= 6 ? ES : ES.filter(w => Math.random() < .7 ? w[2] === lv : w[2] < lv);
@@ -1072,6 +1093,7 @@ function makeWordQ(lv) {
   let others = ES.filter(o => o[3] === w[3] && o !== w);
   if (!others.length) others = ES.filter(o => o !== w);
   const o = others[ri(0, others.length - 1)];
+  if (esDir === 'en') return {text: w[1], ans: w[0], wrong: o[0], word: true};   // Spanish shown, pick the English
   return {text: w[0], ans: w[1], wrong: o[1], word: true};
 }
 
@@ -1114,7 +1136,7 @@ function mathGate() {
   });
   gt.els = [gt.els[0], null, gt.els[1]];
   mth.gates.push(gt); mth.cur = gt;
-  if (q.word) $('mq').innerHTML = `<span class="pre">TRANSLATE:</span>${q.text}`;
+  if (q.word) $('mq').innerHTML = `<span class="pre">${esDir === 'en' ? 'IN ENGLISH:' : 'IN SPANISH:'}</span>${q.text}`;
   else $('mq').textContent = q.text;
   $('mlv').textContent = `LEVEL ${lv}` + (mth.streak >= 3 ? `  STREAK x${mMult()}` : '');
   const box = $('mathQ'); box.classList.remove('new'); void box.offsetWidth; box.classList.add('new');
@@ -1197,14 +1219,20 @@ function drawGate(gt) {
   g.fillStyle = '#1b1a22'; g.fillRect(x0, y + 3, 1, 3); g.fillRect(x0 + n * sw - 1, y + 3, 1, 3);
 }
 // Position the HTML answer boards over their gates
+const mctx = document.createElement('canvas').getContext('2d');
+// Biggest font size (px) that fits text in a board of width w
+function fitFont(text, w, max) {
+  mctx.font = `800 100px ${getComputedStyle(document.documentElement).getPropertyValue('--clear')}`;
+  return Math.max(10, Math.min(max, Math.floor((w - 12) * 100 / mctx.measureText(String(text)).width)));
+}
 function placeBoards() {
-  const bw = (pack === 'es' ? 23 : 15) * S, bh = 11 * S;
+  const bw = (pack === 'es' ? 36 : 22) * S, bh = 12 * S, max = Math.round(bh * .55);
   for (const gt of mth.gates) for (const L of [0, 2]) {
     const e = gt.els[L]; if (!e) continue;
     if (gt.broke === L || state === 'title') { e.style.display = 'none'; continue; }
-    const len = String(gt.vals[L]).length;
-    Object.assign(e.style, {display: '', left: (OX + LANES[L]) * S - bw / 2 + 'px', top: (gt.y - 5.5) * S + 'px',
-      width: bw + 'px', height: bh + 'px', fontSize: Math.min(15, Math.floor((bw - 10) / len)) + 'px'});
+    if (e._w !== bw) { e._w = bw; e._fs = fitFont(gt.vals[L], bw, max); }   // measure once per size
+    Object.assign(e.style, {display: '', left: (OX + LANES[L]) * S - bw / 2 + 'px', top: (gt.y - 6) * S + 'px',
+      width: bw + 'px', height: bh + 'px', fontSize: e._fs + 'px'});
   }
 }
 
@@ -1554,7 +1582,7 @@ function draw() {
   }
   g.fillStyle = '#f2c230'; g.fillRect(RL + 1, yt, 1, yb - yt);
   g.fillStyle = '#f2efe6'; g.fillRect(RR - 2, yt, 1, yb - yt);
-  for (let y = from(16); y < yb; y += 16) for (const x of [40, 56]) g.fillRect(x, y, 1, 8);
+  for (let y = from(16); y < yb; y += 16) for (const x of [(LANES[0] + LANES[1]) / 2, (LANES[1] + LANES[2]) / 2]) g.fillRect(x, y, 1, 8);
 
   // Tyre tracks: two lines from the rear tyres
   if (tracks.length > 1) {
@@ -1757,11 +1785,14 @@ function setMuted(m) {
 
 // ---------- Controls ----------
 function startMode(m, pk = pack) {
-  mode = m; pack = pk; audio();
+  mode = m; pack = pk; audio(); setRoad(m === 'math');
   $('dirt').hidden = $('powLabel').hidden = m !== 'endless';
   $('comboBox').hidden = m !== 'music';
   $('mathBox').hidden = $('mathQ').hidden = $('spd').hidden = m !== 'math';
+  $('mphBox').style.visibility = m === 'math' ? 'hidden' : '';   // speed number isn't useful in Math/Spanish
+  $('dir').hidden = !(m === 'math' && pk === 'es');
   if (m === 'math') spdBtn();
+  if (m === 'math' && pk === 'es') dirBtn();
   $('overTitle').textContent = 'WRECKED';
   reset(); state = 'play'; show(null);
   tipNow = null; tipDone = new Set(); freeT = 0; showOffTip(null);
@@ -1777,7 +1808,7 @@ function startMode(m, pk = pack) {
 }
 function toMenu() {
   stopSong(); stopMusic(); state = 'title'; cars = []; parts = []; $('mathQ').hidden = true; mth.gates = []; $('boards').innerHTML = ''; off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
-  menuMan = {st: 'wave', t: 0, dir: -1, x: 0, y: 0};
+  menuMan = {st: 'wave', t: 0, dir: -1, x: 0, y: 0}; setRoad(false); $('mphBox').style.visibility = '';
   show('ovTitle');
 }
 function startOrResume() {
@@ -1920,9 +1951,34 @@ $('bMath').addEventListener('click', () => startMode('math', 'math'));
 $('bSpan').addEventListener('click', () => startMode('math', 'es'));
 for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', toMenu);
 $('pause').addEventListener('click', togglePause);
+// Quit from the pause screen: the run still counts toward your best
+function quitToMenu() {
+  if (state !== 'pause') return;
+  if (mode === 'endless') {
+    const sc = score();
+    if (sc > best) { best = sc; try { localStorage.setItem('overtake-best', best); } catch (e) {} }
+    $('best1').textContent = best;
+  } else if (mode === 'math') {
+    const sc = mth.score, es = pack === 'es', prev = es ? esBest : xBest;
+    if (sc > prev) {
+      if (es) esBest = sc; else xBest = sc;
+      try { localStorage.setItem(es ? 'overtake-esbest' : 'overtake-xbest', sc); } catch (e) {}
+      $(es ? 'esbest1' : 'xbest1').textContent = sc;
+    }
+  } else if (mode === 'music' && curSong) {
+    const old = mBests[curSong.id];
+    if (song.score > (old?.score || 0)) {        // unfinished song: keep the grade from a finished run (if any)
+      mBests[curSong.id] = {score: song.score, grade: old?.grade || '-'};
+      try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); } catch (e) {}
+    }
+  }
+  toMenu();
+}
+$('pMenu').addEventListener('click', quitToMenu);
 $('dirt').addEventListener('click', toggleOff);
 $('hyper').addEventListener('click', () => toggleHyper());
 $('spd').addEventListener('click', cycleSpeed);
+$('dir').addEventListener('click', cycleDir);
 
 $('snd').addEventListener('click', () => { audio(); setMuted(!muted); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });

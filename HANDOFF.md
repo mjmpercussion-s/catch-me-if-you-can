@@ -337,6 +337,14 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - **SONG CLEAR screen:** grade S/A/B/C/D (accuracy ≥95/85/70/50%), score, counts, best combo.
 - No power bar, freestyle, tips or lane-changing traffic in this mode.
 
+### Batch 1 changes (2026-12-19)
+- **Pause screen** has a **MAIN MENU** button (`#pMenu`, `quitToMenu()`). Quitting counts toward your best in every mode (owner's decision). For music, an unfinished song keeps the grade from a finished run, or shows "-".
+- **Math and Spanish use a wider road:** `setRoad(true)` sets `RL=8, RR=88, LANES=[24,48,72], LG=24`. `startMode` and `toMenu` switch it. `RL`/`RR`/`LANES` are now `let`, not `const`. Still 2 answers + the middle barrier.
+- **Clearer text:** the question (`#mathQ b`) and answer boards use a bold system font (`--clear`) instead of the pixel font. `fitFont()` sizes each board's text to fit (measured once). The smallest current word is 16px on a 320px-wide phone.
+- **MPH is hidden** in Math and Spanish (`#mphBox`).
+- **Reverse translate:** a HUD button `#dir` (TO ESP / TO ENG), Spanish only. It takes effect from the next question and is saved in `overtake-esdir`. The prompt label reads "IN SPANISH:" or "IN ENGLISH:".
+- Answer boards are hidden while paused (they used to cover the pause screen).
+
 ### Math mode (`mode='math'`, `pack='math'`)
 - **Gates:**
   - Each gate has a red/white barrier in the middle lane and two answer boards (crisp HTML text) in the side lanes. Question box at the top.
@@ -393,6 +401,7 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 | `overtake-hints` | Freestyle controls hint count |
 | `overtake-menuscream` | Menu scream already played |
 | `overtake-manintro` | First-timer stick man progress |
+| `overtake-esdir` | Spanish direction: `es` (answer in Spanish) or `en` (answer in English) |
 
 Bests are **not** split by speed setting yet.
 
@@ -584,6 +593,7 @@ There are only **10 git commits** (all on 2026-12-18), because the game was buil
   - Everything is in game pixels: 96 wide, road 24–72, lanes 32/48/64.
   - The canvas is drawn at `RES=2` and scaled by `S`. `OX` is the extra side desert on wide screens.
   - HTML overlays (tips, answer boards) convert with `(OX + x) * S`.
+- **Road width changes by mode** (`setRoad`). Use `RL`, `RR`, `LANES` and `LG`, never fixed numbers like 32/48/64 or a 16 px lane gap.
 - **`py()` changes in freestyle** (the car rises with `morph`). Use `py()`, never a fixed number.
 - **Zoom.** Freestyle draws around `(CX, py())` scaled by `zoom`. The visible top is `P - P/zoom` and the bottom is `P + (H-P)/zoom`. Spawns and clean-up use those values; get them wrong and things pop in visibly or vanish early.
 - **`v` already includes the freestyle multiplier** (`offBoost`, hyper, pads). Traffic moves at `v - TRAFFIC_SPD`; flattened cars move at `v` (they're stuck to the ground).
