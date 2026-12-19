@@ -165,6 +165,26 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 .savebox{width:auto;height:auto;display:flex;align-items:center;gap:8px;padding:6px 10px;font:700 13px var(--clear);color:#d8c8b8;border:1px solid #fff8ec44;background:#1b1420aa;box-shadow:none;pointer-events:auto}
 .savebox[hidden]{display:none}
 .savebox .bx{width:18px;height:18px;border:2px solid #fff8ec;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold)}
+#ovTitle .menu button#bReset{background:none;border:none;box-shadow:none;font-size:9px;color:#d8c8b8;text-decoration:underline;height:auto;min-width:0;padding:8px;margin-top:-4px}
+#ovReset{z-index:3;background:#1b1420;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px);overflow-y:auto;justify-content:safe center}
+#ovReset h1{margin:0;font-size:22px;color:var(--gold);white-space:nowrap}
+#ovReset .sub{font:600 13px var(--clear);color:#d8c8b8}
+#rList{width:min(92%,360px);display:flex;flex-direction:column;gap:6px}
+#rList .h{font-size:9px;color:var(--gold);margin:8px 0 0 2px;text-align:left}
+#rList .r{display:flex;align-items:center;gap:8px;background:#ffffff10;border:2px solid #fff8ec30;padding:7px 8px}
+#rList .n{flex:1;font-size:10px;color:#fff8ec;text-align:left}
+#rList .v{font-size:11px;color:var(--gold);text-align:right;white-space:nowrap}
+#rList button{width:auto;height:30px;font-size:9px;padding:0 8px;background:#e83b3b;color:#fff8ec;border-color:#fff8ec}
+#rList button:disabled{opacity:.3;cursor:default}
+#rcf{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:5}
+#rcf[hidden]{display:none}
+#rcf .qbox{background:#1b1420;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:20px 18px;width:min(78%,320px);display:flex;flex-direction:column;align-items:center;gap:10px}
+#rcf .qq{font:800 15px var(--clear)}
+#rcf .w{font-size:11px;color:var(--gold)}
+#rcf .s{font:600 13px var(--clear);color:#d8c8b8}
+#rcf .qb{display:flex;gap:10px;margin-top:6px}
+#rcf .qb button{width:auto;height:auto;white-space:nowrap;font-size:11px;padding:12px 14px}
+#rcfYes{background:#e83b3b!important;color:#fff8ec}
 #qsave{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:5}
 #qsave[hidden]{display:none}
 #qsave .qbox{position:relative;background:#1b1420;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:20px 18px;width:min(78%,320px);display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -312,6 +332,7 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <div class="menu">
       <button id="bEndless">START<small>BEST <span id="best1">0</span></small></button>
       <div class="alts"><button id="bMusic" class="link">&#9834; MUSIC<span class="mb">3 SONGS</span></button><button id="bMath" class="link">&divide; MATH<span class="mb">BEST <span id="xbest1">-</span></span></button><button id="bSpan" class="link">&iexcl; SPANISH<span class="mb">BEST <span id="esbest1">-</span></span></button></div>
+      <button id="bReset">RESET HIGH SCORES</button>
     </div>
   </div>
   <div class="ov" id="ovOver">
@@ -339,6 +360,18 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p class="lbl">WORDS</p>
     <div id="esCats"></div>
     <div class="menu"><button id="esGo">START</button><button class="alt mnu">BACK</button></div>
+  </div>
+  <div class="ov" id="ovReset">
+    <h1>HIGH SCORES</h1>
+    <p class="sub">Reset any best to start it over.<br>Only affects this phone.</p>
+    <div id="rList"></div>
+    <div class="menu"><button class="alt mnu">BACK</button></div>
+    <div id="rcf" hidden><div class="qbox">
+      <p class="qq">Reset this best?</p>
+      <p class="w" id="rcfW"></p>
+      <p class="s" id="rcfS"></p>
+      <div class="qb"><button id="rcfYes">RESET</button><button id="rcfNo">CANCEL</button></div>
+    </div></div>
   </div>
   <div class="ov" id="ovDone">
     <h1>SONG<br>CLEAR</h1>
@@ -538,7 +571,7 @@ function reset() {
 }
 
 function show(id) {
-  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs', 'ovEs']) $(o).classList.toggle('on', o === id);
+  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs', 'ovEs', 'ovReset']) $(o).classList.toggle('on', o === id);
   $('scen').style.visibility = id === 'ovPause' ? 'hidden' : '';
   $('boards').style.visibility = id === 'ovPause' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
   $('arrive').style.animationPlayState = id === 'ovPause' ? 'paused' : 'running';
@@ -2436,7 +2469,7 @@ function shift(d) {
   beep(440, .04, 'square', .05);
 }
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button, #qsave')) return;   // buttons, and the save pop-up, never count as a game tap
+  if (e.target.closest('button, #qsave, #rcf')) return;   // buttons, and the save pop-up, never count as a game tap
   audio();
   if (startOrResume()) return;
   const r = stage.getBoundingClientRect(), side = e.clientX < r.left + r.width / 2 ? -1 : 1;
@@ -2484,8 +2517,8 @@ addEventListener('keyup', e => {
 addEventListener('keydown', e => {
   const d = (e.key === 'ArrowLeft' || e.key === 'a') ? -1 : (e.key === 'ArrowRight' || e.key === 'd') ? 1 : 0;
   if (d) { if (off && air <= 0) keyDir = d; else if (!e.repeat) shift(d); }
-  else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') $('ovEs').classList.contains('on') ? esStart() : $('ovSongs').classList.contains('on') ? 0 : startMode('endless'); else { audio(); startOrResume(); } }
-  else if (e.key === 'm' && state === 'title') openSongs();
+  else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') $('ovEs').classList.contains('on') ? esStart() : ($('ovSongs').classList.contains('on') || $('ovReset').classList.contains('on')) ? 0 : startMode('endless'); else { audio(); startOrResume(); } }
+  else if (e.key === 'm' && state === 'title' && $('ovTitle').classList.contains('on')) openSongs();
   else if (e.key === 'p' || e.key === 'Escape') togglePause();
   else if (e.key === 'o') toggleOff();
   else if (e.key === 'h') toggleHyper();
@@ -2511,6 +2544,40 @@ $('mspd').addEventListener('click', e => { const b = e.target.closest('button');
 $('songList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickSong(+b.dataset.i); startMode('music'); } });
 $('bMath').addEventListener('click', () => startMode('math', 'math'));
 $('bSpan').addEventListener('click', openEsSetup);
+// ---------- Reset high scores (Batch 5) ----------
+// One row per saved best. A reset clears only this phone's saved best (a song loses its score AND grade).
+const RESETS = [
+  {h: null, name: 'OVERTAKE', label: 'OVERTAKE', get: () => best, clear() { best = 0; try { localStorage.removeItem('overtake-best'); } catch (e) {} $('best1').textContent = $('best2').textContent = 0; }},
+  {h: null, name: 'MATH', label: 'MATH', get: () => xBest, clear() { xBest = 0; try { localStorage.removeItem('overtake-xbest'); } catch (e) {} $('xbest1').textContent = '-'; }},
+  ...SONGS.map((sg, i) => ({h: i ? null : 'MUSIC', name: sg.name, label: 'MUSIC · ' + sg.name,
+    get: () => mBests[sg.id] ? mBests[sg.id].score : 0, grade: () => mBests[sg.id]?.grade,
+    clear() { delete mBests[sg.id]; try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); if (sg.id === 'desert') localStorage.removeItem('overtake-mbest'); } catch (e) {} }})),
+  ...['easy', 'medium', 'hard', 'climb'].map((d, i) => ({h: i ? null : 'SPANISH', name: d.toUpperCase(), label: 'SPANISH · ' + d.toUpperCase(),
+    get: () => esBestOf(d), clear() { setEsBest(d, 0); if (d === 'climb') try { localStorage.removeItem('overtake-esbest'); } catch (e) {} }}))];
+let rPick = null;
+function openReset() { menuMan = null; drawReset(); $('rcf').hidden = true; show('ovReset'); }
+function drawReset() {
+  $('rList').replaceChildren(...RESETS.flatMap((it, i) => {
+    const out = [];
+    if (it.h) { const h = document.createElement('div'); h.className = 'h'; h.textContent = it.h; out.push(h); }
+    const r = document.createElement('div'), n = document.createElement('span'), v = document.createElement('span'), b = document.createElement('button');
+    const sc = it.get() || 0, g = it.grade?.();
+    r.className = 'r'; n.className = 'n'; v.className = 'v'; n.textContent = it.name;
+    v.textContent = sc || g ? ((g && g !== '-' ? g + ' ' : '') + sc.toLocaleString('en-US')) : '-';
+    b.textContent = 'RESET'; b.dataset.i = i; b.disabled = !sc && !g;
+    r.append(n, v, b); out.push(r); return out;
+  }));
+}
+$('bReset').addEventListener('click', openReset);
+$('rList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const it = RESETS[+b.dataset.i]; rPick = it;
+  $('rcfW').textContent = it.label;
+  $('rcfS').textContent = 'Best: ' + $('rList').querySelectorAll('.v')[+b.dataset.i].textContent + ". This can't be undone.";
+  $('rcf').hidden = false;
+});
+$('rcfYes').addEventListener('click', () => { if (rPick) rPick.clear(); rPick = null; $('rcf').hidden = true; drawReset(); });
+$('rcfNo').addEventListener('click', () => { rPick = null; $('rcf').hidden = true; });
 // The SPANISH setup screen (opened from the menu)
 function openEsSetup() { menuMan = null; drawEsSetup(); show('ovEs'); }
 function drawEsSetup() {

@@ -12,6 +12,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 
 ## Reminders for the owner (Claude must bring these up)
 - **Batch 4:** tested by the owner on their phone and approved (2026-12-19), plus the × follow-up.
+- **Batch 5 (reset high scores):** owner to test on their phone.
 - **Tracking sheet:** owner still has to paste the script into the sheet and deploy it (steps in A01-04), then send Claude the /exec link. Needed before Batch 7.
 - **Batch 3 to test on your phone:** the CLIMB explanation line, colours paired with colours (rojo vs azul; may change after testing, it's one setting: `PAIR_BY_GROUP`), the bigger arrival box.
 - **Firebase leaderboard:** on hold (owner hasn't set up Firebase yet). Remind after each batch.
@@ -22,6 +23,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 ## Status
 - **Batch 1: DONE, live.** Pause MAIN MENU button (quitting counts toward your best, every mode), wider road in Math/Spanish, clear bold text for questions and answers, reverse-translate switch (TO ESP / TO ENG), MPH hidden in Math/Spanish.
 - **Batch 2: DONE, live.** Final answer layout (below), arrival scenes every 10 correct answers (México → Cusco → Aguas Calientes → Machu Picchu, loops), smooth roadside icons and flags, TEXT EN / TEXTO ES switch for Spanish mode, quiz buttons moved to the bottom right.
+- **Batch 5: DONE, live (2026-12-19, A01-05).** RESET HIGH SCORES link under the 3 mode buttons on the menu opens a HIGH SCORES screen: Overtake, Math, each song (score + grade), Spanish Easy/Medium/Hard/CLIMB, each with its own RESET + a "Reset this best?" confirm (RESET / CANCEL). No RESET ALL. Empty bests show "-" with a greyed-out button. Only clears this phone. **Owner to test on their phone.**
 - **Batch 4: DONE, live (2026-12-19, A01-04).** "Don't save this run" box on the game-over and song-clear screens (every mode; a crashed song saves nothing, so no box there). Bests are saved when you leave the screen (retry, menu, or closing the app), not instantly. Quitting from pause no longer saves; a new best gets a "Save this run?" pop-up (SAVE / DON'T SAVE). Follow-up after the owner's phone test: an × in the pop-up's top-right goes back to the pause screen (so you can still resume).
 - **Batch 3: DONE, live (2026-12-19).** Words now in `words.csv` (171 words, 39 new), new SPANISH setup screen (EASY / MEDIUM / HARD / CLIMB + 10 category checkboxes, remembered), a best score per difficulty (CLIMB keeps the old Spanish best), missed words on the game-over screen, region tags (e.g. [MEXICO], [SPAIN]), and the bigger framed arrival box with the game still moving around it (item 15).
 - **New batch order (owner, 2026-12-19, A01-04):**
