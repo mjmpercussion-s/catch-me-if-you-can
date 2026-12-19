@@ -3,10 +3,13 @@
 Read HANDOFF.md and CHANGE_LIST.md first. CHANGE_LIST.md is the source of truth.
 
 ## Chat naming rule (owner's rule, always follow)
-- At the start of every chat, rename the chat (session title) to: `CM-<number> · <short description of what the chat is for>`
-  - `CM` = Catch Me If You Can. Other apps/projects use their own short code.
-  - The number goes up by 1 for each new chat. The latest number used is in the "Chat log" in HANDOFF.md.
-  - Example: `CM-03 · Batch 3 · Spanish words`
+- Every app has a PERMANENT ID that never changes, even if the app is renamed.
+  - App IDs: **A01 = this game** (currently called "Catch Me If You Can"; first app built with Claude Code).
+  - A new app gets the next ID (A02, A03…).
+- At the start of every chat, rename the chat (session title) to: `<app ID>-<chat number> · <short description of what the chat is for>`
+  - The chat number goes up by 1 for each new chat. The latest number is in the "Chat log" in HANDOFF.md.
+  - Example: `A01-03 · Batch 3 · Spanish words`
 - Add the new chat to the "Chat log" in HANDOFF.md and push.
-- When a chat hands off to a new one, rename the OLD chat to: `✅ DONE → CM-<new number> · <old description>`
+- When a chat hands off to a new one, rename the OLD chat to: `✅ DONE → <new ID> · <old description>`
   so the owner never continues work in an old chat by mistake.
+- All app-building chats happen in Claude Code. Side chats only for ideas or research are not numbered.
