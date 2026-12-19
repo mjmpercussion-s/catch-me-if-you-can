@@ -13,7 +13,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - Each word has 4 columns: English, Spanish, category, difficulty (Easy / Medium / Hard). Wrong answers come from the same category (see items 3–4).
    - The game reads the file when it starts. Rows with mistakes (a missing column, a level that isn't 1–5) are skipped, not allowed to break the game.
    - A built-in backup copy of the list stays in the game, so it still works if the file can't load (e.g. opening `index.html` straight from your computer).
-   - OPEN QUESTION: where the file lives, either a spreadsheet-style file (CSV) in the GitHub repo or a Google Sheet. Recommended: CSV on GitHub.
+   - DECIDED (owner): a **CSV file in the GitHub repo**, editable in the browser.
 
 3. **Spanish category picker.** Before starting, the player ticks boxes for which categories to include (any number), plus a SELECT ALL button. Claude organises the categories, **10 or fewer**. Proposed (awaiting owner OK):
    1 Animals · 2 Numbers · 3 Calendar & time (days, months, seasons, today/tomorrow) · 4 Colours & describing words (big, small, hot, cold, happy…) · 5 Food & drink · 6 People & body (family, jobs, body parts) · 7 Home & clothes (everyday things) · 8 Places & travel (town, school, transport) · 9 Nature & weather · 10 Actions (verbs)
