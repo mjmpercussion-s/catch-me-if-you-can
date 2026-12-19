@@ -55,3 +55,8 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 11. **Listening mode:** hear a Spanish word, steer to its meaning, nothing written on screen. Owner leans toward its **own separate mode, not mixed in** (not 100% sure). Reason: a player with sound off could ruin a run without realising.
    - Depends on the item 10 voice test; decide after that. Not scheduled.
    - Note: the game can see its own mute button, but **can't reliably detect the phone's silent switch**, so a "turn your sound on" warning before the mode starts would be needed.
+12. **"Explain" in the mistake review.** Tap a missed question → a pop-up explains the right answer and gives a mini-lesson. Owner is curious; knows it may be big.
+   - Plan to keep it manageable: lessons are written **per concept, not per word** (e.g. one "past tense: completed vs ongoing" lesson, one "el/la genders" lesson), about 15–30 in total. The pop-up fills in the specific word (e.g. "ESTAR → ÉL → estuvo") and links to the concept lesson.
+   - Translation mistakes get a short card: the word, its gender (el/la), an example sentence.
+   - Explanations live inside the game (work offline, can be proofread), not links to outside websites.
+   - Proposed timing: after Batch 3 (the grammar lessons need the grammar question types to exist). Not scheduled; owner to decide.
