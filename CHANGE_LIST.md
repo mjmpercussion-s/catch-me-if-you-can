@@ -45,13 +45,17 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
    8. Places & travel
    9. Nature & weather
    10. Actions (verbs)
-   - Needs ~200–300 new words so every category has enough words at each difficulty.
+   - **Batch 3 is being shrunk (owner, 2026-12-19, to save usage).** PENDING owner choice:
+     - A: no new words (use today's 132)
+     - B (recommended): about 40 new words for the thinnest categories (Animals, Nature, Places, a few holidays)
+   - The 5 greetings (hello, thank you…) go in People.
+   - Words per category today: Animals 6, Numbers 10, Calendar 18, Colours/describing 21, Food 11, People/body 15, Home/clothes 11, Places/travel 8, Nature 7, Actions 20.
 4. **Easy / Medium / Hard**, based on the words themselves. The difficulty stays fixed for the run; only the reading time shrinks as you go. **Each difficulty has its own best score** (not per category).
 9. **Mistake review:** the game-over screen lists the questions you got wrong, with the right answers. Just show them for now.
    - 9b, parked: missed words come up more often in later runs (remind the owner after Batch 3).
 - **Which Spanish:** Latin American by default. A word specific to one place gets a small region tag, e.g. [SPAIN]. Safety rule: two answers that are each correct in different countries (carro / coche) must never appear as right vs wrong in the same question.
 - Today's word list is still inside `index.html` (`ES`, 132 words with old tiers 1–5 and short group codes). Batch 3 converts it.
-- Rough estimate: 2–3 h (most of it writing and checking words).
+- Rough estimate: about 1 h (option A) or 1.5 h (option B).
 
 ## Batch 4: later
 8. **Mixed Spanish question types** in one game, with a settings pop-up of checkboxes so players can switch types off:
@@ -68,6 +72,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 14b. **More visuals:** Spain and Caribbean scenery, Spanish road signs (ALTO, CURVA), papel picado trim around the question box.
 
 ## Parked ideas (not scheduled; owner decides later)
+- **Big word expansion (KEEP, owner asked not to lose it):** the full plan of ~200–300 new words, so every category has plenty of words at every difficulty. Moved out of Batch 3 to save usage; do it in a later batch.
 - **10. Pronunciation (hear the word):** test first. The owner worries it might feel clunky.
 - **11. Listening mode:** its own separate mode, not mixed in. It needs a "turn your sound on" screen, because the game can't detect the phone's silent switch.
 - **12. "Explain" button in the mistake review:** mini-lessons written **per concept** (about 15–30), shown in-game. The approach is approved; timing is after Batch 4.
