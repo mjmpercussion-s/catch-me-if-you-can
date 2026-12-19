@@ -9,8 +9,8 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
 
 ## Batch split (APPROVED by owner, 2026-12-19). Don't start Batch 1 until the owner says go.
-- **Batch 1 (now):** items 1, 5, 6, 7, 15, 17 — pause MAIN MENU button, three choices on a wider road, clearer text, staggered boards, reverse translate toggle, hide MPH in Spanish mode. Uses the existing 132 words.
-- **Batch 2:** item 14, part 1 — Spanish-mode visuals: Mexican desert (with snakes and lizards), Peru route (Cusco → Aguas Calientes → Machu Picchu, alpacas, ponchos), the 5 starting flags. Moved up by the owner to come right after Batch 1.
+- **Batch 1 (now):** items 1, 5, 6, 7, 15, 17 — pause MAIN MENU button, three choices on a wider road, clearer text, staggered boards, reverse translate toggle, hide MPH in Spanish and Math modes. Uses the existing 132 words.
+- **Batch 2:** item 14, part 1 — Spanish-mode visuals: Mexican desert (with snakes and lizards), Peru route (Cusco → Aguas Calientes → Machu Picchu, alpacas, ponchos), the 5 starting flags; plus item 16 (Spanish-mode text option). Moved up by the owner to come right after Batch 1.
 - **Batch 3:** items 2, 3, 4, 9 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words, mistake review.
 - **Batch 4:** item 14, part 2 (Spain and Caribbean scenery, Spanish road signs, papel picado trim; owner OK'd these) plus items 8 and 13 — mixed Spanish question types (conjugation, tense spotter, reverse translate first; plus phrases and accent spotting).
 
@@ -81,7 +81,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
   - The CSV gets an optional 5th column, **region**. Blank = used everywhere / Latin American.
   - Safety rule: two answers that are both correct in different countries (carro / coche) must never appear in the same question as right vs wrong.
 15. **Reverse translate in Batch 1** (owner moved it up from Batch 4). A toggle on the Spanish mode: English → Spanish (today) or Spanish → English. Uses the same words; answers become English. When Batch 4's mixed types arrive, this becomes one of the checkboxes. IDEA FOR LATER (owner, not now): a MIXED setting with both directions in one run.
-16. **Spanish menus/text option. DECIDED (owner): Spanish mode only for now.** An ENGLISH / ESPAÑOL switch that changes the Spanish mode's own screens, labels, pop-ups, pause and game-over text. ~20–40 min. PENDING: which batch (Claude recommends Batch 2, with the Spanish visuals).
+16. **Spanish menus/text option. DECIDED (owner): Spanish mode only for now.** An ENGLISH / ESPAÑOL switch that changes the Spanish mode's own screens, labels, pop-ups, pause and game-over text. ~20–40 min. DECIDED (owner): **Batch 2**.
    - **Whole-game version** (main menu + all modes in Spanish): IDEA FOR A LATER BATCH (owner). Also decide then whether the game and mode names get translated (Claude recommends keeping "Catch Me If You Can" in English).
-17. **Hide the MPH speedometer (bottom right) in Spanish mode** (owner, 2026-12-19). Not relevant there. The SPEED button stays. Batch 1 (a few minutes).
-   - OPEN QUESTION: hide it in Math mode too?
+17. **Hide the MPH speedometer (bottom right) in Spanish and Math modes** (owner, 2026-12-19). Not relevant there. The SPEED button stays. Batch 1 (a few minutes).
+   - DECIDED (owner): hide it in **Math mode too**.
