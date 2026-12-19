@@ -380,7 +380,7 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 
 ### Batch 4 changes (2026-12-19, A01-04)
 - **Saving a run** (`// ---------- Saving a run`): `offerSave()` holds a finished run's best in `pendingSave`; `commitSave()` writes it when you leave the game-over/song-clear screen (`startOrResume` retry, `toMenu`, `visibilitychange`/`pagehide`). The box `#noSave` (game over) / `#mNoSave` (song clear) sets `noSave`; ticked = nothing saved, NEW BEST! reads NOT SAVED. Helpers `saveBest`, `saveXBest`. A crashed song shows no box (it never saved anything).
-- **Quitting from pause** (`quitToMenu`): no longer saves automatically. Not a new best = straight to the menu. New best = pop-up `#qsave` ("Save this run?", score, SAVE `#qYes` / DON'T SAVE `#qNo`). Taps on the pop-up never resume the game (pointerdown ignores `#qsave`); resuming hides it. This replaces the Batch 1 rule below.
+- **Quitting from pause** (`quitToMenu`): no longer saves automatically. Not a new best = straight to the menu. New best = pop-up `#qsave` ("Save this run?", score, SAVE `#qYes` / DON'T SAVE `#qNo`). An × (`#qX`) closes it and returns to the pause screen. Taps on the pop-up never resume the game (pointerdown ignores `#qsave`); resuming hides it. This replaces the Batch 1 rule below.
 - Batch 6 will reuse these: tracked phones export on save, and the pop-up also shows for non-best Spanish runs on tracked phones.
 
 ### Math mode (`mode='math'`, `pack='math'`)

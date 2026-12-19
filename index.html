@@ -167,7 +167,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 .savebox .bx{width:18px;height:18px;border:2px solid #fff8ec;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold)}
 #qsave{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:5}
 #qsave[hidden]{display:none}
-#qsave .qbox{background:#1b1420;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:20px 18px;width:min(78%,320px);display:flex;flex-direction:column;align-items:center;gap:10px}
+#qsave .qbox{position:relative;background:#1b1420;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:20px 18px;width:min(78%,320px);display:flex;flex-direction:column;align-items:center;gap:10px}
 #qsave .qnew{font-size:13px;color:var(--gold)}
 #qsave .qnew[hidden]{display:none}
 #qsave .qq{font:800 15px var(--clear)}
@@ -175,6 +175,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #qsave .qb{display:flex;gap:10px;margin-top:6px}
 #qsave .qb button{width:auto;height:auto;white-space:nowrap;font-size:11px;padding:12px 10px}
 #qYes{background:var(--gold);color:#1b1420;border-color:#000}
+#qX{position:absolute;top:4px;right:4px;width:32px;height:32px;font:700 22px/1 var(--clear);border:none;background:none;box-shadow:none;color:#fff8ec}
 #ovEs>*{flex-shrink:0}
 #ovEs h1{font-size:clamp(24px,8vw,30px)}
 #ovEs .lbl{font-size:10px;color:#d8c8b8}
@@ -360,6 +361,7 @@ TAP IN THE AIR = SPIN
 STAY ON THE ROAD = BACK TO OVERTAKE</p>
     <div class="menu"><button class="alt" id="pMenu">MAIN MENU</button></div>
     <div id="qsave" hidden><div class="qbox">
+      <button id="qX" aria-label="Back to pause">&times;</button>
       <p class="qnew" id="qNew">NEW BEST!</p>
       <p class="qq" id="qQ">Save this run?</p>
       <p class="qsc" id="qSc">0</p>
@@ -2572,6 +2574,7 @@ function quitToMenu() {
 }
 $('qYes').addEventListener('click', () => { const f = quitSave; quitSave = null; f?.(); toMenu(); });
 $('qNo').addEventListener('click', () => { quitSave = null; toMenu(); });
+$('qX').addEventListener('click', () => { quitSave = null; $('qsave').hidden = true; });   // back to the pause screen
 $('noSave').addEventListener('click', toggleNoSave);
 $('mNoSave').addEventListener('click', toggleNoSave);
 $('pMenu').addEventListener('click', quitToMenu);
