@@ -11,7 +11,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 ## Batch split (APPROVED by owner, 2026-12-19). Don't start Batch 1 until the owner says go.
 - **Batch 1 (now):** items 1, 5, 6, 7 — pause MAIN MENU button, three choices on a wider road, clearer text, staggered boards. Uses the existing 132 words.
 - **Batch 2:** items 2, 3, 4 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words.
-- **Batch 3:** item 8 — new Spanish modes (recommended first: conjugation, tense spotter, reverse translate).
+- **Batch 3:** items 8 and 13 — mixed Spanish question types (recommended first: conjugation, tense spotter, reverse translate; plus phrases and accent spotting).
 
 ## Items
 
@@ -60,3 +60,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - Translation mistakes get a short card: the word, its gender (el/la), an example sentence.
    - Explanations live inside the game (work offline, can be proofread), not links to outside websites.
    - Proposed timing: after Batch 3 (the grammar lessons need the grammar question types to exist). Not scheduled; owner to decide.
+   - Owner APPROVED the manageable approach above (concept lessons, in-game, proofreadable).
+13. **Two more question types for Batch 3** (owner approved, 2026-12-19), each with its own checkbox in the settings pop-up:
+   - **Common phrases:** e.g. "¿Cómo estás?" = "How are you?", "Tengo hambre" = "I'm hungry". Long text, so it relies on item 7 (wrap/stagger).
+   - **Accent spotting:** pick the right spelling where the accent changes the meaning (papa = potato / papá = dad; si = if / sí = yes; tu = your / tú = you; el = the / él = he). Only about 10–15 genuine pairs exist, so it's a small set that mixes in with the others.
