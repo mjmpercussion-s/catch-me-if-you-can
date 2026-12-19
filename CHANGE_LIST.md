@@ -35,4 +35,11 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - Boards can be wider than their lane, with the middle board staggered up or down so neighbours can overlap a little, within a set limit so it doesn't look cluttered.
    - Long answers can wrap onto two lines (e.g. "Día de Acción / de Gracias").
    - Only a little shrinking, with a minimum text size. A word that still won't fit at the minimum is flagged when the list is checked, not shown tiny.
-8. **More Spanish learning modes beyond translating** (e.g. "pick the past tense" → estuvo). PENDING: owner to choose which modes go in this batch.
+8. **More Spanish question types, mixed into one game** (owner's direction, 2026-12-19), not lots of separate modes.
+   - Question types (owner likes these ideas): translate, reverse translate, conjugation, tense spotter, opposites, ser vs estar, el/la, numbers as digits, question words.
+   - A settings pop-up with a checkbox per question type, so players can turn off what they haven't learned yet (e.g. tenses).
+   - Must not get confusing when types switch (e.g. opposites then translate). Proposed fixes, awaiting OK:
+     a. Each type has its own colour and a big label ("OPPOSITE OF:", "TRANSLATE:", "PAST — ÉL —").
+     b. Questions come in short runs of the same type (3–5 in a row) with a quick "NEXT: OPPOSITES" card when it changes, not a random switch every question.
+     c. Wrong answers never include a "trap" from another type (e.g. for "opposite of GRANDE", never offer "big").
+   - Tense questions must name the exact tense and person (Spanish has two common past tenses: estuvo vs estaba).
