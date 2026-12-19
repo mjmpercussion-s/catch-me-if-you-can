@@ -4,14 +4,15 @@ The owner is collecting changes here. **Nothing is built until the owner says "g
 Then: build everything, run the tests (syntax, load check, fairness sim), push to `main` once, and report item by item.
 
 ## Reminders for the owner (Claude must bring these up)
-- **When Batch 2 is done:** remind the owner about the "missed words come up more often" idea (item 9) and ask if they want it now.
+- **When Batch 3 is done:** remind the owner about the "missed words come up more often" idea (item 9) and ask if they want it now.
 - **After this batch of changes:** remind the owner about Firebase / the leaderboard (on hold).
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
 
 ## Batch split (APPROVED by owner, 2026-12-19). Don't start Batch 1 until the owner says go.
 - **Batch 1 (now):** items 1, 5, 6, 7 — pause MAIN MENU button, three choices on a wider road, clearer text, staggered boards. Uses the existing 132 words.
-- **Batch 2:** items 2, 3, 4 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words.
-- **Batch 3:** items 8 and 13 — mixed Spanish question types (recommended first: conjugation, tense spotter, reverse translate; plus phrases and accent spotting).
+- **Batch 2:** item 14 — Spanish-mode visuals (regional scenery, flags, signs). Moved up by the owner to come right after Batch 1.
+- **Batch 3:** items 2, 3, 4, 9 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words, mistake review.
+- **Batch 4:** items 8 and 13 — mixed Spanish question types (conjugation, tense spotter, reverse translate first; plus phrases and accent spotting).
 
 ## Items
 
@@ -48,7 +49,7 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
      b. Questions come in short runs of the same type (3–5 in a row) with a quick "NEXT: OPPOSITES" card when it changes, not a random switch every question.
      c. Wrong answers never include a "trap" from another type (e.g. for "opposite of GRANDE", never offer "big").
    - Tense questions must name the exact tense and person (Spanish has two common past tenses: estuvo vs estaba).
-9. **Mistake review after a run** (owner likes it). The game-over screen shows the questions you got wrong with the right answers. Proposed batch: 2.
+9. **Mistake review after a run** (owner likes it). The game-over screen shows the questions you got wrong with the right answers. Batch 3.
    - DECIDED (owner): for now, **just show** the missed questions after the run.
    - IDEA KEPT FOR LATER (not to be built now): missed words come up more often in later runs until you get them right.
 10. **Hear the word spoken (pronunciation).** Owner unsure whether it would feel clunky or annoying. **Not to be built yet**: do a small test first, then the owner decides. (Would use the phone's built-in voice, so quality varies by phone and it needs sound on.)
@@ -67,12 +68,14 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 14. **Make Spanish mode look Spanish-speaking** (owner, 2026-12-19). Flags, alpacas, landscape like the Mexican (Baja) desert, etc. Claude to propose ideas. Spanish mode only; other modes keep the current desert. PENDING: owner to pick ideas and a batch. Ideas proposed:
    - Scenery that changes by region as you play: Mexican desert (agave, cardón cactus, colourful adobe village, papel picado banners) → Andes (alpacas/llamas, mountains) → Spain (olive trees, white village, windmills) → Caribbean (palm trees, beach).
    - **Peru/Andes section (owner wants this):** a Machu Picchu section (stone terraces, ruins, the tall green peak behind) and the nearby town where visitors stay. DECIDED (owner): the drive follows the real route **Cusco** (old Inca capital, stone streets, colonial churches) → **Aguas Calientes** (small river-valley town, train) → **Machu Picchu** (terraces, ruins, green peak).
-   - Roadside flags of Spanish-speaking countries with the country name in Spanish (MÉXICO, ESPAÑA, PERÚ…). Flags must be accurate.
+   - Roadside flags with the country name in Spanish. Flags must be accurate.
+     - **Start with (owner):** Mexico, Peru, Argentina, Chile, Colombia. PENDING: Brazil was requested but speaks Portuguese, not Spanish; owner to decide (keep, swap, or drop).
+     - **Later list:** Spain, Bolivia, Ecuador, Venezuela, Uruguay, Paraguay, Cuba, Dominican Republic, Puerto Rico, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, Equatorial Guinea.
    - Spanish road signs: ALTO, CURVA, km markers, town signs.
    - Papel picado trim around the question box; Spanish-styled title card.
    - DECIDED (owner): **include sombreros and ponchos.** They're real, everyday clothing (owner saw them all over Peru). Show them as part of real scenes (e.g. an Andean farmer in a poncho and hat herding alpacas, hats at a Mexican roadside market stall), not as joke characters.
 
-## Open question for Batch 2
+## Decided for the word list (Batch 3)
 - **Which Spanish? DECIDED (owner):** **Latin American Spanish** by default. Words specific to one place (e.g. coche, Spain) are allowed when there's a good reason, shown with a small **region tag box** under the word, e.g. [SPAIN] or [MEXICO].
   - The CSV gets an optional 5th column, **region**. Blank = used everywhere / Latin American.
   - Safety rule: two answers that are both correct in different countries (carro / coche) must never appear in the same question as right vs wrong.
