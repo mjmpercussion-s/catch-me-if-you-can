@@ -80,7 +80,7 @@ button svg{display:block;margin:auto}
 /* Spanish-mode text in Spanish: the pixel font can't show accented capitals, so use the clear font */
 #stage.es .ov p,#stage.es .ov button,#stage.es #pop,#stage.es #modeCard h2,#stage.es #modeCard p,#stage.es #mathQ .pre,#stage.es #mathQ small,#stage.es #spd,#stage.es #dir{font-family:var(--clear);font-weight:800}
 #stage.es #pop{font-size:20px}
-#hyper[hidden]{display:none}
+#hyper[hidden],#pause[hidden]{display:none}
 #hyper.on{background:var(--gold);color:#1b1420}
 #dirtOv{position:absolute;z-index:1;left:0;right:0;top:44%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none;text-shadow:3px 3px 0 #000;text-align:center}
 #dirtOv[hidden]{display:none}
@@ -92,7 +92,7 @@ button svg{display:block;margin:auto}
 #pop{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:15px;color:var(--gold);text-shadow:2px 2px 0 #000;opacity:0;pointer-events:none}
 #pop.on{animation:pop .8s ease-out}
 @keyframes pop{0%{opacity:1;transform:translateY(0) scale(1.2)}70%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
-.ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:24px;background:#1b1420b8}
+.ov{position:absolute;inset:0;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:24px;background:#1b1420b8}
 .ov.on{display:flex}
 #overTitle{white-space:pre-line}
 h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);text-shadow:4px 4px 0 #000;font-weight:400}
@@ -297,7 +297,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
       <div class="stat" id="stuntBox" hidden>STUNTS<b id="stunts">0</b></div>
     </div>
     <div class="btns">
-      <button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
       <button id="snd" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M5 12h5l7-6v20l-7-6H5z" fill="currentColor"/><g class="waves" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 11.5a6 6 0 0 1 0 9"/><path d="M24.5 8a11 11 0 0 1 0 16"/></g><g class="mute" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M21 12l7 8M28 12l-7 8"/></g></svg></button>
       <button id="dirt" aria-label="Freestyle">FREE<br>STYLE</button>
       <button id="hyper" aria-label="Hyper speed" aria-pressed="false" hidden>HYPER</button>
@@ -580,6 +580,7 @@ function reset() {
 
 function show(id) {
   for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs', 'ovEs', 'ovReset']) $(o).classList.toggle('on', o === id);
+  $('pause').hidden = !!id && id !== 'ovPause';   // the pause button only shows while playing or paused (it does nothing on the menus)
   $('scen').style.visibility = id === 'ovPause' ? 'hidden' : '';
   $('boards').style.visibility = id === 'ovPause' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
   $('arrive').style.animationPlayState = id === 'ovPause' ? 'paused' : 'running';
