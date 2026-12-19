@@ -13,7 +13,7 @@ This file is for the next chat or developer picking up the project. It was writt
 
 **Pending reminders and the current change list live in `CHANGE_LIST.md`. Read it too, and bring up its reminders at the right time.** `CHANGE_LIST.md` is newer than sections 7–8 below; where they disagree, it wins.
 
-**Starting a new chat:** clone `mjmpercussion-s/catch-me-if-you-can`, read `HANDOFF.md` and `CHANGE_LIST.md`, then say what's next (as of 2026-12-19: Batch 3, the word system).
+**Starting a new chat:** clone `mjmpercussion-s/catch-me-if-you-can`, read `HANDOFF.md` and `CHANGE_LIST.md`, then say what's next (as of 2026-12-19, end of A01-03: Batch 3 is done and live. Next: **plan** item 17 (Spanish progress tracking: Google Sheet via a private Apps Script link, private code per phone, "don't save this run" checkbox, unfinished runs never saved) and the **big word expansion** (about 30–40 words per category), plus item 16 (location words). Plan with the owner before building).
 
 ---
 
@@ -26,7 +26,8 @@ This file is for the next chat or developer picking up the project. It was writt
 Chat log:
 - A01-01: "Vibe coding": original build, wrote HANDOFF.md (handed off to A01-02)
 - A01-02: Batches 1–2 + Spanish planning (handed off to A01-03)
-- A01-03: Batch 3 · Spanish words (Batch 3 done; current)
+- A01-03: Batch 3 · Spanish words: Batch 3 built and live; planned tracking (handed off to A01-04)
+- A01-04: Plan tracking + more words (next)
 
 ## 1. What the app is
 
