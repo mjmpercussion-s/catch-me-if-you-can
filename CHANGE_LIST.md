@@ -68,7 +68,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Decided:** wrong answers stay within a hidden sub-group (e.g. colours vs colours) so they stay believable. The owner will test this and may change it later, so build it as one easy-to-flip setting.
 15. **Smoother arrival scene (new, owner 2026-12-19, after a test):** the switch from the moving game to the still "BIENVENIDOS A …" picture and back feels clunky. Options mocked up: A) see-through scene over the moving road, B) the scene in a framed box with the moving road visible around it. **Decided: option B, in Batch 3, with a bigger box** (about 85% of the screen; the player's car stays visible below it). The box fades and grows in gently instead of the big zoom.
 
-## Batch 4: later
+## Batch 7: later (was Batch 4)
 8. **Mixed Spanish question types** in one game, with a settings pop-up of checkboxes so players can switch types off:
    - translate, reverse translate (built in Batch 1)
    - conjugation, tense spotter (do these first)
@@ -91,7 +91,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Big word expansion (KEEP; owner 2026-12-19: do it SOON, in one of the next batches, because one category alone repeats quickly, e.g. Animals):** the full plan of ~200–300 new words, so every category has plenty of words at every difficulty. Moved out of Batch 3 to save usage; do it in a later batch.
 - **10. Pronunciation (hear the word):** test first. The owner worries it might feel clunky.
 - **11. Listening mode:** its own separate mode, not mixed in. It needs a "turn your sound on" screen, because the game can't detect the phone's silent switch.
-- **12. "Explain" button in the mistake review:** mini-lessons written **per concept** (about 15–30), shown in-game. The approach is approved; timing is after Batch 4.
+- **12. "Explain" button in the mistake review:** mini-lessons written **per concept** (about 15–30), shown in-game. The approach is approved; timing is after Batch 7 (mixed question types).
 - **Whole game in Spanish** (main menu + every mode). For now only Spanish mode switches. Recommendation: keep the name "Catch Me If You Can" in English.
 - **MIXED direction setting** (English→Spanish and Spanish→English in one run).
 - **More flags later:** Spain, Bolivia, Ecuador, Venezuela, Uruguay, Paraguay, Cuba, Dominican Republic, Puerto Rico, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, Equatorial Guinea.
