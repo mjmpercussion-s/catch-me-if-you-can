@@ -12,7 +12,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 
 ## Reminders for the owner (Claude must bring these up)
 - **Batch 4:** tested by the owner on their phone and approved (2026-12-19), plus the × follow-up.
-- **Tracking sheet:** owner still has to paste the script into the sheet and deploy it (steps in A01-04), then send Claude the /exec link. Needed before Batch 6.
+- **Tracking sheet:** owner still has to paste the script into the sheet and deploy it (steps in A01-04), then send Claude the /exec link. Needed before Batch 7.
 - **Batch 3 to test on your phone:** the CLIMB explanation line, colours paired with colours (rojo vs azul; may change after testing, it's one setting: `PAIR_BY_GROUP`), the bigger arrival box.
 - **Firebase leaderboard:** on hold (owner hasn't set up Firebase yet). Remind after each batch.
 - **When Batch 3 is done:** ask about "missed words come up more often" (item 9b).
@@ -27,19 +27,20 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **New batch order (owner, 2026-12-19, A01-04):**
   - **Batch 4 (DONE): ONLY the "Don't save this run" box**, for every player, controlling whether the run counts toward the in-game best. No tracking export yet. **Decided: in EVERY mode** (Overtake, Music, Math, Spanish). Best is saved when leaving the game-over screen (retry/menu/app hidden), not instantly; ticked box shows NOT SAVED instead of NEW BEST. Box starts unticked each run; tapping it must not trigger retry.
   - **Decided (owner, 2026-12-19): quitting from the pause menu NO LONGER counts toward the best** (reverses the Batch 1 decision), so nothing gets saved or tracked by accident.
-  - **Replaced (owner, same day): NO box on the pause screen.** Instead, tapping MAIN MENU from pause shows a pop-up (every mode) **only if it's a new best OR the phone is tracked** (owner, same day; tracked phones only exist from Batch 6, so in Batch 4 it's new bests only). Otherwise straight to the menu, nothing saved: "Save this run?" + the score + SAVE / DON'T SAVE, nothing else (owner wanted it short). A new best adds a "NEW BEST!" tag on top. No old-best line. SAVE = counts toward the best (and, from Batch 6, exported on tracked phones). DON'T SAVE = nothing saved. (Mockup shown.)
+  - **Replaced (owner, same day): NO box on the pause screen.** Instead, tapping MAIN MENU from pause shows a pop-up (every mode) **only if it's a new best OR the phone is tracked** (owner, same day; tracked phones only exist from Batch 7, so in Batch 4 it's new bests only). Otherwise straight to the menu, nothing saved: "Save this run?" + the score + SAVE / DON'T SAVE, nothing else (owner wanted it short). A new best adds a "NEW BEST!" tag on top. No old-best line. SAVE = counts toward the best (and, from Batch 7, exported on tracked phones). DON'T SAVE = nothing saved. (Mockup shown.)
   - The game-over "Don't save this run" box (unticked = save) stays as planned.
-  - **Batch 5: the big word expansion** on its own (~350 words, 30–40 per category; ~1.5 h). **Owner rule: the Batch 5 chat must first give a short review of what Batch 5 includes and how long it takes, and wait for "go".**
-  - **New request (owner, 2026-12-19, A01-05): reset high scores in the app**, so players (and the owner while testing) can reset them themselves. Per mode AND per difficulty if it isn't clunky, else per mode only. Claude's proposal: a small RESET BESTS button on the main menu opens a list of every best (Overtake; Music × 3 songs; Math; Spanish Easy/Medium/Hard/CLIMB), each with its own RESET button and a "Reset this best? Yes / No" confirm. Only clears the phone's saved best, never the tracking sheet. Mockup first. Which batch: waiting on the owner (Batch 5 or its own small batch).
-  - **Batch 6: the rest:** item 17 tracking export to Google Sheets + item 16 location words.
+  - **Renumbered (owner, 2026-12-19, A01-05):** the reset-scores screen goes FIRST as Batch 5; every later batch moves back by 1 (words = Batch 6, tracking = Batch 7, mixed question types = Batch 8).
+  - **Batch 6: the big word expansion** on its own (~350 words, 30–40 per category; ~1.5 h). Reviewed with the owner in A01-05: about 35 words per category (~12 Easy / 13 Medium / 10 Hard), ~180 new words, new pairing groups (months, numbers, more family/body/clothes, food types), region tags, words only. **Owner rule: give a short review of the batch and how long it takes, and wait for "go".**
+  - **New request (owner, 2026-12-19, A01-05): reset high scores in the app = Batch 5**, so players (and the owner while testing) can reset them themselves. Per mode AND per difficulty if it isn't clunky, else per mode only. Claude's proposal: a small RESET BESTS button on the main menu opens a list of every best (Overtake; Music × 3 songs; Math; Spanish Easy/Medium/Hard/CLIMB), each with its own RESET button and a "Reset this best? Yes / No" confirm. Only clears the phone's saved best, never the tracking sheet. Mockup first. **Decided: this is Batch 5** (before the words).
+  - **Batch 7: the rest:** item 17 tracking export to Google Sheets + item 16 location words.
     - **Added (owner, 2026-12-19):** on tracked phones, the "Save this run?" pop-up (and the game-over save box) gets a small "i" info button explaining exactly what saving does, e.g. "Saves your best score and sends this run's words to your Spanish tracking sheet." Keep it small.
-  - **Batch 7: later** (was Batch 4). Mixed question types etc. (see below).
+  - **Batch 8: later** (was Batch 4, then 7). Mixed question types etc. (see below).
   - **Decided (owner, 2026-12-19): the "Don't save this run" box is shown to EVERY player, in every mode.** For normal players it means "this run doesn't count toward my best". For tracked players it means: no best AND no export.
   - **Decided: one separate Google Sheet per tracked person** (own sheet, own script, own private code), so each can be shared, moved or deleted without touching anyone else's. The phone stores that person's script link + code (given once by a special link), so adding a friend needs no game change.
   - Sheet script: `tools/tracking/Code.gs` (Runs tab + Words tab; skips repeat sends; checks the code). The private code is NEVER put in the repo.
   - Owner setup steps for their own sheet: given in A01-04.
-  - **Done in A01-04 (Google Drive):** folder `Matt > App Development` (owner may reorganize later) holds the owner's sheet "Spanish Tracking – Matt" (tabs Runs + Words with headers) and a Google Doc "Spanish Tracking – Setup Guide for Friends (DRAFT)": friends make their own sheet in their own account. Its Step 6 (connecting the phone) is a placeholder until Batch 6. Owner still has to paste the script + deploy (Apps Script can't be done by Claude's connectors).
-- **Batch 7: later** (was Batch 4). Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b).
+  - **Done in A01-04 (Google Drive):** folder `Matt > App Development` (owner may reorganize later) holds the owner's sheet "Spanish Tracking – Matt" (tabs Runs + Words with headers) and a Google Doc "Spanish Tracking – Setup Guide for Friends (DRAFT)": friends make their own sheet in their own account. Its Step 6 (connecting the phone) is a placeholder until Batch 7. Owner still has to paste the script + deploy (Apps Script can't be done by Claude's connectors).
+- **Batch 8: later** (was Batch 4, then 7). Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b).
 
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.
@@ -77,7 +78,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Decided:** wrong answers stay within a hidden sub-group (e.g. colours vs colours) so they stay believable. The owner will test this and may change it later, so build it as one easy-to-flip setting.
 15. **Smoother arrival scene (new, owner 2026-12-19, after a test):** the switch from the moving game to the still "BIENVENIDOS A …" picture and back feels clunky. Options mocked up: A) see-through scene over the moving road, B) the scene in a framed box with the moving road visible around it. **Decided: option B, in Batch 3, with a bigger box** (about 85% of the screen; the player's car stays visible below it). The box fades and grows in gently instead of the big zoom.
 
-## Batch 7: later (was Batch 4)
+## Batch 8: later (was Batch 4, then 7)
 8. **Mixed Spanish question types** in one game, with a settings pop-up of checkboxes so players can switch types off:
    - translate, reverse translate (built in Batch 1)
    - conjugation, tense spotter (do these first)
@@ -100,7 +101,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Big word expansion (KEEP; owner 2026-12-19: do it SOON, in one of the next batches, because one category alone repeats quickly, e.g. Animals):** the full plan of ~200–300 new words, so every category has plenty of words at every difficulty. Moved out of Batch 3 to save usage; do it in a later batch.
 - **10. Pronunciation (hear the word):** test first. The owner worries it might feel clunky.
 - **11. Listening mode:** its own separate mode, not mixed in. It needs a "turn your sound on" screen, because the game can't detect the phone's silent switch.
-- **12. "Explain" button in the mistake review:** mini-lessons written **per concept** (about 15–30), shown in-game. The approach is approved; timing is after Batch 7 (mixed question types).
+- **12. "Explain" button in the mistake review:** mini-lessons written **per concept** (about 15–30), shown in-game. The approach is approved; timing is after Batch 8 (mixed question types).
 - **Whole game in Spanish** (main menu + every mode). For now only Spanish mode switches. Recommendation: keep the name "Catch Me If You Can" in English.
 - **MIXED direction setting** (English→Spanish and Spanish→English in one run).
 - **More flags later:** Spain, Bolivia, Ecuador, Venezuela, Uruguay, Paraguay, Cuba, Dominican Republic, Puerto Rico, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, Equatorial Guinea.
