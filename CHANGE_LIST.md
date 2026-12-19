@@ -21,6 +21,11 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
 - **Barrier sits just below the boards** in the middle lane, so it doesn't take board space.
 - Rejected after mockups: staggered boards, trapezoid boards, 3 boards in a row.
 
+## Batch 2 visual style: APPROVED (owner, 2026-12-19, after mockups)
+- **Arrival moments:** when you reach a new country/stop, the camera zooms out ~3 s (questions paused) with a "BIENVENIDOS A …" banner and big **smooth (non-pixel) scenery**; then it zooms back in to play.
+- During play: road, car and HUD stay **pixel**; small **smooth** scenery icons in the thin side strips.
+- Spanish-mode text uses the clear font (the pixel font can't show accented capitals like É, Ú).
+
 ## Items
 
 1. **Pause menu: add a "MAIN MENU" button.** Takes you back to the main menu from the pause screen. Works in every mode.
