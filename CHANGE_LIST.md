@@ -26,3 +26,8 @@ Then: build everything, run the tests (syntax, load check, fairness sim), push t
    - DECIDED (owner): Math gets three choices and the wider road too.
 6. **Clearer, less pixelly text** for the English prompt and the Spanish answer words. Smooth, bold, easy to read.
    - DECIDED (owner): Math gets the clearer text too.
+7. **Long answers: keep text big.** The owner doesn't want words shrunk too small. Plan:
+   - Boards can be wider than their lane, with the middle board staggered up or down so neighbours can overlap a little, within a set limit so it doesn't look cluttered.
+   - Long answers can wrap onto two lines (e.g. "Día de Acción / de Gracias").
+   - Only a little shrinking, with a minimum text size. A word that still won't fit at the minimum is flagged when the list is checked, not shown tiny.
+8. **More Spanish learning modes beyond translating** (e.g. "pick the past tense" → estuvo). PENDING: owner to choose which modes go in this batch.
