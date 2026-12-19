@@ -13,3 +13,6 @@ Read HANDOFF.md and CHANGE_LIST.md first. CHANGE_LIST.md is the source of truth.
 - When a chat hands off to a new one, rename the OLD chat to: `<its own ID> ✅ DONE → <new ID> · <old description>` (e.g. `A01-01 ✅ DONE → A01-02 · Original build + handoff`). The old chat keeps its own ID at the front so the order stays clear.
   so the owner never continues work in an old chat by mistake.
 - All app-building chats happen in Claude Code. Side chats only for ideas or research are not numbered.
+
+## Prompts for the owner
+- Whenever the owner asks about a prompt that was given more than a couple of messages ago, RESEND it in full (they shouldn't have to scroll up and risk copying the wrong one).
