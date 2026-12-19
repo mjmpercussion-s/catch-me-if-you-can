@@ -4,7 +4,7 @@
 const KEY = 'PUT-YOUR-PRIVATE-CODE-HERE';
 
 const RUN_COLS = ['Date', 'Run ID', 'Difficulty', 'Direction', 'Categories', 'Score', 'Correct', 'Asked',
-  'Best streak', 'Level', 'Last place', 'Speed'];
+  'Best streak', 'Level', 'Last place', 'Speed', 'How it ended'];
 const WORD_COLS = ['Date', 'Run ID', 'Question #', 'Shown', 'Right answer', 'Other answer', 'Picked', 'Result',
   'English', 'Spanish', 'Category', 'Word difficulty', 'Region', 'Place'];
 
@@ -32,7 +32,7 @@ function doPost(e) {
     const when = d.date ? new Date(d.date) : new Date();
     const r = d.run || {};
     runs.appendRow([when, id, r.difficulty, r.direction, r.categories, r.score, r.correct, r.asked,
-      r.bestStreak, r.level, r.place, r.speed].map(blank));
+      r.bestStreak, r.level, r.place, r.speed, r.ended].map(blank));
     const rows = (d.words || []).map((w, i) => [when, id, i + 1, w.shown, w.answer, w.other, w.picked, w.result,
       w.en, w.es, w.category, w.difficulty, w.region, w.place].map(blank));
     if (rows.length) words.getRange(words.getLastRow() + 1, 1, rows.length, WORD_COLS.length).setValues(rows);
@@ -49,6 +49,8 @@ function tab(ss, name, cols) {
     sh = ss.insertSheet(name);
     sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold');
     sh.setFrozenRows(1);
+  } else if (sh.getLastColumn() < cols.length) {     // an older sheet: add the newer column names to the header
+    sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold');
   }
   return sh;
 }

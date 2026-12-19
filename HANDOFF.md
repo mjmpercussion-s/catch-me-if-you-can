@@ -153,7 +153,7 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 **HTML elements** (top of the file)
 - `#stage`, `canvas#c`: the screen.
 - `#hud`: score, STUNTS and the right-hand buttons:
-  - `#pause` (two dog paws)
+  - `#pause` (pause icon; was two dog paws until Batch 7)
   - `#snd` (speaker icon)
   - `#dirt` (FREE STYLE / OVER TAKE)
   - `#hyper`
@@ -394,6 +394,12 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - Two rows share an English word on purpose (car = carro / coche [SPAIN]) and two share a Spanish word (tomorrow / morning = mañana); `makeWordQ`'s safety rule keeps them apart.
 - Tested: 27,000 generated questions (every category × difficulty × direction) with no clashes, every grouped word's wrong answer from its own group; smallest answer text 15px on a 320px-wide phone ("NEIGHBORHOOD").
 
+### Batch 7 changes (2026-12-19, A01-06)
+- **Tracking** (`// ---------- Spanish tracking`, right after "Saving a run"): `linkFromAddress()` reads `#track=<url>&code=<code>` once (URL must match `TRACK_URL`, a script.google.com /exec link), stores `overtake-track` and clears the address bar. `logQ()` records every Spanish question into `mth.log`; `trackRun(ended)` builds the payload for `tools/tracking/Code.gs`. `pendingTrack` is set in `mathOver` and sent by `commitSave` unless `noSave`; `quitToMenu` shows the pop-up on tracked Spanish runs. `queueRun`/`sendQueue`: queue in `overtake-trackq` (last 40), POST as plain text; if the reply can't be read but the phone is online, it sends once with `no-cors` (the sheet skips repeat run IDs). Retries at start and on `online`.
+- **"i" buttons** `#qI`/`#qIT` (pop-up) and `#iSave`/`#iSaveT` (game over), tracked phones only. `.iinfo` taps never count as a retry tap.
+- **Place words:** `words.csv` column 6 `place` → `w.place` (`placeOf`, ids MX/CU/AC/MP). `makeWordQ` uses that place's words for `PLACE_SHARE` (1/3) of questions, only from the normal pool (difficulty + categories). Questions now carry `w` (the word).
+- **Pause icon** `#pause` is a plain two-bar SVG.
+
 ### Math mode (`mode='math'`, `pack='math'`)
 - **Gates:**
   - Each gate has a red/white barrier in the middle lane and two answer boards (crisp HTML text) in the side lanes. Question box at the top.
@@ -454,6 +460,8 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 | `overtake-esbest` | Spanish **CLIMB** best (the old single Spanish best, kept) |
 | `overtake-esbests` | Spanish bests `{easy, medium, hard}` |
 | `overtake-esset` | Spanish setup `{diff, cats}` |
+| `overtake-track` | Tracked phone only: `{url, code}` for the person's sheet |
+| `overtake-trackq` | Tracked phone only: Spanish runs waiting to be sent |
 
 Bests are **not** split by speed setting yet.
 
