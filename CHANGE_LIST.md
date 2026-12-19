@@ -3,6 +3,11 @@
 The owner is collecting changes here. **Nothing is built until the owner says "go".**
 Then: build everything, run the tests (syntax, load check, fairness sim), push to `main` once, and report item by item.
 
+## Proposed split (owner worried about usage; awaiting OK)
+- **Batch 1 (now):** items 1, 5, 6, 7 — pause MAIN MENU button, three choices on a wider road, clearer text, staggered boards. Uses the existing 132 words.
+- **Batch 2:** items 2, 3, 4 — CSV word file, category picker, Easy/Medium/Hard, ~200–300 new words.
+- **Batch 3:** item 8 — new Spanish modes (recommended first: conjugation, tense spotter, reverse translate).
+
 ## Items
 
 1. **Pause menu: add a "MAIN MENU" button.** Takes you back to the main menu from the pause screen. Works in every mode.
