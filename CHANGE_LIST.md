@@ -30,6 +30,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
   - **Decided: one separate Google Sheet per tracked person** (own sheet, own script, own private code), so each can be shared, moved or deleted without touching anyone else's. The phone stores that person's script link + code (given once by a special link), so adding a friend needs no game change.
   - Sheet script: `tools/tracking/Code.gs` (Runs tab + Words tab; skips repeat sends; checks the code). The private code is NEVER put in the repo.
   - Owner setup steps for their own sheet: given in A01-04.
+  - **Done in A01-04 (Google Drive):** folder `Matt > App Development` (owner may reorganize later) holds the owner's sheet "Spanish Tracking – Matt" (tabs Runs + Words with headers) and a Google Doc "Spanish Tracking – Setup Guide for Friends (DRAFT)": friends make their own sheet in their own account. Its Step 6 (connecting the phone) is a placeholder until Batch 6. Owner still has to paste the script + deploy (Apps Script can't be done by Claude's connectors).
 - **Batch 7: later** (was Batch 4). Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b).
 
 ## Final decisions already built (don't undo)
