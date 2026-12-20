@@ -39,6 +39,8 @@ Not being built yet, but nothing we build now should make these harder:
   - **Proofreading:** every new language needs a native speaker to check the words before friends use it.
   - Rough size (estimate, not measured): split ~3–4 h; each words-only language ~1 h.
 
+- **Neon Sprint too easy (owner, 2026-12-20, reported in A02-01): NOT BUILT, waiting for "go".** Hardly any cars in the middle lane. Measured: Neon Sprint has 7 middle-lane cars out of 218 (3%); Lazy Lagoon 38/162 (23%), Desert Drive 48/194 (25%). Cause: in fast eighth-note runs, `setupSong` keeps open every lane the car passes through (the "tight" rule, so steering the right way is always safe), and the car passes through the middle almost every time. Fix idea: block the middle in more tight rows where the timing still leaves room, and/or add extra cars between runs; re-run the song autopilot (timing jitter) to prove it's still beatable.
+
 ## Reminders for the owner (Claude must bring these up)
 - **Batch 4:** tested by the owner on their phone and approved (2026-12-19), plus the × follow-up.
 - **Batch 5 (reset high scores):** owner to test on their phone.
