@@ -35,6 +35,7 @@ Chat log:
 - A01-07: Batch 8 · Mixed question types
 - A02-01 (in the word-road repo's chat log): Word Road split; this repo's changes are on branch `wordroad-split`
 - A01-08: Spanish split plan, Batch 9 (Math levels + 12 question types), merged Batch 8 + Math live, shuffled trip order (live), location tag (live); handed off to A02-01 (Word Road split, new app)
+- A01-09: Neon Sprint middle-lane cars
 
 ## 1. What the app is
 
