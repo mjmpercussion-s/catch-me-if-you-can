@@ -150,6 +150,8 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #mathQ .pre{display:block;font-size:9px;color:#d8c8b8;margin-bottom:8px}
 #mathQ{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);margin:0 auto;width:fit-content;max-width:62%;text-align:center;background:#1b1420d8;border:2px solid var(--gold);padding:10px 12px 8px;box-shadow:3px 3px 0 #000a;pointer-events:none}
 #mathQ[hidden]{display:none}
+#mathQ.pp{padding-top:26px}
+#mathQ.pp::before{content:'';position:absolute;left:0;right:0;top:0;height:19px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='13'><path d='M0 1.2h60' stroke='%23fff8ec' stroke-width='.8'/><path d='M1 1h10v9l-1.67 2-1.67-2-1.67 2-1.67-2-1.67 2-1.66-2z' fill='%23e83b8a'/><circle cx='6' cy='5' r='1.6' fill='%231b1420'/><path d='M3 3h1M8 3h1' stroke='%231b1420' stroke-width='.8'/><path d='M13 1h10v9l-1.67 2-1.67-2-1.67 2-1.67-2-1.67 2-1.66-2z' fill='%23ff9f1a'/><circle cx='18' cy='5' r='1.6' fill='%231b1420'/><path d='M15 3h1M20 3h1' stroke='%231b1420' stroke-width='.8'/><path d='M25 1h10v9l-1.67 2-1.67-2-1.67 2-1.67-2-1.67 2-1.66-2z' fill='%23ffd23f'/><circle cx='30' cy='5' r='1.6' fill='%231b1420'/><path d='M27 3h1M32 3h1' stroke='%231b1420' stroke-width='.8'/><path d='M37 1h10v9l-1.67 2-1.67-2-1.67 2-1.67-2-1.67 2-1.66-2z' fill='%234fbf5a'/><circle cx='42' cy='5' r='1.6' fill='%231b1420'/><path d='M39 3h1M44 3h1' stroke='%231b1420' stroke-width='.8'/><path d='M49 1h10v9l-1.67 2-1.67-2-1.67 2-1.67-2-1.67 2-1.66-2z' fill='%232f8fe0'/><circle cx='54' cy='5' r='1.6' fill='%231b1420'/><path d='M51 3h1M56 3h1' stroke='%231b1420' stroke-width='.8'/></svg>") repeat-x left top/90px 19.5px}   /* papel picado (Spanish mode) */
 #mathQ b{display:block;font-size:clamp(20px,7vw,28px);font-family:var(--clear);font-weight:800;letter-spacing:.5px;color:#fff8ec;white-space:nowrap}
 #mathQ small{display:block;font-size:8px;color:var(--gold);margin-top:8px}
 #mathQ.new b{animation:qpop .35s ease-out}
@@ -278,6 +280,38 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
     <symbol id="f-ar" viewBox="-2 -41 28 42"><rect x="-1" y="-40" width="2" height="40" fill="#777"/><rect x="1" y="-40" width="24" height="16" fill="#74acdf"/><rect x="1" y="-34.7" width="24" height="5.4" fill="#fff"/><circle cx="13" cy="-32" r="2" fill="#f6b40e"/></symbol>
     <symbol id="f-cl" viewBox="-2 -41 28 42"><rect x="-1" y="-40" width="2" height="40" fill="#777"/><rect x="1" y="-40" width="24" height="8" fill="#fff"/><rect x="1" y="-32" width="24" height="8" fill="#d52b1e"/><rect x="1" y="-40" width="8" height="8" fill="#0039a6"/><path d="M5-38.6l.8 2.2h2.3l-1.9 1.4.7 2.2-1.9-1.4-1.9 1.4.7-2.2-1.9-1.4h2.3z" fill="#fff"/></symbol>
     <symbol id="f-co" viewBox="-2 -41 28 42"><rect x="-1" y="-40" width="2" height="40" fill="#777"/><rect x="1" y="-40" width="24" height="8" fill="#fcd116"/><rect x="1" y="-32" width="24" height="4" fill="#003893"/><rect x="1" y="-28" width="24" height="4" fill="#ce1126"/></symbol>
+    <!-- Batch 8c: trees, road signs (the real wording in each country), more flags -->
+    <symbol id="i-orange" viewBox="-14 -30 28 31"><rect x="-1.6" y="-12" width="3.2" height="12" fill="#7a5230"/><circle cx="0" cy="-19" r="11" fill="#3f8a45"/><circle cx="-4" cy="-22" r="5" fill="#57a85a"/><g fill="#f28a1a"><circle cx="-5" cy="-15" r="2"/><circle cx="4" cy="-22" r="2"/><circle cx="6" cy="-14" r="2"/><circle cx="-2" cy="-26" r="2"/></g></symbol>
+    <symbol id="i-olive" viewBox="-14 -26 28 27"><path d="M-1 0q-2-6 1-10t-2-6M1 0q3-5 0-9" stroke="#6b5a44" stroke-width="2.6" fill="none"/><ellipse cx="-5" cy="-17" rx="8" ry="6" fill="#8fa37a"/><ellipse cx="5" cy="-19" rx="8" ry="6" fill="#a2b48c"/><ellipse cx="0" cy="-12" rx="7" ry="4" fill="#7d9468"/></symbol>
+    <symbol id="i-palm" viewBox="-16 -44 32 45"><path d="M1 0q-4-18 2-36" stroke="#9a7046" stroke-width="3.4" fill="none"/><g fill="#3f9a4a"><path d="M3-36q-10-4-17 4q8-6 17-2z"/><path d="M3-36q10-5 16 3q-7-6-16-1z"/><path d="M3-36q-6-9-13-8q8 1 13 9z"/><path d="M3-36q6-9 13-7q-8 0-13 8z"/><path d="M3-36q-1-8 3-10q-2 4-1 10z"/></g><circle cx="1" cy="-34" r="2" fill="#7a5230"/><circle cx="5" cy="-34" r="2" fill="#7a5230"/></symbol>
+    <symbol id="i-alto" viewBox="-11 -40 22 41"><rect x="-1" y="-22" width="2" height="22" fill="#888"/><path d="M-4.6-39h9.2l6.5 6.5v9.2l-6.5 6.5h-9.2l-6.5-6.5v-9.2z" fill="#d22" stroke="#fff" stroke-width="1.4"/><text x="0" y="-25.3" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="7.4" fill="#fff">ALTO</text></symbol>
+    <symbol id="i-pare" viewBox="-11 -40 22 41"><rect x="-1" y="-22" width="2" height="22" fill="#888"/><path d="M-4.6-39h9.2l6.5 6.5v9.2l-6.5 6.5h-9.2l-6.5-6.5v-9.2z" fill="#d22" stroke="#fff" stroke-width="1.4"/><text x="0" y="-25.3" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="7.4" fill="#fff">PARE</text></symbol>
+    <symbol id="i-stop" viewBox="-11 -40 22 41"><rect x="-1" y="-22" width="2" height="22" fill="#888"/><path d="M-4.6-39h9.2l6.5 6.5v9.2l-6.5 6.5h-9.2l-6.5-6.5v-9.2z" fill="#d22" stroke="#fff" stroke-width="1.4"/><text x="0" y="-25.3" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="7.4" fill="#fff">STOP</text></symbol>
+    <symbol id="i-curva" viewBox="-12 -42 24 43"><rect x="-1" y="-22" width="2" height="22" fill="#888"/><path d="M0-41l11 11-11 11-11-11z" fill="#f6c21a" stroke="#1b1a22" stroke-width="1.2"/><path d="M-2-23v-6q0-4 4-6" stroke="#1b1a22" stroke-width="2.2" fill="none"/><path d="M2-38l3 3.4-4 .8z" fill="#1b1a22"/><rect x="-10" y="-17" width="20" height="7" fill="#f6c21a" stroke="#1b1a22" stroke-width=".8"/><text x="0" y="-11.6" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#1b1a22">CURVA</text></symbol>
+    <symbol id="i-tope" viewBox="-12 -42 24 43"><rect x="-1" y="-22" width="2" height="22" fill="#888"/><path d="M0-41l11 11-11 11-11-11z" fill="#f6c21a" stroke="#1b1a22" stroke-width="1.2"/><path d="M-7-27h4q3-6 6 0h4" stroke="#1b1a22" stroke-width="2" fill="none"/><rect x="-10" y="-17" width="20" height="7" fill="#f6c21a" stroke="#1b1a22" stroke-width=".8"/><text x="0" y="-11.6" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="5.6" fill="#1b1a22">TOPE</text></symbol>
+    <symbol id="f-es" viewBox="-2 -41 28 42"><rect x="-1" y="-40" width="2" height="40" fill="#777"/><rect x="1" y="-40" width="24" height="16" fill="#aa151b"/><rect x="1" y="-36" width="24" height="8" fill="#f1bf00"/><rect x="6" y="-34.5" width="3" height="5" fill="#aa151b"/></symbol>
+    <symbol id="f-pr" viewBox="-2 -41 28 42"><rect x="-1" y="-40" width="2" height="40" fill="#777"/><rect x="1" y="-40" width="24" height="16" fill="#ed0000"/><g fill="#fff"><rect x="1" y="-36.8" width="24" height="3.2"/><rect x="1" y="-30.4" width="24" height="3.2"/></g><path d="M1-40l12 8-12 8z" fill="#0050f0"/><path d="M5-33.8l.7 2h2.1l-1.7 1.2.6 2-1.7-1.2-1.7 1.2.6-2-1.7-1.2h2.1z" fill="#fff"/></symbol>
+    <!-- Arrival scenes for Batch 8c -->
+    <symbol id="s-SE" viewBox="0 0 412 640">
+      <g transform="translate(20 200)"><rect x="96" y="-60" width="34" height="150" fill="#d9b98a" stroke="#a5865a"/><rect x="100" y="-78" width="26" height="20" fill="#e8cfa2" stroke="#a5865a"/><path d="M103-78l10-16 10 16z" fill="#c9a46a"/><g fill="#5a3a1a"><rect x="108" y="-50" width="10" height="16" rx="5"/><rect x="108" y="-18" width="10" height="14" rx="5"/><rect x="110" y="-72" width="6" height="10" rx="3"/></g>
+        <rect x="0" y="40" width="54" height="50" fill="#fbf8f0" stroke="#c9c2b2"/><path d="M-4 42l31-18 31 18z" fill="#c2603a"/><rect x="10" y="56" width="12" height="14" fill="#2f6fae"/><rect x="32" y="62" width="12" height="28" fill="#6b4a2a"/>
+        <rect x="56" y="60" width="40" height="30" fill="#fbf8f0" stroke="#c9c2b2"/><path d="M53 62l23-14 23 14z" fill="#c2603a"/><rect x="68" y="68" width="10" height="10" fill="#2f6fae"/>
+        <g fill="#d14f8a"><circle cx="8" cy="54" r="3"/><circle cx="14" cy="54" r="3"/><circle cx="66" cy="66" r="3"/></g></g>
+      <use href="#i-orange" x="20" y="310" width="50" height="56"/><use href="#i-orange" x="90" y="340" width="50" height="56"/><use href="#i-orange" x="30" y="420" width="50" height="56"/>
+      <path d="M248 250q80-40 164-10v80h-164z" fill="#c9b37a" opacity=".55"/>
+      <g><use href="#i-olive" x="260" y="250" width="36" height="35"/><use href="#i-olive" x="310" y="260" width="36" height="35"/><use href="#i-olive" x="360" y="250" width="36" height="35"/><use href="#i-olive" x="280" y="300" width="36" height="35"/><use href="#i-olive" x="330" y="310" width="36" height="35"/></g>
+      <use href="#i-stop" x="250" y="380" width="34" height="62"/><use href="#f-es" x="320" y="420" width="40" height="60"/><use href="#i-olive" x="100" y="500" width="40" height="38"/>
+    </symbol>
+    <symbol id="s-PR" viewBox="0 0 412 640">
+      <g transform="translate(6 150)"><g stroke="#1b1a22" stroke-width="1"><rect x="0" y="20" width="40" height="60" fill="#f48fb1"/><rect x="40" y="10" width="42" height="70" fill="#ffd54f"/><rect x="82" y="26" width="40" height="54" fill="#4dd0c4"/><rect x="122" y="16" width="38" height="64" fill="#7fa8f0"/></g>
+        <g fill="#fff8ec"><rect x="8" y="30" width="10" height="14"/><rect x="22" y="30" width="10" height="14"/><rect x="50" y="22" width="10" height="14"/><rect x="64" y="22" width="10" height="14"/><rect x="92" y="36" width="10" height="14"/><rect x="106" y="36" width="10" height="14"/><rect x="130" y="26" width="10" height="14"/><rect x="144" y="26" width="10" height="14"/></g>
+        <g fill="#6b4a2a"><rect x="14" y="56" width="12" height="24"/><rect x="55" y="54" width="12" height="26"/><rect x="96" y="58" width="12" height="22"/><rect x="134" y="54" width="12" height="26"/></g>
+        <g stroke="#1b1a22" stroke-width="1.2"><path d="M4 48h32M44 40h34M86 54h32M126 44h30"/></g></g>
+      <use href="#i-palm" x="20" y="270" width="46" height="66"/><use href="#i-palm" x="110" y="300" width="46" height="66"/><use href="#i-palm" x="40" y="410" width="46" height="66"/>
+      <rect x="250" y="150" width="162" height="250" fill="#f1dca0"/><path d="M300 150h112v250h-60q-30-60-10-130t-42-120z" fill="#2fa3d6"/><path d="M330 200q8-4 16 0t16 0M322 260q8-4 16 0t16 0M340 320q8-4 16 0t16 0" stroke="#bfe8f6" stroke-width="2" fill="none"/>
+      <g transform="translate(262 180)"><rect x="0" y="22" width="28" height="34" fill="#e6d5b0" stroke="#9b8a6a"/><path d="M-2 22a16 16 0 0 1 32 0z" fill="#e6d5b0" stroke="#9b8a6a"/><rect x="11" y="-2" width="6" height="8" fill="#e6d5b0" stroke="#9b8a6a"/><rect x="9" y="32" width="10" height="14" rx="5" fill="#5a4a3a"/></g>
+      <use href="#i-palm" x="290" y="250" width="40" height="58"/><use href="#i-pare" x="250" y="420" width="34" height="62"/><use href="#f-pr" x="320" y="440" width="40" height="60"/>
+    </symbol>
     <!-- Arrival scenes: 412 x 640, the road runs down the middle (x 170-242), art goes either side -->
     <symbol id="s-MX" viewBox="0 0 412 640">
       <g transform="translate(18 170)"><path d="M0-14Q50-2 104-14" stroke="#555" fill="none"/><path d="M6-12l6 8 6-8zM46-6l6 8 6-8zM86-12l6 8 6-8z" fill="#e83b3b"/><path d="M26-8l6 8 6-8z" fill="#2f7fd6"/><path d="M66-8l6 8 6-8z" fill="#5fae48"/>
@@ -2004,7 +2038,7 @@ const GROUP_OF = {};
 for (const [gname, list] of Object.entries(PAIR_GROUPS)) for (const w of list.split('|')) GROUP_OF[w] = gname;
 const DIFFS = ['easy', 'medium', 'hard'];
 // Place column: the trip stop's name (Mexico, Cusco, Aguas Calientes, Machu Picchu); accents and capitals don't matter
-const PLACE_KEYS = {mexico: 'MX', cusco: 'CU', 'aguas calientes': 'AC', 'machu picchu': 'MP'};
+const PLACE_KEYS = {mexico: 'MX', cusco: 'CU', 'aguas calientes': 'AC', 'machu picchu': 'MP', sevilla: 'SE', 'san juan': 'PR'};
 const placeOf = s => PLACE_KEYS[String(s || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')] || '';
 const PLACE_SHARE = 1 / 3;   // while at a place, about 1 question in 3 uses that place's words (if any fit your difficulty and categories)
 function parseCSV(txt) {
@@ -2319,12 +2353,15 @@ function showTypeCard(type) {
 // ---------- Spanish-mode places ----------
 // The run starts in Mexico; every 10 correct answers you arrive somewhere new (zoomed-out scene + welcome banner)
 const PLACES = [
-  {id: 'MX', name: 'MÉXICO', sub: '', ground: 'sand', icons: ['i-cact', 'i-cact', 'i-agave', 'i-agave', 'i-snake', 'i-igu', 'f-mx']},
-  {id: 'CU', name: 'CUSCO', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-alp', 'i-pon', 'f-pe']},
-  {id: 'AC', name: 'AGUAS CALIENTES', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-pon', 'f-pe']},
-  {id: 'MP', name: 'MACHU PICCHU', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-alp', 'i-pon', 'f-pe']}];
+  {id: 'MX', name: 'MÉXICO', sub: '', ground: 'sand', icons: ['i-cact', 'i-cact', 'i-agave', 'i-agave', 'i-snake', 'i-igu', 'f-mx', 'i-alto', 'i-tope', 'i-curva']},
+  {id: 'CU', name: 'CUSCO', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-alp', 'i-pon', 'f-pe', 'i-pare', 'i-curva']},
+  {id: 'AC', name: 'AGUAS CALIENTES', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-pon', 'f-pe', 'i-pare', 'i-curva']},
+  {id: 'MP', name: 'MACHU PICCHU', sub: 'PERÚ', ground: 'grass', icons: ['i-alp', 'i-alp', 'i-pon', 'f-pe', 'i-curva']},
+  // Batch 8c: Spain and the Caribbean (road signs say STOP in Spain, PARE in Peru and Puerto Rico, ALTO in Mexico)
+  {id: 'SE', name: 'SEVILLA', sub: 'ESPAÑA', ground: 'sand', icons: ['i-orange', 'i-orange', 'i-olive', 'i-olive', 'f-es', 'i-stop', 'i-curva']},
+  {id: 'PR', name: 'SAN JUAN', sub: 'PUERTO RICO', ground: 'sand', icons: ['i-palm', 'i-palm', 'i-palm', 'f-pr', 'i-pare', 'i-curva']}];
 const OTHER_FLAGS = ['f-ar', 'f-cl', 'f-co'];      // countries without scenery yet: roadside flags only
-const ICON_SIZE = {'i-cact': [6, 10], 'i-agave': [8, 5.5], 'i-snake': [8, 3], 'i-igu': [8, 3], 'i-alp': [7, 9], 'i-pon': [5, 8], f: [6, 9]};
+const ICON_SIZE = {'i-orange': [8, 9], 'i-olive': [8, 8], 'i-palm': [7, 10], 'i-alto': [5, 9.5], 'i-pare': [5, 9.5], 'i-stop': [5, 9.5], 'i-curva': [5.5, 10], 'i-tope': [5.5, 10], 'i-cact': [6, 10], 'i-agave': [8, 5.5], 'i-snake': [8, 3], 'i-igu': [8, 3], 'i-alp': [7, 9], 'i-pon': [5, 8], f: [6, 9]};
 let icons = [], nextIcon = 0;
 function clearIcons() { icons = []; $('scen').replaceChildren(); nextIcon = 0; }
 function spawnIcon(dt) {
@@ -2404,7 +2441,7 @@ function qLabel() {
   const q = mth.cur && mth.cur.q; if (!q) return;
   const box = $('mathQ'), ty = q.word ? QT(q.type || 'tr') : null;
   $('mty').textContent = ty && esTypesOn().length > 1 ? L(ty.en, ty.es) : ''; $('mty').style.color = ty ? ty.col : '';   // big coloured label for the type
-  box.style.borderColor = ty ? ty.col : ''; box.classList.toggle('long', !!q.long);
+  box.style.borderColor = ty ? ty.col : ''; box.classList.toggle('long', !!q.long); box.classList.toggle('pp', pack === 'es');
   if (q.word) {
     $('mq').innerHTML = `<span class="pre"></span>`;
     $('mq').firstChild.textContent = q.pre ? L(...q.pre) : q.dir === 'en' ? L('IN ENGLISH:', 'EN INGLÉS:') : L('IN SPANISH:', 'EN ESPAÑOL:'); $('mq').append(q.text);

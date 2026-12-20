@@ -74,7 +74,11 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
   - Sentence questions get +1.2 s reading time, verb questions +0.6 s.
   - Tracking: each word row now has a "Question type" column, each run a "Question types" column (`tools/tracking/Code.gs` updated; the owner hasn't deployed it yet, so nothing to redo).
   - Tested: syntax, load check, traffic sim (0 crashes), 16,000 generated questions (no blanks, no duplicate answers, no ambiguous tense pairs), phone-size playthroughs with screenshots, settings pop-up, Math mode unchanged.
-- **Batch 8c: NEXT (after the owner can see a mockup):** item 14b visuals (Spain and Caribbean scenery, Spanish road signs, papel picado trim).
+- **Batch 8c: BUILT on the test branch `batch8` (2026-12-20, A01-07), NOT live yet.** Owner said go without a mockup (driving); built as Claude's best guess, to review together with 8a + 8b before merging.
+  - Two new trip stops after Machu Picchu: **SEVILLA, ESPAÑA** (white houses with tile roofs, a bell tower, orange and olive trees, Spanish flag) and **SAN JUAN, PUERTO RICO** (colourful houses, palm trees, beach and sea, the old fort's lookout tower, Puerto Rico flag). The trip now loops after 6 stops (every 10 right answers = next stop). `place` column accepts Sevilla / San Juan (no place words for them yet).
+  - Roadside road signs with each country's real wording: **ALTO** + **TOPE** (speed bump) in Mexico, **PARE** in Peru and Puerto Rico, **STOP** in Spain, plus a yellow **CURVA** sign everywhere.
+  - **Papel picado** (row of coloured cut-paper flags) along the top of the question box, Spanish mode only, all stops (it's Mexican; owner may want it only in Mexico).
+  - Tested: syntax, load check, traffic sim (0 crashes), question check (0 problems), screenshots of both new arrival scenes, roadside signs and the trim.
 
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.
