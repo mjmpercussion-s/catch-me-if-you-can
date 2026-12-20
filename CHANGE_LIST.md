@@ -22,7 +22,8 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Firebase leaderboard:** on hold (owner hasn't set up Firebase yet). Remind after each batch.
 - **When Batch 3 is done:** ask about "missed words come up more often" (item 9b).
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
-- **Word proofreading:** Batch 6 added the words (361 total). Ask the owner to have someone who speaks Spanish skim `words.csv`.
+- **Word proofreading:** Batch 6 added the words (361 total). Ask the owner to have someone who speaks Spanish skim `words.csv`. **Also `verbs.csv` and `questions.csv` (Batch 8)**, especially the irregular verbs, the ser/estar sentences and the accent sentences.
+- **Batch 8a + 8b test:** owner to play the test link on their phone, look at the new screens (no mockups were shown), then say "merge" to make it live.
 
 ## Status
 - **Batch 1: DONE, live.** Pause MAIN MENU button (quitting counts toward your best, every mode), wider road in Math/Spanish, clear bold text for questions and answers, reverse-translate switch (TO ESP / TO ENG), MPH hidden in Math/Spanish.
@@ -60,7 +61,20 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
   - Sheet script: `tools/tracking/Code.gs` (Runs tab + Words tab; skips repeat sends; checks the code). The private code is NEVER put in the repo.
   - Owner setup steps for their own sheet: given in A01-04.
   - **Done in A01-04 (Google Drive):** folder `Matt > App Development` (owner may reorganize later) holds the owner's sheet "Spanish Tracking – Matt" (tabs Runs + Words with headers) and a Google Doc "Spanish Tracking – Setup Guide for Friends (DRAFT)": friends make their own sheet in their own account. Its Step 6 (connecting the phone) is a placeholder until Batch 7. Owner still has to paste the script + deploy (Apps Script can't be done by Claude's connectors).
-- **Batch 8: NEXT, in chat A01-07** (was Batch 4, then 7). Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b). Details under "Batch 8" below.
+- **Batch 8 split (owner, 2026-12-20, A01-07, while driving):** 8a = question-type system + conjugation + tense; 8b = the other types; 8c = visuals (item 14b). Owner couldn't look at mockups, so 8a + 8b were built with simple looks matching the Spanish setup screen (owner checks later and asks for changes); **8c waits until the owner can see a mockup.**
+  - **New way of working (owner):** build on a **test branch** (`batch8`), not `main`, so the live game doesn't change until the owner says so. Save to GitHub after each step. Test copy link (plays on a phone): `https://raw.githack.com/mjmpercussion-s/catch-me-if-you-can/batch8/index.html` (it's a different web address, so it has its own bests and is never tracked).
+- **Batch 8a + 8b: BUILT on the test branch `batch8` (2026-12-20, A01-07), NOT live yet.** Owner to test, then say "merge" to put it live.
+  - 10 question types: TRANSLATE, CONJUGATE, WHICH TENSE?, OPPOSITES, SER OR ESTAR?, EL OR LA?, NUMBERS, QUESTION WORDS, PHRASES, ACCENTS. Each has its own colour (box border + big label on top of the question box; label only shows when 2+ types are on).
+  - Settings: a "QUESTION TYPES" button on the SPANISH setup screen opens a pop-up with a checkbox per type (+ SELECT ALL, colour, one example each). Remembered. **Default: all types on** (also for players who already had saved settings). The word categories now only apply to TRANSLATE (greyed out when it's off).
+  - Runs of 3–5 of the same type; a "NEXT: <type>" card (type colour + example) when it changes. Wrong answers always come from the same type.
+  - **Verb defaults (proposed, owner said go):** 4 tenses: present, simple past (preterite), "used to" past (imperfect), future. No vosotros. Persons: yo, tú, él/ella, nosotros, ellos/ellas. CONJUGATE names the exact tense and person (e.g. "PRESENT: nosotros ___ (comer)"). WHICH TENSE? shows a form ("ella comió") and you pick its English ("SHE ATE" vs "SHE EATS"); never a pair that's spelled the same (hablamos = present AND past), and ser/estar never "was" vs "used to be".
+  - **Difficulty decides the tenses (Claude's choice, owner can change):** Easy = present only (WHICH TENSE?: present vs future); Medium = present, past, future; Hard = all 4. Verbs: Easy = 11 regular; Medium adds ser, estar, tener, ir, hacer etc.; Hard adds decir, venir, saber, dormir, dar, salir, empezar, recibir. CLIMB moves up with the level.
+  - NUMBERS: Spanish words → pick the digits. Easy 0–20, Medium 21–99, Hard 100–2030. Wrong answers are classic mix-ups (47/74, 60/70, 500/700) or near numbers.
+  - New files: `verbs.csv` (38 verbs, every form written out: 20 per verb) and `questions.csv` (160 rows: opposites, ser/estar, el/la, question words, phrases, accents), both editable on GitHub like `words.csv`. `tools/syncwords.py` now copies all three into the game's backup lists.
+  - Sentence questions get +1.2 s reading time, verb questions +0.6 s.
+  - Tracking: each word row now has a "Question type" column, each run a "Question types" column (`tools/tracking/Code.gs` updated; the owner hasn't deployed it yet, so nothing to redo).
+  - Tested: syntax, load check, traffic sim (0 crashes), 16,000 generated questions (no blanks, no duplicate answers, no ambiguous tense pairs), phone-size playthroughs with screenshots, settings pop-up, Math mode unchanged.
+- **Batch 8c: NEXT (after the owner can see a mockup):** item 14b visuals (Spain and Caribbean scenery, Spanish road signs, papel picado trim).
 
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.
