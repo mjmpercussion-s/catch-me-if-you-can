@@ -100,6 +100,10 @@ The whole game is **one file: `index.html`**. There is no build step, no install
   - There is no vibration on iPhone.
   - Needs iOS 15.4 or newer.
 
+### Test branch (owner's choice from Batch 8 on)
+- Work happens on a branch (e.g. `batch8`), pushed after each step. The live game (`main`) only changes when the owner says "merge".
+- Test copy on a phone: `https://raw.githack.com/mjmpercussion-s/catch-me-if-you-can/<branch>/index.html` (separate bests, never tracked; may take a few minutes to show a new push).
+
 ### Update the live game after a change
 1. Edit `index.html`.
 2. Save it and test it (below).
@@ -140,7 +144,9 @@ Other one-off autopilot scripts used during development were **not saved**: song
 | `ROADMAP.md` | Running log of "Done" batches and the "Next" list. Written as work happened, so a few older lines are out of date (see section 10). |
 | `HANDOFF.md` | This file. |
 | `words.csv` | **The Spanish word list** (english, spanish, category, difficulty, region). Editable on GitHub. The game loads it at start; bad rows are skipped. |
-| `tools/syncwords.py` | Copies `words.csv` into the backup list inside `index.html` (`WORDS_BACKUP`). Run after editing the CSV. |
+| `verbs.csv` | **Verb forms** for CONJUGATE and WHICH TENSE? (Batch 8): spanish, english, english_he, english_past, difficulty, then 20 forms (present, preterite, imperfect, future × yo, tú, él, nosotros, ellos). |
+| `questions.csv` | **Other question types** (Batch 8): type (opposite, serestar, ella, qword, phrase, accent), shown, answer, wrong, hint (English), difficulty, why (optional one-line explanation for the Explain pop-up). Use ___ for the gap. |
+| `tools/syncwords.py` | Copies `words.csv`, `verbs.csv` and `questions.csv` into the backup lists inside `index.html` (`WORDS_BACKUP`, `VERBS_BACKUP`, `QS_BACKUP`). Run after editing any of them. |
 | `tools/loadcheck.js` | Load-error check (Playwright). |
 | `tools/sim/make.py`, `tools/sim/run.js` | Traffic fairness simulation. |
 | `tools/songmaker/index.html` | Separate "Overtake song maker" page: a note grid, chords per bar and tempo. **COPY SONG** exports text (`OVERTAKE SONG / name / bpm / melody / chords`) that the owner can paste to Claude to turn into a song. Not linked from the game. It uses one note per beat, so it can't express Neon Sprint's eighth-note grid. |
@@ -164,7 +170,10 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
   - `#spd` (quiz speed)
 - `#hud2`: power bar `#segs`, `#comboBox` (music), `#mathBox` (lives), MPH.
 - `#boards`: HTML answer boards for math/Spanish.
-- `#mathQ`: question box.
+- `#mathQ`: question box (`#mty` = coloured question-type label, Batch 8).
+- `#typeCard`: the "NEXT: <type>" card. `#esTypes`: question-types pop-up on the SPANISH setup screen.
+- **Question types code** (`// ---------- Question types (Batch 8)`): `QTYPES` (names, colours, examples), `loadVerbs`, `loadQs`, `makeCj`, `makeTs`, `makeNu`/`numEs`, `makeList`, `makeTypedQ`, `nextType`, `showTypeCard`. `mth.type` / `mth.runLeft` drive the runs; the card is `mth.card` in `updateMath`.
+- **Explain button** (`// ---------- Explain button`): `LESSONS`, `lessonOf(q)`, `showLesson(q)`; pop-up `#lesson`, buttons `.exb` in the missed list (`showMissed`).
 - `#pop`: centre pop-up text.
 - `#edgeCount`: "1/3".
 - `#offTip`: the tips.
