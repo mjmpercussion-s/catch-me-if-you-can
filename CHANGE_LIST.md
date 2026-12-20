@@ -16,6 +16,8 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **Batch 6 (words):** owner to test on their phone; then the Spanish-speaker proofread (list of choices to check is under Status → Batch 6).
 - **Tracking sheet:** the game side is built (Batch 7). Owner still has to paste `tools/tracking/Code.gs` into the sheet, deploy it, and open their tracking link on their phone (steps in A01-06). The real end-to-end test can only happen then; until then it was tested with a fake sheet.
 - **Batch 7:** owner to test on their phone (new pause icon, place words, and tracking once the sheet is deployed). Spanish speaker: also check the 19 new place words (especially cuy [PERU], manta, cumbre, aguas termales).
+- **Batch 7 recap:** the owner asked (2026-12-20, while driving) to have the Batch 7 update read/shown again when they can look at the screen and test it. Bring it up at the start of the next batch review or when they say they're ready.
+- **Batch 8 timing:** no estimate was saved before. A voice assistant guessed about 4–6 h for the whole batch (about 2 h for conjugation + tense spotting alone). Claude in A01-07 should give its own estimate and suggest splitting it if that's better.
 - **Batch 3 to test on your phone:** the CLIMB explanation line, colours paired with colours (rojo vs azul; may change after testing, it's one setting: `PAIR_BY_GROUP`), the bigger arrival box.
 - **Firebase leaderboard:** on hold (owner hasn't set up Firebase yet). Remind after each batch.
 - **When Batch 3 is done:** ask about "missed words come up more often" (item 9b).
@@ -58,7 +60,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
   - Sheet script: `tools/tracking/Code.gs` (Runs tab + Words tab; skips repeat sends; checks the code). The private code is NEVER put in the repo.
   - Owner setup steps for their own sheet: given in A01-04.
   - **Done in A01-04 (Google Drive):** folder `Matt > App Development` (owner may reorganize later) holds the owner's sheet "Spanish Tracking – Matt" (tabs Runs + Words with headers) and a Google Doc "Spanish Tracking – Setup Guide for Friends (DRAFT)": friends make their own sheet in their own account. Its Step 6 (connecting the phone) is a placeholder until Batch 7. Owner still has to paste the script + deploy (Apps Script can't be done by Claude's connectors).
-- **Batch 8: later** (was Batch 4, then 7). Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b).
+- **Batch 8: NEXT, in chat A01-07** (was Batch 4, then 7). Mixed Spanish question types (items 8, 13) plus the rest of the Spanish visuals (item 14b). Details under "Batch 8" below.
 
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.
