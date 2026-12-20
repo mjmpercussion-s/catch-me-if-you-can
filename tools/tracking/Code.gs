@@ -4,9 +4,9 @@
 const KEY = 'PUT-YOUR-PRIVATE-CODE-HERE';
 
 const RUN_COLS = ['Date', 'Run ID', 'Difficulty', 'Direction', 'Categories', 'Score', 'Correct', 'Asked',
-  'Best streak', 'Level', 'Last place', 'Speed', 'How it ended'];
+  'Best streak', 'Level', 'Last place', 'Speed', 'How it ended', 'Question types'];
 const WORD_COLS = ['Date', 'Run ID', 'Question #', 'Shown', 'Right answer', 'Other answer', 'Picked', 'Result',
-  'English', 'Spanish', 'Category', 'Word difficulty', 'Region', 'Place'];
+  'English', 'Spanish', 'Category', 'Word difficulty', 'Region', 'Place', 'Question type'];
 
 // Opening the web app link in a browser shows this, so you can check it's working
 function doGet() {
@@ -32,9 +32,9 @@ function doPost(e) {
     const when = d.date ? new Date(d.date) : new Date();
     const r = d.run || {};
     runs.appendRow([when, id, r.difficulty, r.direction, r.categories, r.score, r.correct, r.asked,
-      r.bestStreak, r.level, r.place, r.speed, r.ended].map(blank));
+      r.bestStreak, r.level, r.place, r.speed, r.ended, r.types].map(blank));
     const rows = (d.words || []).map((w, i) => [when, id, i + 1, w.shown, w.answer, w.other, w.picked, w.result,
-      w.en, w.es, w.category, w.difficulty, w.region, w.place].map(blank));
+      w.en, w.es, w.category, w.difficulty, w.region, w.place, w.type].map(blank));
     if (rows.length) words.getRange(words.getLastRow() + 1, 1, rows.length, WORD_COLS.length).setValues(rows);
     return reply('saved');
   } finally {

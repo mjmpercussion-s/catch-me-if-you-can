@@ -223,6 +223,34 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #esCats .bx.x{background:var(--gold);color:#1b1420;border-color:var(--gold)}
 #esGo{background:var(--gold);color:#1b1420;border-color:#fff8ec;height:56px!important;min-width:200px!important;font-size:20px!important}
 #ovEs .menu{gap:10px}
+#mathQ #mty{display:block;font:800 13px/1.1 var(--clear);font-style:normal;letter-spacing:1px;margin:-2px 0 6px}
+#mathQ #mty:empty{display:none}
+#mathQ .hn{display:block;font:700 12px/1.25 var(--clear);color:#d8c8b8;margin-top:6px;white-space:normal;letter-spacing:0}
+#mathQ.long{width:62%}
+#mathQ.long b{white-space:normal;font-size:clamp(17px,5.6vw,23px);line-height:1.2}
+#mathQ.dim{opacity:.3}
+#typeCard{position:absolute;z-index:3;left:8%;right:8%;top:34%;text-align:center;pointer-events:none;opacity:0;background:#1b1420e8;border:3px solid currentColor;box-shadow:4px 4px 0 #000;padding:12px 10px 14px}
+#typeCard.on{animation:tcard 1.6s ease-out forwards}
+#typeCard p{margin:0;font:800 12px var(--clear);color:#d8c8b8;letter-spacing:1px}
+#typeCard h3{margin:6px 0;font:800 clamp(24px,8vw,32px)/1.1 var(--clear);letter-spacing:1px}
+#typeCard #tcS{font-weight:700;font-size:13px;color:#fff8ec;letter-spacing:0}
+@keyframes tcard{0%{opacity:0;transform:scale(.85)}12%{opacity:1;transform:scale(1)}82%{opacity:1}100%{opacity:0}}
+#esTypesB{width:min(100%,360px);height:auto;padding:9px 8px;font:800 13px/1.2 var(--clear);border-color:#7fd0ff;color:#7fd0ff}
+#esTypes{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:5}
+#esTypes[hidden]{display:none}
+#esTypes .qbox{background:#1b1420;border:3px solid var(--gold);box-shadow:4px 4px 0 #000;padding:14px 12px;width:min(92%,380px);max-height:92%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:8px}
+#esTypes .qq{font:800 16px var(--clear);margin:0}
+#esTypes .s{font:600 12px var(--clear);color:#d8c8b8;margin:0}
+#esTypeL{display:flex;flex-direction:column;gap:5px;width:100%}
+#esTypeL button{width:100%;height:auto;display:flex;align-items:center;gap:8px;padding:6px 8px;text-align:left;font:800 13px/1.15 var(--clear);border-color:#fff8ec55;box-shadow:2px 2px 0 #000a}
+#esTypeL button small{display:block;font-weight:600;font-size:11px;color:#d8c8b8;margin-top:2px}
+#esTypeL button.all{justify-content:center;border-color:var(--gold);color:var(--gold)}
+#esTypeL button.off{opacity:.45}
+#esTypeL .bx{width:16px;height:16px;border:2px solid currentColor;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+#esTypeL .bx.x{background:currentColor}
+#esTypeL .bx.x::after{content:'✓';color:#1b1420}
+#esTypesOk{width:auto;height:auto;padding:10px 26px;background:var(--gold);color:#1b1420;border-color:#fff8ec;font:800 14px var(--clear)}
+#esWordsL.off,#esCats.off{opacity:.4}
 #lives{color:#e83b3b;letter-spacing:2px}
 #lives i{font-style:normal;color:#5a4a5a}
 #modeCard.spanish h2{color:#ffd23f;text-shadow:3px 3px 0 #e83b3b,6px 6px 0 #000;transform:rotate(-3deg)}
@@ -314,7 +342,8 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
   </div>
   <div id="boards"></div>
   <div id="pop"></div>
-  <div id="mathQ" hidden><b id="mq"></b><small id="mlv"></small></div>
+  <div id="typeCard"><p id="tcN">NEXT:</p><h3 id="tcT"></h3><p id="tcS"></p></div>
+  <div id="mathQ" hidden><i id="mty"></i><b id="mq"></b><small id="mlv"></small></div>
   <div id="edgeCount"></div>
   <div id="offTip" hidden></div>
   <div id="modeCard"><h2 id="mcTitle"></h2><p id="mcSub"></p></div>
@@ -365,9 +394,16 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p class="lbl">DIFFICULTY</p>
     <div id="esDiff"></div>
     <p id="esInfo"></p>
-    <p class="lbl">WORDS</p>
+    <button id="esTypesB"></button>
+    <p class="lbl" id="esWordsL">WORDS</p>
     <div id="esCats"></div>
     <div class="menu"><button id="esGo">START</button><button class="alt mnu">BACK</button></div>
+    <div id="esTypes" hidden><div class="qbox">
+      <p class="qq">QUESTION TYPES</p>
+      <p class="s">They come in short runs of the same type.</p>
+      <div id="esTypeL"></div>
+      <button id="esTypesOk">DONE</button>
+    </div></div>
   </div>
   <div class="ov" id="ovReset">
     <h1>HIGH SCORES</h1>
@@ -790,20 +826,20 @@ const TRACK_URL = /^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\
 const tracking = () => !!track && mode === 'math' && pack === 'es';
 // One question, as it will appear on the sheet's Words tab
 function logQ(gt, lane) {
-  const q = gt.q, w = q.w; if (!w) return;
-  mth.log.push({dir: q.dir, shown: q.text, answer: q.ans, other: q.wrong,
+  const q = gt.q, w = q.w; if (!q.word) return;
+  mth.log.push({dir: q.dir || '', shown: q.pre && q.type === 'cj' ? `${q.text} ${q.detail.split(', ')[1]}` : q.text, answer: q.ans, other: q.wrong,
     picked: lane === 1 ? '(middle barrier)' : String(gt.vals[lane]),
     result: lane === gt.side ? 'RIGHT' : lane === 1 ? 'NO ANSWER' : 'WRONG',
-    en: w.en, es: w.es, category: (CATS.find(c => c.id === w.cat) || {}).name || '', difficulty: DIFFS[w.d].toUpperCase(),
-    region: w.region, place: placeName(mth.place)});
+    en: w ? w.en : q.en || '', es: w ? w.es : q.es || '', category: w ? (CATS.find(c => c.id === w.cat) || {}).name || '' : q.detail || '',
+    difficulty: DIFFS[w ? w.d : q.d || 0].toUpperCase(), region: w ? w.region : '', place: placeName(mth.place), type: QT(q.type || 'tr').en});
 }
 const placeName = i => { const p2 = PLACES[i || 0]; return p2.name + (p2.sub ? ', ' + p2.sub : ''); };
 // The whole run, as it will appear on the Runs tab ('ended': OUT OF LIVES or QUIT)
 function trackRun(ended) {
   const M = mth, log = M.log || []; if (!log.length) return null;
-  const dirs = new Set(log.map(x => x.dir));
+  const dirs = new Set(log.map(x => x.dir).filter(Boolean)), types = [...new Set(log.map(x => x.type))];
   return {runId: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), date: new Date().toISOString(),
-    run: {difficulty: ES_DNAME[esSet.diff][0], direction: dirs.size > 1 ? 'MIXED' : dirs.has('en') ? 'TO ENGLISH' : 'TO SPANISH',
+    run: {difficulty: ES_DNAME[esSet.diff][0], direction: dirs.size > 1 ? 'MIXED' : dirs.has('en') ? 'TO ENGLISH' : dirs.has('es') ? 'TO SPANISH' : '-', types: types.join(', '),
       categories: esSet.cats.length === CATS.length ? 'ALL' : CATS.filter(c => esSet.cats.includes(c.id)).map(c => c.name).join(', '),
       score: M.score, correct: M.correct, asked: M.asked, bestStreak: M.bestStreak, level: mLevel(), place: placeName(M.place),
       speed: (spd.es || 1) + 'x', ended},
@@ -1731,6 +1767,208 @@ temple,templo,Places & travel,Easy,,Machu Picchu
 peak,cumbre,Nature & weather,Hard,,Machu Picchu
 path,camino,Places & travel,Easy,,Machu Picchu
 `;
+const VERBS_BACKUP = `spanish,english,english_he,english_past,difficulty,pres_yo,pres_tu,pres_el,pres_nos,pres_ellos,pret_yo,pret_tu,pret_el,pret_nos,pret_ellos,imp_yo,imp_tu,imp_el,imp_nos,imp_ellos,fut_yo,fut_tu,fut_el,fut_nos,fut_ellos
+hablar,speak,speaks,spoke,Easy,hablo,hablas,habla,hablamos,hablan,hablé,hablaste,habló,hablamos,hablaron,hablaba,hablabas,hablaba,hablábamos,hablaban,hablaré,hablarás,hablará,hablaremos,hablarán
+caminar,walk,walks,walked,Easy,camino,caminas,camina,caminamos,caminan,caminé,caminaste,caminó,caminamos,caminaron,caminaba,caminabas,caminaba,caminábamos,caminaban,caminaré,caminarás,caminará,caminaremos,caminarán
+trabajar,work,works,worked,Easy,trabajo,trabajas,trabaja,trabajamos,trabajan,trabajé,trabajaste,trabajó,trabajamos,trabajaron,trabajaba,trabajabas,trabajaba,trabajábamos,trabajaban,trabajaré,trabajarás,trabajará,trabajaremos,trabajarán
+comprar,buy,buys,bought,Easy,compro,compras,compra,compramos,compran,compré,compraste,compró,compramos,compraron,compraba,comprabas,compraba,comprábamos,compraban,compraré,comprarás,comprará,compraremos,comprarán
+bailar,dance,dances,danced,Easy,bailo,bailas,baila,bailamos,bailan,bailé,bailaste,bailó,bailamos,bailaron,bailaba,bailabas,bailaba,bailábamos,bailaban,bailaré,bailarás,bailará,bailaremos,bailarán
+cantar,sing,sings,sang,Easy,canto,cantas,canta,cantamos,cantan,canté,cantaste,cantó,cantamos,cantaron,cantaba,cantabas,cantaba,cantábamos,cantaban,cantaré,cantarás,cantará,cantaremos,cantarán
+estudiar,study,studies,studied,Easy,estudio,estudias,estudia,estudiamos,estudian,estudié,estudiaste,estudió,estudiamos,estudiaron,estudiaba,estudiabas,estudiaba,estudiábamos,estudiaban,estudiaré,estudiarás,estudiará,estudiaremos,estudiarán
+comer,eat,eats,ate,Easy,como,comes,come,comemos,comen,comí,comiste,comió,comimos,comieron,comía,comías,comía,comíamos,comían,comeré,comerás,comerá,comeremos,comerán
+beber,drink,drinks,drank,Easy,bebo,bebes,bebe,bebemos,beben,bebí,bebiste,bebió,bebimos,bebieron,bebía,bebías,bebía,bebíamos,bebían,beberé,beberás,beberá,beberemos,beberán
+vivir,live,lives,lived,Easy,vivo,vives,vive,vivimos,viven,viví,viviste,vivió,vivimos,vivieron,vivía,vivías,vivía,vivíamos,vivían,viviré,vivirás,vivirá,viviremos,vivirán
+escribir,write,writes,wrote,Easy,escribo,escribes,escribe,escribimos,escriben,escribí,escribiste,escribió,escribimos,escribieron,escribía,escribías,escribía,escribíamos,escribían,escribiré,escribirás,escribirá,escribiremos,escribirán
+cocinar,cook,cooks,cooked,Medium,cocino,cocinas,cocina,cocinamos,cocinan,cociné,cocinaste,cocinó,cocinamos,cocinaron,cocinaba,cocinabas,cocinaba,cocinábamos,cocinaban,cocinaré,cocinarás,cocinará,cocinaremos,cocinarán
+viajar,travel,travels,traveled,Medium,viajo,viajas,viaja,viajamos,viajan,viajé,viajaste,viajó,viajamos,viajaron,viajaba,viajabas,viajaba,viajábamos,viajaban,viajaré,viajarás,viajará,viajaremos,viajarán
+escuchar,listen,listens,listened,Medium,escucho,escuchas,escucha,escuchamos,escuchan,escuché,escuchaste,escuchó,escuchamos,escucharon,escuchaba,escuchabas,escuchaba,escuchábamos,escuchaban,escucharé,escucharás,escuchará,escucharemos,escucharán
+nadar,swim,swims,swam,Medium,nado,nadas,nada,nadamos,nadan,nadé,nadaste,nadó,nadamos,nadaron,nadaba,nadabas,nadaba,nadábamos,nadaban,nadaré,nadarás,nadará,nadaremos,nadarán
+aprender,learn,learns,learned,Medium,aprendo,aprendes,aprende,aprendemos,aprenden,aprendí,aprendiste,aprendió,aprendimos,aprendieron,aprendía,aprendías,aprendía,aprendíamos,aprendían,aprenderé,aprenderás,aprenderá,aprenderemos,aprenderán
+correr,run,runs,ran,Medium,corro,corres,corre,corremos,corren,corrí,corriste,corrió,corrimos,corrieron,corría,corrías,corría,corríamos,corrían,correré,correrás,correrá,correremos,correrán
+vender,sell,sells,sold,Medium,vendo,vendes,vende,vendemos,venden,vendí,vendiste,vendió,vendimos,vendieron,vendía,vendías,vendía,vendíamos,vendían,venderé,venderás,venderá,venderemos,venderán
+abrir,open,opens,opened,Medium,abro,abres,abre,abrimos,abren,abrí,abriste,abrió,abrimos,abrieron,abría,abrías,abría,abríamos,abrían,abriré,abrirás,abrirá,abriremos,abrirán
+llegar,arrive,arrives,arrived,Medium,llego,llegas,llega,llegamos,llegan,llegué,llegaste,llegó,llegamos,llegaron,llegaba,llegabas,llegaba,llegábamos,llegaban,llegaré,llegarás,llegará,llegaremos,llegarán
+ser,be,is,was,Medium,soy,eres,es,somos,son,fui,fuiste,fue,fuimos,fueron,era,eras,era,éramos,eran,seré,serás,será,seremos,serán
+estar,be,is,was,Medium,estoy,estás,está,estamos,están,estuve,estuviste,estuvo,estuvimos,estuvieron,estaba,estabas,estaba,estábamos,estaban,estaré,estarás,estará,estaremos,estarán
+tener,have,has,had,Medium,tengo,tienes,tiene,tenemos,tienen,tuve,tuviste,tuvo,tuvimos,tuvieron,tenía,tenías,tenía,teníamos,tenían,tendré,tendrás,tendrá,tendremos,tendrán
+ir,go,goes,went,Medium,voy,vas,va,vamos,van,fui,fuiste,fue,fuimos,fueron,iba,ibas,iba,íbamos,iban,iré,irás,irá,iremos,irán
+hacer,do,does,did,Medium,hago,haces,hace,hacemos,hacen,hice,hiciste,hizo,hicimos,hicieron,hacía,hacías,hacía,hacíamos,hacían,haré,harás,hará,haremos,harán
+querer,want,wants,wanted,Medium,quiero,quieres,quiere,queremos,quieren,quise,quisiste,quiso,quisimos,quisieron,quería,querías,quería,queríamos,querían,querré,querrás,querrá,querremos,querrán
+jugar,play,plays,played,Medium,juego,juegas,juega,jugamos,juegan,jugué,jugaste,jugó,jugamos,jugaron,jugaba,jugabas,jugaba,jugábamos,jugaban,jugaré,jugarás,jugará,jugaremos,jugarán
+ver,see,sees,saw,Medium,veo,ves,ve,vemos,ven,vi,viste,vio,vimos,vieron,veía,veías,veía,veíamos,veían,veré,verás,verá,veremos,verán
+volver,return,returns,returned,Medium,vuelvo,vuelves,vuelve,volvemos,vuelven,volví,volviste,volvió,volvimos,volvieron,volvía,volvías,volvía,volvíamos,volvían,volveré,volverás,volverá,volveremos,volverán
+pensar,think,thinks,thought,Medium,pienso,piensas,piensa,pensamos,piensan,pensé,pensaste,pensó,pensamos,pensaron,pensaba,pensabas,pensaba,pensábamos,pensaban,pensaré,pensarás,pensará,pensaremos,pensarán
+decir,say,says,said,Hard,digo,dices,dice,decimos,dicen,dije,dijiste,dijo,dijimos,dijeron,decía,decías,decía,decíamos,decían,diré,dirás,dirá,diremos,dirán
+venir,come,comes,came,Hard,vengo,vienes,viene,venimos,vienen,vine,viniste,vino,vinimos,vinieron,venía,venías,venía,veníamos,venían,vendré,vendrás,vendrá,vendremos,vendrán
+saber,know,knows,knew,Hard,sé,sabes,sabe,sabemos,saben,supe,supiste,supo,supimos,supieron,sabía,sabías,sabía,sabíamos,sabían,sabré,sabrás,sabrá,sabremos,sabrán
+dormir,sleep,sleeps,slept,Hard,duermo,duermes,duerme,dormimos,duermen,dormí,dormiste,durmió,dormimos,durmieron,dormía,dormías,dormía,dormíamos,dormían,dormiré,dormirás,dormirá,dormiremos,dormirán
+dar,give,gives,gave,Hard,doy,das,da,damos,dan,di,diste,dio,dimos,dieron,daba,dabas,daba,dábamos,daban,daré,darás,dará,daremos,darán
+salir,leave,leaves,left,Hard,salgo,sales,sale,salimos,salen,salí,saliste,salió,salimos,salieron,salía,salías,salía,salíamos,salían,saldré,saldrás,saldrá,saldremos,saldrán
+empezar,start,starts,started,Hard,empiezo,empiezas,empieza,empezamos,empiezan,empecé,empezaste,empezó,empezamos,empezaron,empezaba,empezabas,empezaba,empezábamos,empezaban,empezaré,empezarás,empezará,empezaremos,empezarán
+recibir,receive,receives,received,Hard,recibo,recibes,recibe,recibimos,reciben,recibí,recibiste,recibió,recibimos,recibieron,recibía,recibías,recibía,recibíamos,recibían,recibiré,recibirás,recibirá,recibiremos,recibirán
+`;
+const QS_BACKUP = `type,shown,answer,wrong,hint,difficulty
+opposite,grande,pequeño,alto,big,Easy
+opposite,alto,bajo,largo,tall,Easy
+opposite,caliente,frío,seco,hot,Easy
+opposite,día,noche,tarde,day,Easy
+opposite,bueno,malo,feo,good,Easy
+opposite,blanco,negro,rojo,white,Easy
+opposite,nuevo,viejo,sucio,new,Easy
+opposite,feliz,triste,cansado,happy,Easy
+opposite,rápido,lento,corto,fast,Medium
+opposite,limpio,sucio,nuevo,clean,Medium
+opposite,fácil,difícil,barato,easy,Medium
+opposite,caro,barato,fácil,expensive,Medium
+opposite,abrir,cerrar,salir,to open,Medium
+opposite,entrar,salir,abrir,to go in,Medium
+opposite,arriba,abajo,afuera,up,Medium
+opposite,cerca,lejos,abajo,near,Medium
+opposite,largo,corto,lento,long,Medium
+opposite,comprar,vender,pagar,to buy,Medium
+opposite,siempre,nunca,ahora,always,Medium
+opposite,lleno,vacío,abierto,full,Hard
+opposite,dentro,fuera,abajo,inside,Hard
+opposite,temprano,tarde,ahora,early,Hard
+opposite,rico,pobre,viejo,rich,Hard
+opposite,joven,viejo,nuevo,young,Hard
+opposite,mejor,peor,menos,better,Hard
+opposite,subir,bajar,llegar,to go up,Hard
+opposite,encender,apagar,abrir,to turn on,Hard
+opposite,ganar,perder,jugar,to win,Hard
+opposite,recordar,olvidar,pensar,to remember,Hard
+opposite,preguntar,responder,decir,to ask,Hard
+serestar,Yo ___ de México.,soy,estoy,I am from Mexico.,Easy
+serestar,Yo ___ cansado.,estoy,soy,I am tired.,Easy
+serestar,Ella ___ doctora.,es,está,She is a doctor.,Easy
+serestar,Nosotros ___ en la playa.,estamos,somos,We are at the beach.,Easy
+serestar,Mi madre ___ en la cocina.,está,es,My mother is in the kitchen.,Easy
+serestar,Nosotros ___ estudiantes.,somos,estamos,We are students.,Easy
+serestar,¿Qué hora ___?,es,está,What time is it?,Easy
+serestar,Tú ___ mi mejor amigo.,eres,estás,You are my best friend.,Easy
+serestar,¿Cómo ___ tú?,estás,eres,How are you?,Medium
+serestar,Hoy ___ lunes.,es,está,Today is Monday.,Medium
+serestar,El café ___ frío.,está,es,The coffee is cold.,Medium
+serestar,¿Dónde ___ el baño?,está,es,Where is the bathroom?,Medium
+serestar,La puerta ___ abierta.,está,es,The door is open.,Medium
+serestar,La mesa ___ de madera.,es,está,The table is made of wood.,Medium
+serestar,Mis amigos ___ en el parque.,están,son,My friends are at the park.,Medium
+serestar,___ las tres de la tarde.,Son,Están,It is three in the afternoon.,Medium
+serestar,El niño ___ enfermo hoy.,está,es,The boy is sick today.,Medium
+serestar,Madrid ___ en España.,está,es,Madrid is in Spain.,Hard
+serestar,La fiesta ___ en mi casa.,es,está,The party is at my house.,Hard
+serestar,El concierto ___ a las ocho.,es,está,The concert is at eight.,Hard
+serestar,Yo ___ aburrido en clase.,estoy,soy,I am bored in class.,Hard
+serestar,La película ___ aburrida.,es,está,The movie is boring.,Hard
+serestar,Ellos ___ listos para salir.,están,son,They are ready to go.,Hard
+serestar,Ella ___ muy lista.,es,está,She is very clever.,Hard
+serestar,Ellos ___ muy felices hoy.,están,son,They are very happy today.,Hard
+ella,mesa,la,el,table,Easy
+ella,libro,el,la,book,Easy
+ella,casa,la,el,house,Easy
+ella,perro,el,la,dog,Easy
+ella,puerta,la,el,door,Easy
+ella,ventana,la,el,window,Easy
+ella,silla,la,el,chair,Easy
+ella,carro,el,la,car,Easy
+ella,gato,el,la,cat,Easy
+ella,cama,la,el,bed,Easy
+ella,leche,la,el,milk,Medium
+ella,café,el,la,coffee,Medium
+ella,sol,el,la,sun,Medium
+ella,luna,la,el,moon,Medium
+ella,noche,la,el,night,Medium
+ella,lápiz,el,la,pencil,Medium
+ella,flor,la,el,flower,Medium
+ella,árbol,el,la,tree,Medium
+ella,calle,la,el,street,Medium
+ella,pan,el,la,bread,Medium
+ella,ciudad,la,el,city,Medium
+ella,nube,la,el,cloud,Medium
+ella,color,el,la,colour,Medium
+ella,llave,la,el,key,Medium
+ella,día,el,la,day,Hard
+ella,mapa,el,la,map,Hard
+ella,problema,el,la,problem,Hard
+ella,mano,la,el,hand,Hard
+ella,foto,la,el,photo,Hard
+ella,idioma,el,la,language,Hard
+ella,planeta,el,la,planet,Hard
+ella,moto,la,el,motorcycle,Hard
+ella,clima,el,la,weather,Hard
+ella,sofá,el,la,sofa,Hard
+ella,canción,la,el,song,Hard
+ella,carne,la,el,meat,Hard
+ella,programa,el,la,programme,Hard
+qword,¿___ te llamas?,Cómo,Dónde,What is your name?,Easy
+qword,¿___ vives?,Dónde,Cuándo,Where do you live?,Easy
+qword,¿___ estás?,Cómo,Cuándo,How are you?,Easy
+qword,¿___ es ella?,Quién,Qué,Who is she?,Easy
+qword,¿___ quieres comer?,Qué,Quién,What do you want to eat?,Easy
+qword,¿___ es tu cumpleaños?,Cuándo,Dónde,When is your birthday?,Medium
+qword,¿___ años tienes?,Cuántos,Cuándo,How old are you?,Medium
+qword,¿___ cuesta?,Cuánto,Cómo,How much does it cost?,Medium
+qword,¿De ___ eres?,dónde,cuándo,Where are you from?,Medium
+qword,¿___ estás triste?,Por qué,Cuándo,Why are you sad?,Medium
+qword,¿Con ___ vas?,quién,qué,Who are you going with?,Medium
+qword,¿___ es el baño?,Dónde,Cuándo,Where is the bathroom?,Medium
+qword,¿___ hora es?,Qué,Cuál,What time is it?,Hard
+qword,¿___ es tu color favorito?,Cuál,Qué,What is your favourite colour?,Hard
+qword,¿___ hermanos tienes?,Cuántos,Cuántas,How many brothers and sisters do you have?,Hard
+qword,¿___ personas hay?,Cuántas,Cuántos,How many people are there?,Hard
+qword,¿___ te llamas?,Cómo,Qué,What is your name?,Hard
+phrase,¿Cómo estás?,How are you?,Where are you?,,Easy
+phrase,Mucho gusto.,Nice to meet you.,Thank you very much.,,Easy
+phrase,¿Cómo te llamas?,What is your name?,How old are you?,,Easy
+phrase,De nada.,You're welcome.,Thank you.,,Easy
+phrase,No entiendo.,I don't understand.,I don't know.,,Easy
+phrase,No sé.,I don't know.,I don't understand.,,Easy
+phrase,Hasta luego.,See you later.,See you tomorrow.,,Easy
+phrase,Hasta mañana.,See you tomorrow.,See you later.,,Easy
+phrase,Tengo hambre.,I'm hungry.,I'm thirsty.,,Easy
+phrase,Tengo sed.,I'm thirsty.,I'm hungry.,,Easy
+phrase,¿Dónde está el baño?,Where is the bathroom?,Where is the kitchen?,,Medium
+phrase,¿Cuánto cuesta?,How much does it cost?,What time is it?,,Medium
+phrase,¿Qué hora es?,What time is it?,What day is it?,,Medium
+phrase,Lo siento.,I'm sorry.,I'm tired.,,Medium
+phrase,Tengo frío.,I'm cold.,I'm hot.,,Medium
+phrase,Me gusta.,I like it.,I want it.,,Medium
+phrase,Bienvenidos.,Welcome.,Goodbye.,,Medium
+phrase,Por supuesto.,Of course.,Maybe.,,Medium
+phrase,¿Habla inglés?,Do you speak English?,Are you English?,,Medium
+phrase,Estoy perdido.,I'm lost.,I'm tired.,,Medium
+phrase,Buen provecho.,Enjoy your meal.,Good morning.,,Hard
+phrase,"Más despacio, por favor.","Slower, please.","Faster, please.",,Hard
+phrase,¿Me puede ayudar?,Can you help me?,Can I help you?,,Hard
+phrase,Con permiso.,Excuse me.,With pleasure.,,Hard
+phrase,"La cuenta, por favor.","The check, please.","The menu, please.",,Hard
+phrase,Que tengas un buen día.,Have a good day.,Have a good night.,,Hard
+phrase,¡Qué bonito!,How beautiful!,What a shame!,,Hard
+accent,Mi ___ trabaja mucho.,papá,papa,My dad works a lot.,Easy
+accent,"___, quiero ir.",Sí,Si,"Yes, I want to go.",Easy
+accent,___ casa es bonita.,Tu,Tú,Your house is pretty.,Easy
+accent,___ es mi hermano.,Él,El,He is my brother.,Easy
+accent,___ perro es grande.,El,Él,The dog is big.,Easy
+accent,___ casa es azul.,Mi,Mí,My house is blue.,Easy
+accent,¿___ estás?,Cómo,Como,How are you?,Easy
+accent,Me gusta comer ___ fritas.,papas,papás,I like eating French fries.,Medium
+accent,"___ llueve, no salgo.",Si,Sí,"If it rains, I won't go out.",Medium
+accent,¿___ quieres agua?,Tú,Tu,Do YOU want water?,Medium
+accent,Este regalo es para ___.,mí,mi,This gift is for me.,Medium
+accent,Quiero un ___ caliente.,té,te,I want a hot tea.,Medium
+accent,___ quiero mucho.,Te,Té,I love you very much.,Medium
+accent,¿___ hora es?,Qué,Que,What time is it?,Medium
+accent,¿___ vives?,Dónde,Donde,Where do you live?,Medium
+accent,Ella ___ en casa.,está,esta,She is at home.,Medium
+accent,Me gusta ___ camisa.,esta,está,I like this shirt.,Medium
+accent,No ___ nada.,sé,se,I don't know anything.,Hard
+accent,Ella ___ llama Ana.,se,sé,Her name is Ana.,Hard
+accent,Quiero ___ agua.,más,mas,I want more water.,Hard
+accent,Creo ___ sí.,que,qué,I think so.,Hard
+accent,___ pan todos los días.,Como,Cómo,I eat bread every day.,Hard
+accent,Ayer ella ___ con Juan.,habló,hablo,Yesterday she spoke with Juan.,Hard
+accent,Yo ___ español.,hablo,habló,I speak Spanish.,Hard
+`;
 const CATS = [
   {id: 'an', key: 'animals', name: 'Animals'}, {id: 'nu', key: 'numbers', name: 'Numbers'},
   {id: 'ca', key: 'calendar', name: 'Calendar & time'}, {id: 'co', key: 'colours', name: 'Colours & describing'},
@@ -1814,10 +2052,12 @@ const ES_INFO = {easy: 'EASY: short, common words. It gets faster as you go.',
   medium: 'MEDIUM: everyday words. It gets faster as you go.',
   hard: 'HARD: longer, trickier words. It gets faster as you go.',
   climb: 'CLIMB: starts with easy words and gets harder every 5 right answers.'};
-let esSet = {diff: 'climb', cats: CATS.map(c => c.id)};
+const ALL_TYPES = ['tr', 'cj', 'ts', 'op', 'se', 'el', 'nu', 'qw', 'ph', 'ac'];
+let esSet = {diff: 'climb', cats: CATS.map(c => c.id), types: [...ALL_TYPES]};
 try {
   const s = JSON.parse(localStorage.getItem('overtake-esset'));
-  if (s && ES_DIFFS.includes(s.diff) && Array.isArray(s.cats)) esSet = {diff: s.diff, cats: s.cats.filter(id => CATS.some(c => c.id === id))};
+  if (s && ES_DIFFS.includes(s.diff) && Array.isArray(s.cats)) esSet = {diff: s.diff, cats: s.cats.filter(id => CATS.some(c => c.id === id)),
+    types: Array.isArray(s.types) ? s.types.filter(id => ALL_TYPES.includes(id)) : [...ALL_TYPES]};   // no saved types yet: all of them
 } catch (e) {}
 const saveEsSet = () => { try { localStorage.setItem('overtake-esset', JSON.stringify(esSet)); } catch (e) {} };
 // Bests: CLIMB keeps the old single Spanish best (overtake-esbest); Easy/Medium/Hard have their own
@@ -1904,6 +2144,177 @@ function makeWordQ(lv) {
   return {text: w.en, ans: w.es, wrong: o.es, word: true, dir: 'es', tag: w.region, w};
 }
 
+// ---------- Question types (Batch 8) ----------
+// Spanish mode mixes question types. They come in short runs of the same type (3-5), with a "NEXT: ..." card
+// when the type changes. A wrong answer always comes from the same type (never a trap from another type).
+// Lists: verbs.csv (every verb form, written out so a Spanish speaker can check it) and questions.csv (the rest).
+// Numbers are made by the game itself.
+const QTYPES = [
+  {id: 'tr', en: 'TRANSLATE', es: 'TRADUCE', col: '#ffd23f', ex: 'dog → perro (uses the WORDS ticked below)', exEs: 'Las palabras marcadas abajo'},
+  {id: 'cj', en: 'CONJUGATE', es: 'CONJUGA', col: '#7fd0ff', ex: 'PRESENT: yo ___ (comer) → como', exEs: 'yo ___ (comer) → como'},
+  {id: 'ts', en: 'WHICH TENSE?', es: '¿QUÉ TIEMPO?', col: '#b9a0ff', ex: 'ella comió → SHE ATE', exEs: 'ella comió → SHE ATE'},
+  {id: 'op', en: 'OPPOSITES', es: 'CONTRARIOS', col: '#ff7a6a', ex: 'grande → pequeño', exEs: 'grande → pequeño'},
+  {id: 'se', en: 'SER OR ESTAR?', es: '¿SER O ESTAR?', col: '#7fe07f', ex: 'Yo ___ cansado. → estoy', exEs: 'Yo ___ cansado. → estoy'},
+  {id: 'el', en: 'EL OR LA?', es: '¿EL O LA?', col: '#ff9ad5', ex: '___ mesa → la', exEs: '___ mesa → la'},
+  {id: 'nu', en: 'NUMBERS', es: 'NÚMEROS', col: '#5fe0d0', ex: 'cuarenta y siete → 47', exEs: 'cuarenta y siete → 47'},
+  {id: 'qw', en: 'QUESTION WORDS', es: 'PALABRAS PARA PREGUNTAR', col: '#e2ec6a', ex: '¿___ vives? → Dónde', exEs: '¿___ vives? → Dónde'},
+  {id: 'ph', en: 'PHRASES', es: 'FRASES', col: '#ffb36a', ex: '¿Cómo estás? → How are you?', exEs: '¿Cómo estás? → How are you?'},
+  {id: 'ac', en: 'ACCENTS', es: 'ACENTOS', col: '#ff6f91', ex: 'Quiero un ___ caliente. → té', exEs: 'Quiero un ___ caliente. → té'}];
+const QT = id => QTYPES.find(t => t.id === id) || QTYPES[0];
+const CSV_TYPE = {opposite: 'op', serestar: 'se', ella: 'el', qword: 'qw', phrase: 'ph', accent: 'ac'};
+const LONG_TYPES = ['se', 'qw', 'ac'];               // fill-the-gap sentences: wrap onto two lines, a bit more reading time
+// Verb tenses and persons
+const TENSES = ['pres', 'pret', 'imp', 'fut'];
+const TNAME = {pres: ['PRESENT', 'PRESENTE'], pret: ['SIMPLE PAST (preterite)', 'PRETÉRITO'], imp: ['"USED TO" PAST (imperfect)', 'IMPERFECTO'], fut: ['FUTURE', 'FUTURO']};
+const TSHORT = {pres: 'PRESENT', pret: 'SIMPLE PAST', imp: '"USED TO" PAST', fut: 'FUTURE'};
+// Which tenses each difficulty uses (conjugating / spotting the tense)
+const CJ_TENSES = [['pres'], ['pres', 'pret', 'fut'], ['pres', 'pret', 'imp', 'fut']];
+const TS_TENSES = [['pres', 'fut'], ['pres', 'pret', 'fut'], ['pres', 'pret', 'imp', 'fut']];
+const PRON = [['yo'], ['tú'], ['él', 'ella'], ['nosotros'], ['ellos', 'ellas']];
+const PRON_EN = {yo: 'I', 'tú': 'YOU', 'él': 'HE', ella: 'SHE', nosotros: 'WE', ellos: 'THEY', ellas: 'THEY'};
+function loadVerbs(txt) {
+  const out = [];
+  parseCSV(txt).forEach((r, i) => {
+    if (i === 0 || r.length < 25) return;
+    const d = DIFFS.indexOf((r[4] || '').trim().toLowerCase()), f = {};
+    TENSES.forEach((t, ti) => { f[t] = r.slice(5 + ti * 5, 10 + ti * 5).map(x => x.trim()); });
+    if (d < 0 || !r[0].trim() || TENSES.some(t => f[t].some(x => !x))) return;   // bad row: skip it
+    out.push({es: r[0].trim(), en: r[1].trim(), en3: r[2].trim(), past: r[3].trim(), d, f});
+  });
+  return out;
+}
+function loadQs(txt) {
+  const out = [];
+  parseCSV(txt).forEach((r, i) => {
+    if (i === 0) return;
+    const type = CSV_TYPE[(r[0] || '').trim().toLowerCase()], d = DIFFS.indexOf((r[5] || '').trim().toLowerCase());
+    const shown = (r[1] || '').trim(), ans = (r[2] || '').trim(), wrong = (r[3] || '').trim();
+    if (!type || d < 0 || !shown || !ans || !wrong || ans === wrong) return;   // bad row: skip it
+    out.push({type, shown, ans, wrong, hint: (r[4] || '').trim(), d});
+  });
+  return out;
+}
+let VERBS = loadVerbs(VERBS_BACKUP), QS = loadQs(QS_BACKUP);
+if (location.protocol !== 'file:') try {
+  fetch('verbs.csv', {cache: 'no-cache'}).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => { const v = loadVerbs(t); if (v.length >= 5) VERBS = v; }).catch(() => {});
+  fetch('questions.csv', {cache: 'no-cache'}).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => { const q = loadQs(t); if (q.length >= 20) QS = q; }).catch(() => {});
+} catch (e) {}
+// English for a verb form: SHE ATE, I USED TO EAT, THEY WILL BE...
+function verbEn(v, pron, t) {
+  const who = PRON_EN[pron], p = PRON.findIndex(x => x.includes(pron)), be = v.en === 'be';
+  if (t === 'fut') return `${who} WILL ${v.en}`.toUpperCase();
+  if (t === 'imp') return `${who} USED TO ${v.en}`.toUpperCase();
+  if (t === 'pret') return `${who} ${be ? (p === 0 || p === 2 ? 'was' : 'were') : v.past}`.toUpperCase();
+  return `${who} ${be ? ['am', 'are', 'is', 'are', 'are'][p] : p === 2 ? v.en3 : v.en}`.toUpperCase();
+}
+// The difficulty for this question (CLIMB moves up with the level)
+const qDiff = lv => { const ds = esSet.diff === 'climb' ? climbDs(lv) : [DIFFS.indexOf(esSet.diff)]; return ds[ri(0, ds.length - 1)]; };
+// Pick from a list at difficulty d (borrow the nearest difficulties if there are too few), avoiding recent ones
+let qRecent = [];
+function pickFrom(list, d, key) {
+  let pool = list.filter(x => x.d === d);
+  for (const n of NEAR[d].slice(1)) { if (pool.length >= 4) break; pool = pool.concat(list.filter(x => x.d === n)); }
+  if (!pool.length) pool = list;
+  let fresh = pool.filter(x => !qRecent.includes(key(x)));
+  if (!fresh.length) fresh = pool;
+  const it = fresh[ri(0, fresh.length - 1)];
+  qRecent = [key(it), ...qRecent].slice(0, 12);
+  return it;
+}
+const pickPron = p => { const o = PRON[p]; return o[ri(0, o.length - 1)]; };
+// CONJUGATE: the tense and person are named exactly; the wrong answer is the same verb in another person or tense
+function makeCj(lv) {
+  const d = qDiff(lv), ts = CJ_TENSES[d];
+  for (let tries = 0; tries < 30; tries++) {
+    const v = pickFrom(VERBS.filter(x => x.d <= Math.max(d, 0)), d, x => 'cj' + x.es), t = ts[ri(0, ts.length - 1)], p = ri(0, 4), pron = pickPron(p);
+    const ans = v.f[t][p], opts = [];
+    for (let p2 = 0; p2 < 5; p2++) if (v.f[t][p2] !== ans) opts.push(v.f[t][p2]);
+    if (ts.length > 1 && Math.random() < .5) { const o2 = ts.filter(t2 => v.f[t2][p] !== ans).map(t2 => v.f[t2][p]); if (o2.length) opts.length = 0, opts.push(...o2); }
+    if (!opts.length) continue;
+    const wrong = opts[ri(0, opts.length - 1)];
+    return {type: 'cj', word: true, text: `${pron} ___ (${v.es})`, pre: TNAME[t], hint: 'to ' + v.en, ans, wrong,
+      miss: `${pron} ___ (${v.es}) ${TSHORT[t]}`, en: 'to ' + v.en, es: v.es, d: v.d, detail: `${pron}, ${TSHORT[t]}`};
+  }
+  return null;
+}
+// WHICH TENSE?: a verb form with its person; pick its English. The wrong one is the same person in another tense,
+// and never a form that's spelled the same (hablamos is present AND past, so that pair is never asked).
+function makeTs(lv) {
+  const d = qDiff(lv), ts = TS_TENSES[d];
+  for (let tries = 0; tries < 30; tries++) {
+    const v = pickFrom(VERBS.filter(x => x.d <= Math.max(d, 0)), d, x => 'ts' + x.es), t = ts[ri(0, ts.length - 1)], p = ri(0, 4), pron = pickPron(p);
+    const shown = v.f[t][p];
+    // ser/estar: "was" (preterite) vs "used to be" (imperfect) is too subtle in English, so not paired with each other
+    const others = ts.filter(t2 => t2 !== t && v.f[t2][p] !== shown && !(v.en === 'be' && [t, t2].every(x => x === 'pret' || x === 'imp')));
+    if (!others.length) continue;
+    const t2 = others[ri(0, others.length - 1)];
+    return {type: 'ts', word: true, text: `${pron} ${shown}`, pre: ['WHAT DOES IT MEAN?', '¿QUÉ SIGNIFICA?'], hint: `${v.es} = to ${v.en}`,
+      ans: verbEn(v, pron, t), wrong: verbEn(v, pron, t2), en: 'to ' + v.en, es: v.es, d: v.d, detail: `${pron}, ${TSHORT[t]}`,
+      miss: `${pron} ${shown} (${TSHORT[t]})`};
+  }
+  return null;
+}
+// NUMBERS: Spanish words shown, pick the digits. Wrong: a classic mix-up (60/70, 47/74, 500/700) or a near number.
+const N1 = 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' ');
+const N10 = {30: 'treinta', 40: 'cuarenta', 50: 'cincuenta', 60: 'sesenta', 70: 'setenta', 80: 'ochenta', 90: 'noventa'};
+const N100 = {1: 'ciento', 2: 'doscientos', 3: 'trescientos', 4: 'cuatrocientos', 5: 'quinientos', 6: 'seiscientos', 7: 'setecientos', 8: 'ochocientos', 9: 'novecientos'};
+function numEs(n) {
+  if (n >= 1000) { const k = Math.floor(n / 1000), r = n % 1000; return (k === 1 ? 'mil' : N1[k] + ' mil') + (r ? ' ' + numEs(r) : ''); }
+  if (n >= 100) { const h = Math.floor(n / 100), r = n % 100; return n === 100 ? 'cien' : N100[h] + (r ? ' ' + numEs(r) : ''); }
+  if (n < 30) return N1[n];
+  const t = n - n % 10; return N10[t] + (n % 10 ? ' y ' + N1[n % 10] : '');
+}
+function makeNu(lv) {
+  const d = qDiff(lv);
+  const n = d === 0 ? ri(0, 20) : d === 1 ? ri(21, 99) : (Math.random() < .8 ? ri(100, 999) : ri(1000, 2030));
+  if (qRecent.includes('nu' + n)) return makeNu(lv);
+  qRecent = ['nu' + n, ...qRecent].slice(0, 12);
+  const c = [];
+  const tens = Math.floor(n / 10) % 10, units = n % 10;
+  if (n >= 21 && n < 100 && units && units !== tens) c.push(units * 10 + tens);           // 47 / 74
+  if ((tens === 6 || tens === 7) && n >= 60) c.push(n + (tens === 6 ? 10 : -10));       // sesenta / setenta
+  if (n >= 100) { const h = Math.floor(n / 100) % 10; if (h === 5 || h === 7) c.push(n + (h === 5 ? 200 : -200)); c.push(n + (Math.random() < .5 ? 100 : -100)); }
+  if (n >= 20) c.push(n + (Math.random() < .5 ? 10 : -10));
+  c.push(n + (Math.random() < .5 ? 1 : -1), n + (Math.random() < .5 ? 2 : -2));
+  const ok = c.filter(x => x !== n && x >= 0 && x <= 2100);
+  const wrong = ok[ri(0, Math.min(ok.length - 1, 2))];
+  return {type: 'nu', word: true, text: numEs(n), pre: ['WHICH NUMBER?', '¿QUÉ NÚMERO?'], ans: String(n), wrong: String(wrong), long: n >= 100,
+    en: String(n), es: numEs(n), d, miss: numEs(n)};
+}
+// Opposites, ser/estar, el/la, question words, phrases, accents: from questions.csv
+const QPRE = {op: ['OPPOSITE OF:', 'CONTRARIO DE:'], se: ['FILL THE GAP:', 'COMPLETA:'], el: ['EL OR LA?', '¿EL O LA?'],
+  qw: ['FILL THE GAP:', 'COMPLETA:'], ph: ['WHAT DOES IT MEAN?', '¿QUÉ SIGNIFICA?'], ac: ['WHICH SPELLING?', '¿CÓMO SE ESCRIBE?']};
+function makeList(type, lv) {
+  const list = QS.filter(x => x.type === type); if (!list.length) return null;
+  const it = pickFrom(list, qDiff(lv), x => type + x.shown + x.ans);
+  const text = type === 'el' ? '___ ' + it.shown : it.shown;
+  return {type, word: true, text, pre: QPRE[type], hint: it.hint, ans: it.ans, wrong: it.wrong, long: LONG_TYPES.includes(type) || it.shown.length > 16,
+    en: type === 'ph' ? it.ans : it.hint, es: it.shown, d: it.d, miss: text};
+}
+const QMAKE = {cj: makeCj, ts: makeTs, nu: makeNu};
+// One question of the current type (falls back to plain translation if a list is empty)
+function makeTypedQ(type, lv) {
+  let q = null;
+  if (type !== 'tr') q = (QMAKE[type] || (l => makeList(type, l)))(lv);
+  if (!q) { q = makeWordQ(lv); q.type = 'tr'; }
+  return q;
+}
+// Which type comes next: a different one from the last run (if more than one is ticked)
+function nextType(cur) {
+  const on = esSet.types.filter(id => QTYPES.some(t => t.id === id) && (id !== 'tr' || esSet.cats.length));
+  if (!on.length) return 'tr';
+  const others = on.length > 1 ? on.filter(id => id !== cur) : on;
+  return others[ri(0, others.length - 1)];
+}
+function showTypeCard(type) {
+  const t = QT(type), c = $('typeCard');
+  $('tcN').textContent = L('NEXT:', 'AHORA:'); $('tcT').textContent = L(t.en, t.es); $('tcS').textContent = t.ex.replace(/ \(.*\)$/, '');
+  c.style.color = t.col; $('tcT').style.color = t.col;
+  c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
+  $('mathQ').classList.add('dim');
+  beep(520, .06, 'triangle', .07); beep(780, .1, 'triangle', .06);
+}
+
 // ---------- Spanish-mode places ----------
 // The run starts in Mexico; every 10 correct answers you arrive somewhere new (zoomed-out scene + welcome banner)
 const PLACES = [
@@ -1975,8 +2386,9 @@ function makeQ(lv) {
 }
 const mLevel = () => Math.min(8, 1 + Math.floor(mth.correct / 5));
 function mathGate() {
-  const lv = mLevel(), q = pack === 'es' ? makeWordQ(lv) : makeQ(lv), side = Math.random() < .5 ? 0 : 2;
-  mth.T = Math.max(2.6, 5.4 - .35 * (lv - 1)) + (mth.asked === 0 ? 1 : 0);   // seconds to read and choose
+  const lv = mLevel(), q = pack === 'es' ? (mth.runLeft--, makeTypedQ(mth.type, lv)) : makeQ(lv), side = Math.random() < .5 ? 0 : 2;
+  mth.T = Math.max(2.6, 5.4 - .35 * (lv - 1)) + (mth.asked === 0 ? 1 : 0)   // seconds to read and choose
+    + (q.long ? 1.2 : q.type === 'cj' || q.type === 'ts' ? .6 : 0);      // sentences and verb forms take longer to read
   mth.v = (py() + 24) / mth.T;
   const gt = {y: -24, q, side, vals: side === 0 ? [q.ans, null, q.wrong] : [q.wrong, null, q.ans], done: false, broke: -1};
   gt.els = [0, 2].map(L => {                    // answer boards are sharp HTML text on top of the canvas
@@ -1989,9 +2401,14 @@ function mathGate() {
 }
 function qLabel() {
   const q = mth.cur && mth.cur.q; if (!q) return;
+  const box = $('mathQ'), ty = q.word ? QT(q.type || 'tr') : null;
+  $('mty').textContent = ty && esTypesOn().length > 1 ? L(ty.en, ty.es) : ''; $('mty').style.color = ty ? ty.col : '';   // big coloured label for the type
+  box.style.borderColor = ty ? ty.col : ''; box.classList.toggle('long', !!q.long);
   if (q.word) {
-    $('mq').innerHTML = `<span class="pre"></span>`; $('mq').firstChild.textContent = q.dir === 'en' ? L('IN ENGLISH:', 'EN INGLÉS:') : L('IN SPANISH:', 'EN ESPAÑOL:'); $('mq').append(q.text);
+    $('mq').innerHTML = `<span class="pre"></span>`;
+    $('mq').firstChild.textContent = q.pre ? L(...q.pre) : q.dir === 'en' ? L('IN ENGLISH:', 'EN INGLÉS:') : L('IN SPANISH:', 'EN ESPAÑOL:'); $('mq').append(q.text);
     if (q.tag) { const t = document.createElement('span'); t.className = 'rg'; t.textContent = `[${q.tag}]`; $('mq').append(t); }   // word used in one country
+    if (q.hint) { const h = document.createElement('span'); h.className = 'hn'; h.textContent = q.hint; $('mq').append(h); }   // English meaning
   }
   else $('mq').textContent = q.text;
   fitQ();
@@ -2003,12 +2420,14 @@ function fitQ() {
   let fs = parseFloat(getComputedStyle(b).fontSize);
   while (b.scrollWidth > b.clientWidth + 1 && fs > 13) b.style.fontSize = --fs + 'px';
 }
-const ansText = q => q.word ? `${q.text} = ${q.ans}` : q.text.replace('?', q.ans);
+const ansText = q => q.word ? `${q.miss || q.text} = ${q.ans}` : q.text.replace('?', q.ans);
 const mMult = () => Math.min(5, 1 + Math.floor(mth.streak / 3));
 function mathLives() { $('lives').innerHTML = '♥'.repeat(mth.lives) + `<i>${'♥'.repeat(3 - mth.lives)}</i>`; }
 function setupMath() {
   $('boards').innerHTML = ''; esRecent = [];
-  mth = {gates: [], cur: null, lives: 3, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, missed: [], log: [], T: 6, v: 40, next: 0, glide: false, lock: 0, endIn: 0, place: 0, arr: 0, goPlace: 0};
+  mth = {gates: [], cur: null, lives: 3, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, missed: [], log: [], T: 6, v: 40, next: 0, glide: false, lock: 0, endIn: 0, place: 0, arr: 0, goPlace: 0, type: 'tr', runLeft: 99, card: 0};
+  if (pack === 'es') { qRecent = []; mth.type = nextType(null); mth.runLeft = ri(3, 5); }
+  $('typeCard').classList.remove('on'); $('mathQ').classList.remove('dim');
   clearIcons(); endArrive();
   pl = 1; px = tx = LANES[1];
   mathLives(); mathGate();
@@ -2061,7 +2480,14 @@ function updateMath(dt) {
   }
   if (pack === 'es') { spawnIcon(dt); for (const ic of icons) ic.y += v * dt; icons = icons.filter(ic => { if (ic.y < H + 20) return true; ic.el.remove(); return false; }); }
   if (M.next > 0 && !(M.arr > 0) && (M.next -= dt) <= 0) {       // glide back to the middle, then the next question
-    M.glide = true; pl = 1; tx = LANES[1]; M.lock = .12; mathGate();
+    if (pack === 'es' && M.runLeft <= 0) {                        // end of a run of one type: maybe a new type, with a NEXT card
+      const t = nextType(M.type); M.runLeft = ri(3, 5);
+      if (t !== M.type) { M.type = t; M.card = 1.5; showTypeCard(t); }
+    }
+    if (!(M.card > 0)) { M.glide = true; pl = 1; tx = LANES[1]; M.lock = .12; mathGate(); }
+  }
+  if (M.card > 0 && !(M.arr > 0) && (M.card -= dt) <= 0) {       // the NEXT card has been shown: first question of the new type
+    $('mathQ').classList.remove('dim'); M.glide = true; pl = 1; tx = LANES[1]; M.lock = .12; mathGate();
   }
   if (M.endIn > 0 && (M.endIn -= dt) <= 0) mathOver();
   M.gates = M.gates.filter(g2 => { if (g2.y < H + 30) return true; for (const e of g2.els) e && e.remove(); return false; });
@@ -2094,7 +2520,7 @@ function showMissed(list) {
   const tb = $('missedL'); tb.replaceChildren();
   for (const q of list) {
     const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
-    a.className = 'q'; a.textContent = q.text;
+    a.className = 'q'; a.textContent = q.miss || q.text;
     if (q.tag) { const t = document.createElement('span'); t.className = 'rg'; t.textContent = ` [${q.tag}]`; a.append(t); }
     b.className = 'a'; b.textContent = q.ans; tr.append(a, b); tb.append(tr);
   }
@@ -2926,10 +3352,30 @@ function drawEsSetup() {
   if (!esSet.cats.length) warn = 'Tick at least one category.';
   else if (esPool([0, 1, 2]).length < 2) warn = 'Not enough words: tick more categories.';
   else if (di >= 0 && fixedPool(di).borrowed) warn = `Few ${ES_DNAME[esSet.diff][0].toLowerCase()} words here, so some others are mixed in.`;
+  if (!esSet.types.length) warn = 'Tick at least one question type.';
+  else if (!esSet.types.includes('tr')) warn = '';           // categories only matter for TRANSLATE
   if (warn) { const i = document.createElement('i'); i.textContent = warn; info.append(i); }
+  const on = esSet.types.length, trOff = !esSet.types.includes('tr');
+  $('esTypesB').textContent = 'QUESTION TYPES: ' + (on === QTYPES.length ? 'ALL' : on ? QTYPES.filter(t => esSet.types.includes(t.id)).map(t => t.en.replace('?', '')).join(', ') : 'NONE') + ' ›';
+  $('esWordsL').textContent = trOff ? 'WORDS (only for TRANSLATE, which is off)' : 'WORDS (for TRANSLATE)';
+  $('esWordsL').classList.toggle('off', trOff); $('esCats').classList.toggle('off', trOff);
+  drawTypes();
 }
+// Question types pop-up (from the SPANISH setup screen)
+function drawTypes() {
+  const all = QTYPES.every(t => esSet.types.includes(t.id));
+  const box = on => { const x = document.createElement('span'); x.className = 'bx' + (on ? ' x' : ''); return x; };
+  const sa = document.createElement('button'); sa.className = 'all'; sa.dataset.t = 'all'; sa.append(box(all), 'SELECT ALL');
+  $('esTypeL').replaceChildren(sa, ...QTYPES.map(t => {
+    const b = document.createElement('button'), on = esSet.types.includes(t.id), x = box(on), sp = document.createElement('span'), sm = document.createElement('small');
+    b.dataset.t = t.id; b.className = on ? '' : 'off'; x.style.color = t.col; sp.textContent = t.en; sp.style.color = t.col; sm.textContent = t.ex; sp.append(sm);
+    b.append(x, sp); return b;
+  }));
+}
+const esTypesOn = () => esSet.types.filter(id => id !== 'tr' || esSet.cats.length);
 function esStart() {
-  if (!esSet.cats.length || esPool([0, 1, 2]).length < 2) { drawEsSetup(); wrongNote(); return; }
+  const trOnly = esSet.types.length === 1 && esSet.types[0] === 'tr';
+  if (!esSet.types.length || (trOnly && (!esSet.cats.length || esPool([0, 1, 2]).length < 2))) { drawEsSetup(); wrongNote(); return; }
   startMode('math', 'es');
 }
 $('esDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; esSet.diff = b.dataset.d; saveEsSet(); drawEsSetup(); beep(660, .05, 'triangle', .06); });
@@ -2941,6 +3387,16 @@ $('esCats').addEventListener('click', e => {
   saveEsSet(); drawEsSetup(); beep(520, .04, 'square', .04);
 });
 $('esGo').addEventListener('click', () => { audio(); esStart(); });
+$('esTypesB').addEventListener('click', () => { drawTypes(); $('esTypes').hidden = false; beep(660, .05, 'triangle', .06); });
+$('esTypesOk').addEventListener('click', () => { $('esTypes').hidden = true; drawEsSetup(); });
+$('esTypes').addEventListener('click', e => { if (e.target.id === 'esTypes') { $('esTypes').hidden = true; drawEsSetup(); } });   // tap outside the box to close
+$('esTypeL').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.dataset.t;
+  if (id === 'all') esSet.types = QTYPES.every(t => esSet.types.includes(t.id)) ? [] : QTYPES.map(t => t.id);
+  else esSet.types = esSet.types.includes(id) ? esSet.types.filter(x => x !== id) : QTYPES.map(t => t.id).filter(x => x === id || esSet.types.includes(x));
+  saveEsSet(); drawTypes(); beep(520, .04, 'square', .04);
+});
 
 for (const b of document.querySelectorAll('.mnu')) b.addEventListener('click', toMenu);
 $('pause').addEventListener('click', togglePause);
