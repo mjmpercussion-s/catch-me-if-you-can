@@ -142,7 +142,7 @@ Other one-off autopilot scripts used during development were **not saved**: song
 | `HANDOFF.md` | This file. |
 | `words.csv` | **The Spanish word list** (english, spanish, category, difficulty, region). Editable on GitHub. The game loads it at start; bad rows are skipped. |
 | `verbs.csv` | **Verb forms** for CONJUGATE and WHICH TENSE? (Batch 8): spanish, english, english_he, english_past, difficulty, then 20 forms (present, preterite, imperfect, future × yo, tú, él, nosotros, ellos). |
-| `questions.csv` | **Other question types** (Batch 8): type (opposite, serestar, ella, qword, phrase, accent), shown, answer, wrong, hint (English), difficulty. Use ___ for the gap. |
+| `questions.csv` | **Other question types** (Batch 8): type (opposite, serestar, ella, qword, phrase, accent), shown, answer, wrong, hint (English), difficulty, why (optional one-line explanation for the Explain pop-up). Use ___ for the gap. |
 | `tools/syncwords.py` | Copies `words.csv`, `verbs.csv` and `questions.csv` into the backup lists inside `index.html` (`WORDS_BACKUP`, `VERBS_BACKUP`, `QS_BACKUP`). Run after editing any of them. |
 | `tools/loadcheck.js` | Load-error check (Playwright). |
 | `tools/sim/make.py`, `tools/sim/run.js` | Traffic fairness simulation. |
@@ -170,6 +170,7 @@ Search for these names (Ctrl+F) to find each part. The script is wrapped in one 
 - `#mathQ`: question box (`#mty` = coloured question-type label, Batch 8).
 - `#typeCard`: the "NEXT: <type>" card. `#esTypes`: question-types pop-up on the SPANISH setup screen.
 - **Question types code** (`// ---------- Question types (Batch 8)`): `QTYPES` (names, colours, examples), `loadVerbs`, `loadQs`, `makeCj`, `makeTs`, `makeNu`/`numEs`, `makeList`, `makeTypedQ`, `nextType`, `showTypeCard`. `mth.type` / `mth.runLeft` drive the runs; the card is `mth.card` in `updateMath`.
+- **Explain button** (`// ---------- Explain button`): `LESSONS`, `lessonOf(q)`, `showLesson(q)`; pop-up `#lesson`, buttons `.exb` in the missed list (`showMissed`).
 - `#pop`: centre pop-up text.
 - `#edgeCount`: "1/3".
 - `#offTip`: the tips.

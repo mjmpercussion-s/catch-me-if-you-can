@@ -23,6 +23,7 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - **When Batch 3 is done:** ask about "missed words come up more often" (item 9b).
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
 - **Word proofreading:** Batch 6 added the words (361 total). Ask the owner to have someone who speaks Spanish skim `words.csv`. **Also `verbs.csv` and `questions.csv` (Batch 8)**, especially the irregular verbs, the ser/estar sentences and the accent sentences.
+- **Proofreading also covers the lessons** (`LESSONS` in `index.html`) and the `why` column in `questions.csv`.
 - **Batch 8a + 8b test:** owner to play the test link on their phone, look at the new screens (no mockups were shown), then say "merge" to make it live.
 
 ## Status
@@ -79,6 +80,12 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
   - Roadside road signs with each country's real wording: **ALTO** + **TOPE** (speed bump) in Mexico, **PARE** in Peru and Puerto Rico, **STOP** in Spain, plus a yellow **CURVA** sign everywhere.
   - **Papel picado** (row of coloured cut-paper flags) along the top of the question box, Spanish mode only, all stops (it's Mexican; owner may want it only in Mexico).
   - Tested: syntax, load check, traffic sim (0 crashes), question check (0 problems), screenshots of both new arrival scenes, roadside signs and the trim.
+- **Item 12 "Explain" button: BUILT on the test branch `batch8` (2026-12-20, A01-07), NOT live yet.** Owner said go (driving); Claude's best guess, to review with Batch 8.
+  - Game-over MISSED WORDS list: a round "?" button on each missed question that has a lesson, plus "Tap ? to learn why." Tapping opens a lesson pop-up (GOT IT or tap outside to close); it never starts a retry.
+  - 14 lessons: the 4 tenses (endings table + THAT verb's 5 forms, irregular forms in orange with "IRREGULAR, so learn these forms"), ser/estar, el/la, numbers, question words, accents, and for TRANSLATE: days, months, colours, family, verbs. Region-tagged words also get a line explaining the tag.
+  - New optional `why` column in `questions.csv`: 67 one-line explanations for that exact question (all ser/estar and accent rows, the tricky el/la nouns, the hard question words), shown at the top of the lesson in gold.
+  - No lesson yet for OPPOSITES, PHRASES or ordinary TRANSLATE words (no "?" button there). Lessons are in English only.
+  - Tested: syntax, load check, traffic sim (0 crashes), question check, a forced game over with 7 missed types (6 "?" buttons, each opens, retry not triggered).
 
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.

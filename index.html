@@ -159,6 +159,23 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #mathQ .rg{display:block;font-size:11px;color:var(--gold);margin-top:4px;letter-spacing:1px}
 #missed{width:min(100%,340px);background:#1b1420e6;border:2px solid #ff7a6a;padding:8px 12px;text-align:left;font:800 15px/1.25 var(--clear);text-shadow:none}
 #missed[hidden]{display:none}
+#missed td.x{width:30px;text-align:right;padding-left:6px}
+#missed .exb{width:26px;height:26px;min-width:0;padding:0;border-radius:50%;border:2px solid #7fd0ff;color:#7fd0ff;background:none;box-shadow:none;font:800 15px/1 var(--clear);pointer-events:auto}
+#missedTip{margin:6px 0 0;font:600 11px var(--clear);color:#d8c8b8;text-align:center}
+#lesson{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:auto}
+#lesson[hidden]{display:none}
+#lesson .qbox{background:#1b1420;border:3px solid #7fd0ff;box-shadow:4px 4px 0 #000;padding:14px 14px 12px;width:min(90%,380px);max-height:88%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:10px;text-shadow:none}
+#lessonB{width:100%;text-align:left;font:600 14px/1.35 var(--clear);color:#fff8ec}
+#lessonB h3{margin:0 0 8px;font:800 17px var(--clear);text-align:center}
+#lessonB p{margin:0 0 7px}
+#lessonB p.why{color:var(--gold);font-weight:800}
+#lessonB p.note{color:#d8c8b8;font-size:13px;margin-top:8px}
+#lessonB table{width:100%;border-collapse:collapse;margin:2px 0 6px;font-size:13px}
+#lessonB td{padding:4px 4px;border-top:1px solid #fff8ec22;vertical-align:top}
+#lessonB td:first-child{color:#7fd0ff;font-weight:800;white-space:nowrap;padding-right:10px}
+#lessonB .vt td:last-child{font-weight:800}
+#lessonB td.irr{color:#ff9a7a}
+#lessonOk{width:auto;height:auto;padding:10px 26px;background:#7fd0ff;color:#1b1420;border-color:#fff8ec;font:800 14px var(--clear)}
 #missed h3{margin:0 0 6px;font:400 10px 'Press Start 2P',monospace;color:#ff7a6a;text-align:center}
 #missed table{width:100%;border-collapse:collapse}
 #missed td{padding:4px 2px;border-top:1px solid #fff8ec22}
@@ -412,7 +429,8 @@ DRIVE OFF TO KEEP FREESTYLING</p>
     <p id="newBest" class="blink" hidden>NEW BEST!</p>
     <p class="dim"><span id="lBest">BEST</span> <span id="best2">0</span></p>
     <p class="dim" id="stats"></p>
-    <div id="missed" hidden><h3 id="missedT">MISSED WORDS</h3><table><tbody id="missedL"></tbody></table></div>
+    <div id="missed" hidden><h3 id="missedT">MISSED WORDS</h3><table><tbody id="missedL"></tbody></table><p id="missedTip">Tap ? to learn why.</p></div>
+    <div id="lesson" hidden><div class="qbox"><div id="lessonB"></div><button id="lessonOk">GOT IT</button></div></div>
     <div class="irow"><button class="savebox" id="noSave"><span class="bx"></span><span class="t">Don't save this run</span></button><button class="ibtn" id="iSave" aria-label="What does saving do?" hidden>i</button><p class="iinfo" id="iSaveT" hidden></p></div>
     <p class="blink" id="retry">TAP TO RETRY</p>
     <div class="menu"><button class="alt mnu" id="overMenu">MENU</button></div>
@@ -1841,167 +1859,167 @@ salir,leave,leaves,left,Hard,salgo,sales,sale,salimos,salen,salí,saliste,salió
 empezar,start,starts,started,Hard,empiezo,empiezas,empieza,empezamos,empiezan,empecé,empezaste,empezó,empezamos,empezaron,empezaba,empezabas,empezaba,empezábamos,empezaban,empezaré,empezarás,empezará,empezaremos,empezarán
 recibir,receive,receives,received,Hard,recibo,recibes,recibe,recibimos,reciben,recibí,recibiste,recibió,recibimos,recibieron,recibía,recibías,recibía,recibíamos,recibían,recibiré,recibirás,recibirá,recibiremos,recibirán
 `;
-const QS_BACKUP = `type,shown,answer,wrong,hint,difficulty
-opposite,grande,pequeño,alto,big,Easy
-opposite,alto,bajo,largo,tall,Easy
-opposite,caliente,frío,seco,hot,Easy
-opposite,día,noche,tarde,day,Easy
-opposite,bueno,malo,feo,good,Easy
-opposite,blanco,negro,rojo,white,Easy
-opposite,nuevo,viejo,sucio,new,Easy
-opposite,feliz,triste,cansado,happy,Easy
-opposite,rápido,lento,corto,fast,Medium
-opposite,limpio,sucio,nuevo,clean,Medium
-opposite,fácil,difícil,barato,easy,Medium
-opposite,caro,barato,fácil,expensive,Medium
-opposite,abrir,cerrar,salir,to open,Medium
-opposite,entrar,salir,abrir,to go in,Medium
-opposite,arriba,abajo,afuera,up,Medium
-opposite,cerca,lejos,abajo,near,Medium
-opposite,largo,corto,lento,long,Medium
-opposite,comprar,vender,pagar,to buy,Medium
-opposite,siempre,nunca,ahora,always,Medium
-opposite,lleno,vacío,abierto,full,Hard
-opposite,dentro,fuera,abajo,inside,Hard
-opposite,temprano,tarde,ahora,early,Hard
-opposite,rico,pobre,viejo,rich,Hard
-opposite,joven,viejo,nuevo,young,Hard
-opposite,mejor,peor,menos,better,Hard
-opposite,subir,bajar,llegar,to go up,Hard
-opposite,encender,apagar,abrir,to turn on,Hard
-opposite,ganar,perder,jugar,to win,Hard
-opposite,recordar,olvidar,pensar,to remember,Hard
-opposite,preguntar,responder,decir,to ask,Hard
-serestar,Yo ___ de México.,soy,estoy,I am from Mexico.,Easy
-serestar,Yo ___ cansado.,estoy,soy,I am tired.,Easy
-serestar,Ella ___ doctora.,es,está,She is a doctor.,Easy
-serestar,Nosotros ___ en la playa.,estamos,somos,We are at the beach.,Easy
-serestar,Mi madre ___ en la cocina.,está,es,My mother is in the kitchen.,Easy
-serestar,Nosotros ___ estudiantes.,somos,estamos,We are students.,Easy
-serestar,¿Qué hora ___?,es,está,What time is it?,Easy
-serestar,Tú ___ mi mejor amigo.,eres,estás,You are my best friend.,Easy
-serestar,¿Cómo ___ tú?,estás,eres,How are you?,Medium
-serestar,Hoy ___ lunes.,es,está,Today is Monday.,Medium
-serestar,El café ___ frío.,está,es,The coffee is cold.,Medium
-serestar,¿Dónde ___ el baño?,está,es,Where is the bathroom?,Medium
-serestar,La puerta ___ abierta.,está,es,The door is open.,Medium
-serestar,La mesa ___ de madera.,es,está,The table is made of wood.,Medium
-serestar,Mis amigos ___ en el parque.,están,son,My friends are at the park.,Medium
-serestar,___ las tres de la tarde.,Son,Están,It is three in the afternoon.,Medium
-serestar,El niño ___ enfermo hoy.,está,es,The boy is sick today.,Medium
-serestar,Madrid ___ en España.,está,es,Madrid is in Spain.,Hard
-serestar,La fiesta ___ en mi casa.,es,está,The party is at my house.,Hard
-serestar,El concierto ___ a las ocho.,es,está,The concert is at eight.,Hard
-serestar,Yo ___ aburrido en clase.,estoy,soy,I am bored in class.,Hard
-serestar,La película ___ aburrida.,es,está,The movie is boring.,Hard
-serestar,Ellos ___ listos para salir.,están,son,They are ready to go.,Hard
-serestar,Ella ___ muy lista.,es,está,She is very clever.,Hard
-serestar,Ellos ___ muy felices hoy.,están,son,They are very happy today.,Hard
-ella,mesa,la,el,table,Easy
-ella,libro,el,la,book,Easy
-ella,casa,la,el,house,Easy
-ella,perro,el,la,dog,Easy
-ella,puerta,la,el,door,Easy
-ella,ventana,la,el,window,Easy
-ella,silla,la,el,chair,Easy
-ella,carro,el,la,car,Easy
-ella,gato,el,la,cat,Easy
-ella,cama,la,el,bed,Easy
-ella,leche,la,el,milk,Medium
-ella,café,el,la,coffee,Medium
-ella,sol,el,la,sun,Medium
-ella,luna,la,el,moon,Medium
-ella,noche,la,el,night,Medium
-ella,lápiz,el,la,pencil,Medium
-ella,flor,la,el,flower,Medium
-ella,árbol,el,la,tree,Medium
-ella,calle,la,el,street,Medium
-ella,pan,el,la,bread,Medium
-ella,ciudad,la,el,city,Medium
-ella,nube,la,el,cloud,Medium
-ella,color,el,la,colour,Medium
-ella,llave,la,el,key,Medium
-ella,día,el,la,day,Hard
-ella,mapa,el,la,map,Hard
-ella,problema,el,la,problem,Hard
-ella,mano,la,el,hand,Hard
-ella,foto,la,el,photo,Hard
-ella,idioma,el,la,language,Hard
-ella,planeta,el,la,planet,Hard
-ella,moto,la,el,motorcycle,Hard
-ella,clima,el,la,weather,Hard
-ella,sofá,el,la,sofa,Hard
-ella,canción,la,el,song,Hard
-ella,carne,la,el,meat,Hard
-ella,programa,el,la,programme,Hard
-qword,¿___ te llamas?,Cómo,Dónde,What is your name?,Easy
-qword,¿___ vives?,Dónde,Cuándo,Where do you live?,Easy
-qword,¿___ estás?,Cómo,Cuándo,How are you?,Easy
-qword,¿___ es ella?,Quién,Qué,Who is she?,Easy
-qword,¿___ quieres comer?,Qué,Quién,What do you want to eat?,Easy
-qword,¿___ es tu cumpleaños?,Cuándo,Dónde,When is your birthday?,Medium
-qword,¿___ años tienes?,Cuántos,Cuándo,How old are you?,Medium
-qword,¿___ cuesta?,Cuánto,Cómo,How much does it cost?,Medium
-qword,¿De ___ eres?,dónde,cuándo,Where are you from?,Medium
-qword,¿___ estás triste?,Por qué,Cuándo,Why are you sad?,Medium
-qword,¿Con ___ vas?,quién,qué,Who are you going with?,Medium
-qword,¿___ es el baño?,Dónde,Cuándo,Where is the bathroom?,Medium
-qword,¿___ hora es?,Qué,Cuál,What time is it?,Hard
-qword,¿___ es tu color favorito?,Cuál,Qué,What is your favourite colour?,Hard
-qword,¿___ hermanos tienes?,Cuántos,Cuántas,How many brothers and sisters do you have?,Hard
-qword,¿___ personas hay?,Cuántas,Cuántos,How many people are there?,Hard
-qword,¿___ te llamas?,Cómo,Qué,What is your name?,Hard
-phrase,¿Cómo estás?,How are you?,Where are you?,,Easy
-phrase,Mucho gusto.,Nice to meet you.,Thank you very much.,,Easy
-phrase,¿Cómo te llamas?,What is your name?,How old are you?,,Easy
-phrase,De nada.,You're welcome.,Thank you.,,Easy
-phrase,No entiendo.,I don't understand.,I don't know.,,Easy
-phrase,No sé.,I don't know.,I don't understand.,,Easy
-phrase,Hasta luego.,See you later.,See you tomorrow.,,Easy
-phrase,Hasta mañana.,See you tomorrow.,See you later.,,Easy
-phrase,Tengo hambre.,I'm hungry.,I'm thirsty.,,Easy
-phrase,Tengo sed.,I'm thirsty.,I'm hungry.,,Easy
-phrase,¿Dónde está el baño?,Where is the bathroom?,Where is the kitchen?,,Medium
-phrase,¿Cuánto cuesta?,How much does it cost?,What time is it?,,Medium
-phrase,¿Qué hora es?,What time is it?,What day is it?,,Medium
-phrase,Lo siento.,I'm sorry.,I'm tired.,,Medium
-phrase,Tengo frío.,I'm cold.,I'm hot.,,Medium
-phrase,Me gusta.,I like it.,I want it.,,Medium
-phrase,Bienvenidos.,Welcome.,Goodbye.,,Medium
-phrase,Por supuesto.,Of course.,Maybe.,,Medium
-phrase,¿Habla inglés?,Do you speak English?,Are you English?,,Medium
-phrase,Estoy perdido.,I'm lost.,I'm tired.,,Medium
-phrase,Buen provecho.,Enjoy your meal.,Good morning.,,Hard
-phrase,"Más despacio, por favor.","Slower, please.","Faster, please.",,Hard
-phrase,¿Me puede ayudar?,Can you help me?,Can I help you?,,Hard
-phrase,Con permiso.,Excuse me.,With pleasure.,,Hard
-phrase,"La cuenta, por favor.","The check, please.","The menu, please.",,Hard
-phrase,Que tengas un buen día.,Have a good day.,Have a good night.,,Hard
-phrase,¡Qué bonito!,How beautiful!,What a shame!,,Hard
-accent,Mi ___ trabaja mucho.,papá,papa,My dad works a lot.,Easy
-accent,"___, quiero ir.",Sí,Si,"Yes, I want to go.",Easy
-accent,___ casa es bonita.,Tu,Tú,Your house is pretty.,Easy
-accent,___ es mi hermano.,Él,El,He is my brother.,Easy
-accent,___ perro es grande.,El,Él,The dog is big.,Easy
-accent,___ casa es azul.,Mi,Mí,My house is blue.,Easy
-accent,¿___ estás?,Cómo,Como,How are you?,Easy
-accent,Me gusta comer ___ fritas.,papas,papás,I like eating French fries.,Medium
-accent,"___ llueve, no salgo.",Si,Sí,"If it rains, I won't go out.",Medium
-accent,¿___ quieres agua?,Tú,Tu,Do YOU want water?,Medium
-accent,Este regalo es para ___.,mí,mi,This gift is for me.,Medium
-accent,Quiero un ___ caliente.,té,te,I want a hot tea.,Medium
-accent,___ quiero mucho.,Te,Té,I love you very much.,Medium
-accent,¿___ hora es?,Qué,Que,What time is it?,Medium
-accent,¿___ vives?,Dónde,Donde,Where do you live?,Medium
-accent,Ella ___ en casa.,está,esta,She is at home.,Medium
-accent,Me gusta ___ camisa.,esta,está,I like this shirt.,Medium
-accent,No ___ nada.,sé,se,I don't know anything.,Hard
-accent,Ella ___ llama Ana.,se,sé,Her name is Ana.,Hard
-accent,Quiero ___ agua.,más,mas,I want more water.,Hard
-accent,Creo ___ sí.,que,qué,I think so.,Hard
-accent,___ pan todos los días.,Como,Cómo,I eat bread every day.,Hard
-accent,Ayer ella ___ con Juan.,habló,hablo,Yesterday she spoke with Juan.,Hard
-accent,Yo ___ español.,hablo,habló,I speak Spanish.,Hard
+const QS_BACKUP = `type,shown,answer,wrong,hint,difficulty,why
+opposite,grande,pequeño,alto,big,Easy,
+opposite,alto,bajo,largo,tall,Easy,
+opposite,caliente,frío,seco,hot,Easy,
+opposite,día,noche,tarde,day,Easy,
+opposite,bueno,malo,feo,good,Easy,
+opposite,blanco,negro,rojo,white,Easy,
+opposite,nuevo,viejo,sucio,new,Easy,
+opposite,feliz,triste,cansado,happy,Easy,
+opposite,rápido,lento,corto,fast,Medium,
+opposite,limpio,sucio,nuevo,clean,Medium,
+opposite,fácil,difícil,barato,easy,Medium,
+opposite,caro,barato,fácil,expensive,Medium,
+opposite,abrir,cerrar,salir,to open,Medium,
+opposite,entrar,salir,abrir,to go in,Medium,
+opposite,arriba,abajo,afuera,up,Medium,
+opposite,cerca,lejos,abajo,near,Medium,
+opposite,largo,corto,lento,long,Medium,
+opposite,comprar,vender,pagar,to buy,Medium,
+opposite,siempre,nunca,ahora,always,Medium,
+opposite,lleno,vacío,abierto,full,Hard,
+opposite,dentro,fuera,abajo,inside,Hard,
+opposite,temprano,tarde,ahora,early,Hard,
+opposite,rico,pobre,viejo,rich,Hard,
+opposite,joven,viejo,nuevo,young,Hard,
+opposite,mejor,peor,menos,better,Hard,
+opposite,subir,bajar,llegar,to go up,Hard,
+opposite,encender,apagar,abrir,to turn on,Hard,
+opposite,ganar,perder,jugar,to win,Hard,
+opposite,recordar,olvidar,pensar,to remember,Hard,
+opposite,preguntar,responder,decir,to ask,Hard,
+serestar,Yo ___ de México.,soy,estoy,I am from Mexico.,Easy,Where someone is from: ser.
+serestar,Yo ___ cansado.,estoy,soy,I am tired.,Easy,A feeling or state right now: estar.
+serestar,Ella ___ doctora.,es,está,She is a doctor.,Easy,A job: ser.
+serestar,Nosotros ___ en la playa.,estamos,somos,We are at the beach.,Easy,Where someone is: estar.
+serestar,Mi madre ___ en la cocina.,está,es,My mother is in the kitchen.,Easy,Where someone is: estar.
+serestar,Nosotros ___ estudiantes.,somos,estamos,We are students.,Easy,What someone is (a role): ser.
+serestar,¿Qué hora ___?,es,está,What time is it?,Easy,Telling the time: ser.
+serestar,Tú ___ mi mejor amigo.,eres,estás,You are my best friend.,Easy,Who someone is to you: ser.
+serestar,¿Cómo ___ tú?,estás,eres,How are you?,Medium,How someone is feeling: estar. (¿Cómo eres? = What are you like?)
+serestar,Hoy ___ lunes.,es,está,Today is Monday.,Medium,Days and dates: ser.
+serestar,El café ___ frío.,está,es,The coffee is cold.,Medium,How something is right now: estar.
+serestar,¿Dónde ___ el baño?,está,es,Where is the bathroom?,Medium,Where a thing is: estar.
+serestar,La puerta ___ abierta.,está,es,The door is open.,Medium,"A state that can change (open, closed): estar."
+serestar,La mesa ___ de madera.,es,está,The table is made of wood.,Medium,What something is made of: ser.
+serestar,Mis amigos ___ en el parque.,están,son,My friends are at the park.,Medium,Where people are: estar.
+serestar,___ las tres de la tarde.,Son,Están,It is three in the afternoon.,Medium,Telling the time: ser (son for two o'clock and up).
+serestar,El niño ___ enfermo hoy.,está,es,The boy is sick today.,Medium,Being sick today is a passing state: estar.
+serestar,Madrid ___ en España.,está,es,Madrid is in Spain.,Hard,"Where a place is: estar, even though it never moves."
+serestar,La fiesta ___ en mi casa.,es,está,The party is at my house.,Hard,Where an EVENT takes place: ser (not estar).
+serestar,El concierto ___ a las ocho.,es,está,The concert is at eight.,Hard,When an event takes place: ser.
+serestar,Yo ___ aburrido en clase.,estoy,soy,I am bored in class.,Hard,estoy aburrido = I am bored. soy aburrido = I am boring!
+serestar,La película ___ aburrida.,es,está,The movie is boring.,Hard,Describing what the movie is like: ser (es aburrida = it is boring).
+serestar,Ellos ___ listos para salir.,están,son,They are ready to go.,Hard,estar listo = ready. ser listo = clever.
+serestar,Ella ___ muy lista.,es,está,She is very clever.,Hard,ser lista = clever. estar lista = ready.
+serestar,Ellos ___ muy felices hoy.,están,son,They are very happy today.,Hard,How they feel today: estar.
+ella,mesa,la,el,table,Easy,
+ella,libro,el,la,book,Easy,
+ella,casa,la,el,house,Easy,
+ella,perro,el,la,dog,Easy,
+ella,puerta,la,el,door,Easy,
+ella,ventana,la,el,window,Easy,
+ella,silla,la,el,chair,Easy,
+ella,carro,el,la,car,Easy,
+ella,gato,el,la,cat,Easy,
+ella,cama,la,el,bed,Easy,
+ella,leche,la,el,milk,Medium,
+ella,café,el,la,coffee,Medium,
+ella,sol,el,la,sun,Medium,
+ella,luna,la,el,moon,Medium,
+ella,noche,la,el,night,Medium,
+ella,lápiz,el,la,pencil,Medium,
+ella,flor,la,el,flower,Medium,
+ella,árbol,el,la,tree,Medium,
+ella,calle,la,el,street,Medium,
+ella,pan,el,la,bread,Medium,
+ella,ciudad,la,el,city,Medium,Words ending in -dad are feminine.
+ella,nube,la,el,cloud,Medium,
+ella,color,el,la,colour,Medium,
+ella,llave,la,el,key,Medium,
+ella,día,el,la,day,Hard,Ends in -a but is masculine: el día.
+ella,mapa,el,la,map,Hard,Ends in -a but is masculine: el mapa.
+ella,problema,el,la,problem,Hard,Many words ending in -ma are masculine: el problema.
+ella,mano,la,el,hand,Hard,Ends in -o but is feminine: la mano.
+ella,foto,la,el,photo,Hard,"Short for la fotografía, so it stays feminine."
+ella,idioma,el,la,language,Hard,Many words ending in -ma are masculine: el idioma.
+ella,planeta,el,la,planet,Hard,Ends in -a but is masculine: el planeta.
+ella,moto,la,el,motorcycle,Hard,"Short for la motocicleta, so it stays feminine."
+ella,clima,el,la,weather,Hard,Many words ending in -ma are masculine: el clima.
+ella,sofá,el,la,sofa,Hard,Ends in -á but is masculine: el sofá.
+ella,canción,la,el,song,Hard,Words ending in -ción are feminine.
+ella,carne,la,el,meat,Hard,
+ella,programa,el,la,programme,Hard,Many words ending in -ma are masculine: el programa.
+qword,¿___ te llamas?,Cómo,Dónde,What is your name?,Easy,"Spanish says ""How do you call yourself?"": ¿Cómo te llamas?"
+qword,¿___ vives?,Dónde,Cuándo,Where do you live?,Easy,
+qword,¿___ estás?,Cómo,Cuándo,How are you?,Easy,
+qword,¿___ es ella?,Quién,Qué,Who is she?,Easy,
+qword,¿___ quieres comer?,Qué,Quién,What do you want to eat?,Easy,
+qword,¿___ es tu cumpleaños?,Cuándo,Dónde,When is your birthday?,Medium,
+qword,¿___ años tienes?,Cuántos,Cuándo,How old are you?,Medium,
+qword,¿___ cuesta?,Cuánto,Cómo,How much does it cost?,Medium,
+qword,¿De ___ eres?,dónde,cuándo,Where are you from?,Medium,
+qword,¿___ estás triste?,Por qué,Cuándo,Why are you sad?,Medium,
+qword,¿Con ___ vas?,quién,qué,Who are you going with?,Medium,
+qword,¿___ es el baño?,Dónde,Cuándo,Where is the bathroom?,Medium,
+qword,¿___ hora es?,Qué,Cuál,What time is it?,Hard,"""What time"" is always ¿Qué hora...?"
+qword,¿___ es tu color favorito?,Cuál,Qué,What is your favourite colour?,Hard,"Before es, ""what"" picking one from many is cuál: ¿Cuál es...?"
+qword,¿___ hermanos tienes?,Cuántos,Cuántas,How many brothers and sisters do you have?,Hard,"hermanos is masculine, so cuántos."
+qword,¿___ personas hay?,Cuántas,Cuántos,How many people are there?,Hard,"personas is feminine, so cuántas."
+qword,¿___ te llamas?,Cómo,Qué,What is your name?,Hard,"Spanish says ""How do you call yourself?"": ¿Cómo te llamas?"
+phrase,¿Cómo estás?,How are you?,Where are you?,,Easy,
+phrase,Mucho gusto.,Nice to meet you.,Thank you very much.,,Easy,
+phrase,¿Cómo te llamas?,What is your name?,How old are you?,,Easy,
+phrase,De nada.,You're welcome.,Thank you.,,Easy,
+phrase,No entiendo.,I don't understand.,I don't know.,,Easy,
+phrase,No sé.,I don't know.,I don't understand.,,Easy,
+phrase,Hasta luego.,See you later.,See you tomorrow.,,Easy,
+phrase,Hasta mañana.,See you tomorrow.,See you later.,,Easy,
+phrase,Tengo hambre.,I'm hungry.,I'm thirsty.,,Easy,
+phrase,Tengo sed.,I'm thirsty.,I'm hungry.,,Easy,
+phrase,¿Dónde está el baño?,Where is the bathroom?,Where is the kitchen?,,Medium,
+phrase,¿Cuánto cuesta?,How much does it cost?,What time is it?,,Medium,
+phrase,¿Qué hora es?,What time is it?,What day is it?,,Medium,
+phrase,Lo siento.,I'm sorry.,I'm tired.,,Medium,
+phrase,Tengo frío.,I'm cold.,I'm hot.,,Medium,
+phrase,Me gusta.,I like it.,I want it.,,Medium,
+phrase,Bienvenidos.,Welcome.,Goodbye.,,Medium,
+phrase,Por supuesto.,Of course.,Maybe.,,Medium,
+phrase,¿Habla inglés?,Do you speak English?,Are you English?,,Medium,
+phrase,Estoy perdido.,I'm lost.,I'm tired.,,Medium,
+phrase,Buen provecho.,Enjoy your meal.,Good morning.,,Hard,
+phrase,"Más despacio, por favor.","Slower, please.","Faster, please.",,Hard,
+phrase,¿Me puede ayudar?,Can you help me?,Can I help you?,,Hard,
+phrase,Con permiso.,Excuse me.,With pleasure.,,Hard,
+phrase,"La cuenta, por favor.","The check, please.","The menu, please.",,Hard,
+phrase,Que tengas un buen día.,Have a good day.,Have a good night.,,Hard,
+phrase,¡Qué bonito!,How beautiful!,What a shame!,,Hard,
+accent,Mi ___ trabaja mucho.,papá,papa,My dad works a lot.,Easy,papá = dad. papa = potato.
+accent,"___, quiero ir.",Sí,Si,"Yes, I want to go.",Easy,sí = yes. si = if.
+accent,___ casa es bonita.,Tu,Tú,Your house is pretty.,Easy,tu = your. tú = you.
+accent,___ es mi hermano.,Él,El,He is my brother.,Easy,él = he. el = the.
+accent,___ perro es grande.,El,Él,The dog is big.,Easy,el = the. él = he.
+accent,___ casa es azul.,Mi,Mí,My house is blue.,Easy,mi = my. mí = me (after a word like para).
+accent,¿___ estás?,Cómo,Como,How are you?,Easy,Question words take an accent: cómo.
+accent,Me gusta comer ___ fritas.,papas,papás,I like eating French fries.,Medium,papas = potatoes. papás = dads (or parents).
+accent,"___ llueve, no salgo.",Si,Sí,"If it rains, I won't go out.",Medium,si = if. sí = yes.
+accent,¿___ quieres agua?,Tú,Tu,Do YOU want water?,Medium,tú = you. tu = your.
+accent,Este regalo es para ___.,mí,mi,This gift is for me.,Medium,mí = me. mi = my.
+accent,Quiero un ___ caliente.,té,te,I want a hot tea.,Medium,té = tea. te = you (as in te quiero).
+accent,___ quiero mucho.,Te,Té,I love you very much.,Medium,te = you (I love you). té = tea.
+accent,¿___ hora es?,Qué,Que,What time is it?,Medium,Question words take an accent: qué.
+accent,¿___ vives?,Dónde,Donde,Where do you live?,Medium,Question words take an accent: dónde.
+accent,Ella ___ en casa.,está,esta,She is at home.,Medium,está = is (from estar). esta = this.
+accent,Me gusta ___ camisa.,esta,está,I like this shirt.,Medium,esta = this. está = is.
+accent,No ___ nada.,sé,se,I don't know anything.,Hard,sé = I know. se = himself / herself.
+accent,Ella ___ llama Ana.,se,sé,Her name is Ana.,Hard,se llama = her name is (she calls herself). sé = I know.
+accent,Quiero ___ agua.,más,mas,I want more water.,Hard,"más = more. mas = but (old-fashioned, rare)."
+accent,Creo ___ sí.,que,qué,I think so.,Hard,"Not a question, so no accent: que = that."
+accent,___ pan todos los días.,Como,Cómo,I eat bread every day.,Hard,como = I eat (from comer). cómo = how.
+accent,Ayer ella ___ con Juan.,habló,hablo,Yesterday she spoke with Juan.,Hard,habló = she spoke (past). hablo = I speak.
+accent,Yo ___ español.,hablo,habló,I speak Spanish.,Hard,hablo = I speak. habló = she spoke.
 `;
 const CATS = [
   {id: 'an', key: 'animals', name: 'Animals'}, {id: 'nu', key: 'numbers', name: 'Numbers'},
@@ -2224,7 +2242,7 @@ function loadQs(txt) {
     const type = CSV_TYPE[(r[0] || '').trim().toLowerCase()], d = DIFFS.indexOf((r[5] || '').trim().toLowerCase());
     const shown = (r[1] || '').trim(), ans = (r[2] || '').trim(), wrong = (r[3] || '').trim();
     if (!type || d < 0 || !shown || !ans || !wrong || ans === wrong) return;   // bad row: skip it
-    out.push({type, shown, ans, wrong, hint: (r[4] || '').trim(), d});
+    out.push({type, shown, ans, wrong, hint: (r[4] || '').trim(), d, why: (r[6] || '').trim()});
   });
   return out;
 }
@@ -2267,7 +2285,7 @@ function makeCj(lv) {
     if (!opts.length) continue;
     const wrong = opts[ri(0, opts.length - 1)];
     return {type: 'cj', word: true, text: `${pron} ___ (${v.es})`, pre: TNAME[t], hint: 'to ' + v.en, ans, wrong,
-      miss: `${pron} ___ (${v.es}) ${TSHORT[t]}`, en: 'to ' + v.en, es: v.es, d: v.d, detail: `${pron}, ${TSHORT[t]}`};
+      miss: `${pron} ___ (${v.es}) ${TSHORT[t]}`, en: 'to ' + v.en, es: v.es, d: v.d, detail: `${pron}, ${TSHORT[t]}`, lesson: t, verb: v.es, tense: t};
   }
   return null;
 }
@@ -2284,7 +2302,7 @@ function makeTs(lv) {
     const t2 = others[ri(0, others.length - 1)];
     return {type: 'ts', word: true, text: `${pron} ${shown}`, pre: ['WHAT DOES IT MEAN?', '¿QUÉ SIGNIFICA?'], hint: `${v.es} = to ${v.en}`,
       ans: verbEn(v, pron, t), wrong: verbEn(v, pron, t2), en: 'to ' + v.en, es: v.es, d: v.d, detail: `${pron}, ${TSHORT[t]}`,
-      miss: `${pron} ${shown} (${TSHORT[t]})`};
+      miss: `${pron} ${shown} (${TSHORT[t]})`, lesson: t, verb: v.es, tense: t};
   }
   return null;
 }
@@ -2314,7 +2332,7 @@ function makeNu(lv) {
   if (!ok.length) ok.push(n + ri(1, 3));                          // e.g. cero: nothing below it
   const wrong = ok[ri(0, Math.min(ok.length - 1, 2))];
   return {type: 'nu', word: true, text: numEs(n), pre: ['WHICH NUMBER?', '¿QUÉ NÚMERO?'], ans: String(n), wrong: String(wrong), long: n >= 100,
-    en: String(n), es: numEs(n), d, miss: numEs(n)};
+    en: String(n), es: numEs(n), d, miss: numEs(n), lesson: 'nu'};
 }
 // Opposites, ser/estar, el/la, question words, phrases, accents: from questions.csv
 const QPRE = {op: ['OPPOSITE OF:', 'CONTRARIO DE:'], se: ['FILL THE GAP:', 'COMPLETA:'], el: ['EL OR LA?', '¿EL O LA?'],
@@ -2324,7 +2342,7 @@ function makeList(type, lv) {
   const it = pickFrom(list, qDiff(lv), x => type + x.shown + x.ans);
   const text = type === 'el' ? '___ ' + it.shown : it.shown;
   return {type, word: true, text, pre: QPRE[type], hint: it.hint, ans: it.ans, wrong: it.wrong, long: LONG_TYPES.includes(type) || it.shown.length > 16,
-    en: type === 'ph' ? it.ans : it.hint, es: it.shown, d: it.d, miss: text};
+    en: type === 'ph' ? it.ans : it.hint, es: it.shown, d: it.d, miss: text, why: it.why, lesson: LESSONS[type] ? type : null};
 }
 const QMAKE = {cj: makeCj, ts: makeTs, nu: makeNu};
 // One question of the current type (falls back to plain translation if a list is empty)
@@ -2348,6 +2366,80 @@ function showTypeCard(type) {
   c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
   $('mathQ').classList.add('dim');
   beep(520, .06, 'triangle', .07); beep(780, .1, 'triangle', .06);
+}
+
+// ---------- Explain button (item 12): mini-lessons for missed questions ----------
+// Each missed question on the game-over screen gets a "?" button if there's a lesson for it.
+// Verb questions also show that verb's 5 forms in that tense; many list questions have their own "why" line (questions.csv).
+const LESSONS = {
+  pres: {t: 'PRESENT (presente)', l: ['What happens now, or usually.', 'Endings (yo, tú, él, nosotros, ellos):'],
+    tb: [['-ar', 'o, as, a, amos, an'], ['-er', 'o, es, e, emos, en'], ['-ir', 'o, es, e, imos, en']],
+    n: 'Many common verbs are irregular in the yo form: tengo, hago, salgo, digo, vengo, voy, soy, estoy.'},
+  pret: {t: 'SIMPLE PAST (pretérito)', l: ['A finished action, done once. Ayer comí. = Yesterday I ate.', 'Endings (yo, tú, él, nosotros, ellos):'],
+    tb: [['-ar', 'é, aste, ó, amos, aron'], ['-er / -ir', 'í, iste, ió, imos, ieron']],
+    n: 'Watch the accent: hablo = I speak, habló = he spoke. For -ar and -ir verbs the nosotros form is the same as the present (hablamos, vivimos).'},
+  imp: {t: '"USED TO" PAST (imperfecto)', l: ['What used to happen, or was going on. De niño, jugaba. = As a child, I used to play.', 'Endings (yo, tú, él, nosotros, ellos):'],
+    tb: [['-ar', 'aba, abas, aba, ábamos, aban'], ['-er / -ir', 'ía, ías, ía, íamos, ían']],
+    n: 'Only 3 verbs are irregular: ser (era), ir (iba), ver (veía). The yo and él forms are the same.'},
+  fut: {t: 'FUTURE (futuro)', l: ['What will happen. Add the endings to the WHOLE verb: hablar → hablaré.', 'Endings, the same for every verb:'],
+    tb: [['all verbs', 'é, ás, á, emos, án']],
+    n: 'Some verbs shorten first: tener → tendré, hacer → haré, decir → diré, salir → saldré, venir → vendré, querer → querré, saber → sabré.'},
+  se: {t: 'SER OR ESTAR?', l: ['Both mean "to be".', 'SER: what something IS: who, what, where from, jobs, time, dates, events.', 'ESTAR: how or where something is: feelings, states that change, location.'],
+    tb: [['ser', 'soy de México, es doctora, es lunes, son las tres'], ['estar', 'estoy cansado, está en la cocina, la puerta está abierta']],
+    n: 'Tricky: where a place is → estar (Madrid está en España), but where an EVENT happens → ser (la fiesta es en mi casa).'},
+  el: {t: 'EL OR LA?', l: ['Most words ending in -o are el; most ending in -a are la.', 'Words ending in -ción or -dad are la: la canción, la ciudad.', 'Other endings: learn them with the word: el lápiz, la flor, el árbol, la calle.'],
+    tb: [['el, but ends in -a', 'el día, el mapa, el problema, el idioma, el clima, el planeta'], ['la, but ends in -o', 'la mano, la foto, la moto']],
+    n: 'Tip: learn every noun together with its el or la.'},
+  nu: {t: 'NUMBERS', l: ['16 to 29 are one word: dieciséis, veintidós.', 'From 31 on, use y: treinta y uno, cuarenta y siete.', '100 = cien. 101 to 199 = ciento...: ciento cinco.'],
+    tb: [['60 / 70', 'sesenta / setenta (easy to mix up)'], ['500', 'quinientos'], ['700', 'setecientos'], ['900', 'novecientos'], ['1000', 'mil (never un mil)']]},
+  qw: {t: 'QUESTION WORDS', l: ['In a question they always have an accent.'],
+    tb: [['qué', 'what'], ['quién', 'who'], ['dónde', 'where'], ['cuándo', 'when'], ['cómo', 'how'], ['por qué', 'why'], ['cuál', 'which (what, picking one)'], ['cuánto / cuánta', 'how much'], ['cuántos / cuántas', 'how many (matches the noun)']]},
+  ac: {t: 'ACCENTS', l: ['Some words differ only by the accent mark, and it changes the meaning.'],
+    tb: [['papá / papa', 'dad / potato'], ['sí / si', 'yes / if'], ['tú / tu', 'you / your'], ['él / el', 'he / the'], ['mí / mi', 'me / my'], ['té / te', 'tea / you'], ['sé / se', 'I know / himself, herself'], ['más / mas', 'more / but (rare)'], ['está / esta', 'is / this'], ['habló / hablo', 'she spoke / I speak']],
+    n: 'Question words (qué, cómo, dónde...) take an accent when they ask something, even inside a sentence (No sé dónde está), and in exclamations (¡Qué bonito!). Otherwise no accent: Creo que sí.'},
+  days: {t: 'DAYS', l: ['Days are not written with a capital letter: lunes, martes...', 'They are all el: el lunes = on Monday. los lunes = on Mondays.']},
+  months: {t: 'MONTHS', l: ['Months are not written with a capital letter: enero, febrero, marzo...']},
+  colours: {t: 'COLOURS', l: ['Colours ending in -o change with the noun: rojo / roja, blanco / blanca.', 'Colours ending in -e or a consonant don\'t: verde, azul, gris.', 'They usually come after the noun: el carro rojo.']},
+  family: {t: 'FAMILY', l: ['The masculine plural covers a mixed group:', 'los padres = parents, los hermanos = brothers and sisters, los abuelos = grandparents.']},
+  inf: {t: 'VERBS (actions)', l: ['A verb\'s base form (the infinitive) ends in -ar, -er or -ir: hablar = to speak, comer = to eat, vivir = to live.', 'Turn on CONJUGATE to practise the other forms.']}};
+// Which lesson a question uses (or none)
+function lessonOf(q) {
+  if (q.lesson) return q.lesson;
+  const w = q.w; if (!w) return null;
+  if (['days', 'months', 'colours', 'family'].includes(w.grp)) return w.grp;
+  if (w.cat === 'nu') return 'nu';
+  if (w.cat === 'ac') return 'inf';
+  return null;
+}
+function showLesson(q) {
+  const key = lessonOf(q), L2 = LESSONS[key]; if (!L2) return;
+  const box = $('lessonB'), add = (tag, txt, cls) => { const e = document.createElement(tag); e.textContent = txt; if (cls) e.className = cls; box.append(e); return e; };
+  box.replaceChildren();
+  add('h3', L2.t).style.color = QT(q.type || 'tr').col;
+  if (q.why) add('p', q.why, 'why');                               // this question's own explanation
+  if (q.w && q.w.region) add('p', `[${q.w.region}] means this word is mainly used there; other countries may say it differently.`, 'why');
+  for (const x of L2.l) add('p', x);
+  const rows = L2.tb ? [...L2.tb] : [];
+  if (rows.length) {
+    const t = document.createElement('table');
+    for (const [a, b] of rows) { const tr = t.insertRow(); tr.insertCell().textContent = a; tr.insertCell().textContent = b; }
+    box.append(t);
+  }
+  if (q.verb) {                                                    // this verb's forms in this tense
+    const v = VERBS.find(x => x.es === q.verb);
+    if (v) {
+      const end = v.es.slice(-2), stem = v.es.slice(0, -2), END2 = {pres: {ar: 'o as a amos an', er: 'o es e emos en', ir: 'o es e imos en'},
+        pret: {ar: 'é aste ó amos aron', er: 'í iste ió imos ieron', ir: 'í iste ió imos ieron'}, imp: {ar: 'aba abas aba ábamos aban', er: 'ía ías ía íamos ían', ir: 'ía ías ía íamos ían'}};
+      const reg = q.tense === 'fut' ? 'é ás á emos án'.split(' ').map(e => v.es + e) : END2[q.tense][end].split(' ').map(e => stem + e);
+      const irr = v.f[q.tense].some((f, i) => f !== reg[i]);
+      add('p', `${v.es} (to ${v.en}) in this tense${irr ? ': IRREGULAR, so learn these forms' : ''}:`, irr ? 'why' : '');
+      const t = document.createElement('table'); t.className = 'vt';
+      ['yo', 'tú', 'él / ella', 'nosotros', 'ellos / ellas'].forEach((p, i) => { const tr = t.insertRow(); tr.insertCell().textContent = p; const c = tr.insertCell(); c.textContent = v.f[q.tense][i]; if (v.f[q.tense][i] !== reg[i]) c.className = 'irr'; });
+      box.append(t);
+    }
+  }
+  if (L2.n) add('p', L2.n, 'note');
+  $('lesson').hidden = false; beep(660, .05, 'triangle', .06);
 }
 
 // ---------- Spanish-mode places ----------
@@ -2554,13 +2646,17 @@ function mathOver() {
 // Game over: the words you got wrong, with the right answers
 function showMissed(list) {
   const box = $('missed'); box.hidden = !list.length; $('ovOver').classList.toggle('ms', !!list.length); if (!list.length) return;
-  $('missedT').textContent = L('MISSED WORDS', 'PALABRAS FALLADAS');
+  $('missedT').textContent = L('MISSED WORDS', 'PALABRAS FALLADAS'); $('lesson').hidden = true;
+  $('missedTip').hidden = !list.some(lessonOf); $('missedTip').textContent = L('Tap ? to learn why.', 'Toca ? para ver por qué.');
   const tb = $('missedL'); tb.replaceChildren();
   for (const q of list) {
     const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
     a.className = 'q'; a.textContent = q.miss || q.text;
     if (q.tag) { const t = document.createElement('span'); t.className = 'rg'; t.textContent = ` [${q.tag}]`; a.append(t); }
-    b.className = 'a'; b.textContent = q.ans; tr.append(a, b); tb.append(tr);
+    b.className = 'a'; b.textContent = q.ans; tr.append(a, b);
+    const c = document.createElement('td'); c.className = 'x';
+    if (lessonOf(q)) { const e = document.createElement('button'); e.className = 'exb'; e.textContent = '?'; e.setAttribute('aria-label', 'Explain'); e.onclick = () => showLesson(q); c.append(e); }
+    tr.append(c); tb.append(tr);
   }
 }
 // Barrier in the narrow middle lane, just below the answer boards (so it doesn't take board space)
@@ -3257,7 +3353,7 @@ function shift(d) {
   beep(440, .04, 'square', .05);
 }
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button, #qsave, #rcf, .iinfo')) return;   // buttons, and the save pop-up, never count as a game tap
+  if (e.target.closest('button, #qsave, #rcf, .iinfo, #lesson')) return;   // buttons, and the save pop-up, never count as a game tap
   audio();
   if (startOrResume()) return;
   const r = stage.getBoundingClientRect(), side = e.clientX < r.left + r.width / 2 ? -1 : 1;
@@ -3305,6 +3401,7 @@ addEventListener('keyup', e => {
 addEventListener('keydown', e => {
   const d = (e.key === 'ArrowLeft' || e.key === 'a') ? -1 : (e.key === 'ArrowRight' || e.key === 'd') ? 1 : 0;
   if (d) { if (off && air <= 0) keyDir = d; else if (!e.repeat) shift(d); }
+  else if ((e.key === ' ' || e.key === 'Enter') && !$('lesson').hidden) $('lesson').hidden = true;   // close a lesson first
   else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') $('ovEs').classList.contains('on') ? esStart() : ($('ovSongs').classList.contains('on') || $('ovReset').classList.contains('on')) ? 0 : startMode('endless'); else { audio(); startOrResume(); } }
   else if (e.key === 'm' && state === 'title' && $('ovTitle').classList.contains('on')) openSongs();
   else if (e.key === 'p' || e.key === 'Escape') togglePause();
@@ -3464,6 +3561,8 @@ $('qNo').addEventListener('click', () => { quitSave = null; toMenu(); });
 $('qX').addEventListener('click', () => { quitSave = null; $('qsave').hidden = true; });   // back to the pause screen
 $('noSave').addEventListener('click', toggleNoSave);
 $('qI').addEventListener('click', () => { $('qIT').hidden = !$('qIT').hidden; });
+$('lessonOk').addEventListener('click', () => { $('lesson').hidden = true; });
+$('lesson').addEventListener('click', e => { if (e.target.id === 'lesson') $('lesson').hidden = true; });   // tap outside the box to close
 $('iSave').addEventListener('click', () => { $('iSaveT').hidden = !$('iSaveT').hidden; });
 $('iSaveT').addEventListener('click', () => { $('iSaveT').hidden = true; });   // tap the note to close it
 $('mNoSave').addEventListener('click', toggleNoSave);
