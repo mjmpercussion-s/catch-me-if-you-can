@@ -1048,7 +1048,9 @@ function cycleSpeed() {
 // An original song. One number per beat: a MIDI note = tap (change lanes), 0 = rest (stay put).
 const COUNT_IN = 4;
 let BPM = 96, BEAT = 60 / BPM;
-const MR = 115, MV = MR + TRAFFIC_SPD;        // how fast cars approach in music mode
+// How fast cars approach in music mode. It goes up with the SPEED setting, so the cars stay as far apart
+// as at 1x (at a fixed rate, 1.5x packed them so close that a GOOD tap could still crash). Set in pickSong.
+let MR = 115, MV = MR + TRAFFIC_SPD;
 const PH = {
   A:  {m: [64,67,69,0, 67,64,62,0, 64,67,72,71, 69,67,0,0],   c: [48,43,45,43]},
   B:  {m: [69,71,72,0, 74,72,71,69, 67,69,71,0, 72,0,0,0],    c: [41,43,48,48]},
@@ -1077,6 +1079,7 @@ const SONGS = [
 let MELODY = [], CHORDS = [], curSong = SONGS[1], STEP = 1, BEATS = 0;   // STEP: seconds per melody step; BEATS: song length in beats
 function pickSong(i) {
   curSong = SONGS[i]; BPM = curSong.bpm * spd.music; BEAT = 60 / BPM;
+  MR = 115 * spd.music; MV = MR + TRAFFIC_SPD;
   MELODY = curSong.form.flatMap(k => curSong.ph[k].m); CHORDS = curSong.form.flatMap(k => curSong.ph[k].c);
   STEP = BEAT / (curSong.res || 1); BEATS = MELODY.length / (curSong.res || 1);
 }
@@ -1106,7 +1109,7 @@ function setupSong() {
     if (n) {
       let d = n > prev ? 1 : n < prev ? -1 : (F < 2 ? 1 : -1);
       if (F + d < 0 || F + d > 2) d = -d;               // only 3 lanes: bounce back
-      slots.push({b: T0 + j * STEP, note: n, dir: d, done: false});
+      slots.push({b: T0 + j * STEP, j, note: n, dir: d, done: false});
       F += d; prev = n;
     }
     free.push(F);
@@ -1114,14 +1117,17 @@ function setupSong() {
   // A row of cars every beat, halfway between taps, blocking every lane except the open one
   cars = [];
   // Skip a row if it would still be touching the car while it changes lanes (happens with fast eighth-note runs)
-  const taps = slots.map(sl => sl.b), W = 14 / MR;   // W: how long a car row overlaps your car
+  // TM: timing slack. A tap up to TM seconds early or late (PERFECT or GOOD) never hits a car,
+  // at any speed. (Before, at 1.25x and 1.5x a GOOD tap could still crash.)
+  const W = 14 / MR, TM = .1;   // W: how long a car row overlaps your car
   free.forEach((F, j) => {
     const tr = T0 + (j - .5) * STEP + lead;
-    const before = taps.filter(x => x < tr).pop(), after = taps.find(x => x >= tr - lead);
-    const tight = (before !== undefined && tr - W < before + lead) || (after !== undefined && tr + W > after + lead);
-    // Normally only your lane is open. In a fast run, every lane the car passes through stays open,
+    // Taps close enough to this row that the car could be changing lanes while the row passes
+    const near = slots.filter(sl => sl.b > tr - W - lead - TM && sl.b < tr + W - lead + TM);
+    // Normally only your lane is open. Near a tap, the lanes before and after it stay open too,
     // so steering the right way is always safe but the wrong way still hits a car.
-    const open = tight ? [free[j - 1], F, free[j + 1]] : [F];
+    const open = [F];
+    for (const sl of near) open.push(free[sl.j], free[sl.j + 1]);
     for (const L of [0, 1, 2]) if (!open.includes(L)) {
       const ci = Math.random() * COLS.length | 0;
       cars.push({x: LANES[L], y: -99, w: 9, h: 15, sp: carS[ci], col: COLS[ci][0], lane: L, tx: LANES[L], plan: null, sig: 0, dir: 0, tr});
