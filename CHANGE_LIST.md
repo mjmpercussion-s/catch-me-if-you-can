@@ -35,7 +35,7 @@ Not being built yet, but nothing we build now should make these harder:
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
 - **Word proofreading:** Batch 6 added the words (361 total). Ask the owner to have someone who speaks Spanish skim `words.csv`. **Also `verbs.csv` and `questions.csv` (Batch 8)**, especially the irregular verbs, the ser/estar sentences and the accent sentences.
 - **Proofreading also covers the lessons** (`LESSONS` in `index.html`) and the `why` column in `questions.csv`.
-- **Batch 9 (Math) test:** owner to play the Math test link, after Batch 8 is tested. Merge order: Batch 8 first, then Batch 9.
+- **Batch 9 (Math):** tested by the owner and approved (2026-12-20, A01-08). Waiting only for Batch 8 to go live; merge order Batch 8 first, then Batch 9.
 - **Batch 8a + 8b test:** owner to play the test link on their phone, look at the new screens (no mockups were shown), then say "merge" to make it live.
 
 ## Status
