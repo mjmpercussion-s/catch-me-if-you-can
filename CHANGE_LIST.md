@@ -39,7 +39,12 @@ Not being built yet, but nothing we build now should make these harder:
   - **Proofreading:** every new language needs a native speaker to check the words before friends use it.
   - Rough size (estimate, not measured): split ~3–4 h; each words-only language ~1 h.
 
-- **Neon Sprint too easy (owner, 2026-12-20, reported in A02-01): NOT BUILT, waiting for "go".** Hardly any cars in the middle lane. Measured: Neon Sprint has 7 middle-lane cars out of 218 (3%); Lazy Lagoon 38/162 (23%), Desert Drive 48/194 (25%). Cause: in fast eighth-note runs, `setupSong` keeps open every lane the car passes through (the "tight" rule, so steering the right way is always safe), and the car passes through the middle almost every time. Fix idea: block the middle in more tight rows where the timing still leaves room, and/or add extra cars between runs; re-run the song autopilot (timing jitter) to prove it's still beatable.
+- **Neon Sprint too easy (owner, 2026-12-20, reported in A02-01): BUILT on test branch `neon-pauses` (A01-09), waiting for the owner to test and say "merge".** Test link: https://raw.githack.com/mjmpercussion-s/catch-me-if-you-can/neon-pauses/index.html
+  - Why the first fix idea didn't work (measured): every tap moves the car one lane, so in fast runs it's in the middle every other note (117 of 225 rows). An exact check of where the car can be still left room for only the same 7 middle cars.
+  - Owner chose "new tune with pauses": Neon Sprint's tune is rewritten (same key, speed, chords and sections, plus a 1-note pickup at the start). Each burst of notes has an even number of taps, so it ends on a side lane, then 2+ rests, so a middle car fits.
+  - Result: middle cars 7 → 51 (3% → 20%); all cars 218 → 259 (left 95, middle 51, right 113); taps 143 → 141 (2.6 per second, was 2.7); length 52.5 s → 54.4 s.
+  - Song autopilot (now saved as `tools/sim/songmake.py` + `tools/sim/songpilot.js`): taps every note the right way, early or late at random. 0 crashes in 300 runs at each of: 1x ±0.05/0.10/0.11 s, 1.25x ±0.05/0.08 s, 1.5x ±0.05/0.07 s (the old tune also got 0). Syntax, load check and traffic sim (0 of 200) pass.
+- **Found in A01-09, NOT fixed (pre-existing): music-mode fairness at higher speeds.** With every tap the right way and within ±0.10 s (the GOOD window), Desert Drive at 1.5x crashed in 40 of 40 runs; at 1.25x/1.5x with ±0.15 s Lagoon and Desert also crash. At 1x all songs are safe to ±0.10 s. Cause not looked into yet. Ask the owner whether to fix it.
 
 ## Reminders for the owner (Claude must bring these up)
 - **Batch 4:** tested by the owner on their phone and approved (2026-12-19), plus the × follow-up.
