@@ -35,6 +35,7 @@ Not being built yet, but nothing we build now should make these harder:
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
 - **Word proofreading:** Batch 6 added the words (361 total). Ask the owner to have someone who speaks Spanish skim `words.csv`. **Also `verbs.csv` and `questions.csv` (Batch 8)**, especially the irregular verbs, the ser/estar sentences and the accent sentences.
 - **Proofreading also covers the lessons** (`LESSONS` in `index.html`) and the `why` column in `questions.csv`.
+- **Batch 9 (Math) test:** owner to play the Math test link, after Batch 8 is tested. Merge order: Batch 8 first, then Batch 9.
 - **Batch 8a + 8b test:** owner to play the test link on their phone, look at the new screens (no mockups were shown), then say "merge" to make it live.
 
 ## Status
@@ -97,6 +98,15 @@ Not being built yet, but nothing we build now should make these harder:
   - New optional `why` column in `questions.csv`: 67 one-line explanations for that exact question (all ser/estar and accent rows, the tricky el/la nouns, the hard question words), shown at the top of the lesson in gold.
   - No lesson yet for OPPOSITES, PHRASES or ordinary TRANSLATE words (no "?" button there). Lessons are in English only.
   - Tested: syntax, load check, traffic sim (0 crashes), question check, a forced game over with 7 missed types (6 "?" buttons, each opens, retry not triggered).
+
+- **Batch 9 · Math levels + question types: BUILT on the test branch `claude/tender-ramanujan-ivc9sk` (2026-12-20, A01-08), on top of Batch 8, NOT live yet.** Owner asked for it while Batch 8 waits for testing. No mockup: the new screen copies the Spanish setup look. Goes live only after Batch 8 is merged and the owner says "merge".
+  - MATH on the menu now opens a **MATH setup screen**: EASY / MEDIUM / HARD / CLIMB (each with its own best; **CLIMB = the old Math mode and keeps the old Math best**) + 12 question-type checkboxes with SELECT ALL, remembered between visits.
+  - Types: Add, Subtract, Times, Divide, Missing number, Fractions (of a number, which is bigger, add same bottom, simplest form), Percents, Order of operations, Squares & roots (cubes on Hard), Negatives, Decimals, Rounding. Each has Easy/Medium/Hard versions. Wrong answers are believable, often the classic mistake (e.g. 2+3×4 worked left to right, 0.3×0.4 = 1.2, n² = n×2).
+  - **First time ticked: Add, Subtract, Times, Divide, Missing number** (close to the old Math). Owner can tick the rest.
+  - Questions are mixed randomly (no runs/NEXT cards like Spanish); a coloured type label shows on the question when more than one type is ticked. Harder types get a little extra reading time.
+  - **Extra (Claude's call, easy to remove):** Math game-over now lists MISSED QUESTIONS with the right answers, like Spanish.
+  - HIGH SCORES screen: Math now has Easy/Medium/Hard/CLIMB rows.
+  - Checked: 108,000 generated questions, every answer verified by a script (0 wrong); phone-size screenshots; syntax, load check, fairness sim (0 crashes in 20).
 
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.

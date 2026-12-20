@@ -181,7 +181,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #missed td{padding:4px 2px;border-top:1px solid #fff8ec22}
 #missed .a{color:#7fe07f;text-align:right;padding-left:10px}
 #missed .rg{color:var(--gold);font-size:11px}
-#ovEs{z-index:3;background:#1b1420f2;gap:clamp(5px,1.4vh,14px);padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px);overflow-y:auto;justify-content:safe center}
+#ovEs,#ovMath{z-index:3;background:#1b1420f2;gap:clamp(5px,1.4vh,14px);padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px);overflow-y:auto;justify-content:safe center}
 #ovOver.ms{gap:9px}
 .savebox{width:auto;height:auto;display:flex;align-items:center;gap:8px;padding:6px 10px;font:700 13px var(--clear);color:#d8c8b8;border:1px solid #fff8ec44;background:#1b1420aa;box-shadow:none;pointer-events:auto}
 .savebox[hidden]{display:none}
@@ -223,25 +223,27 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 .irow{position:relative;display:flex;align-items:center;gap:8px;justify-content:center}
 #iSaveT{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(300px,88vw);margin:0;background:#1b1420;border:2px solid var(--gold);border-left-width:4px;box-shadow:3px 3px 0 #000;z-index:2}   /* pops up over the missed words, so nothing is pushed off small screens */
 #qX{position:absolute;top:4px;right:4px;width:32px;height:32px;font:700 22px/1 var(--clear);border:none;background:none;box-shadow:none;color:#fff8ec}
-#ovEs>*{flex-shrink:0}
-#ovEs h1{font-size:clamp(24px,8vw,30px)}
-#ovEs .lbl{font-size:10px;color:#d8c8b8}
-#esDiff{display:flex;gap:6px;width:min(100%,360px)}
-#esDiff button{flex:1;width:auto;height:auto;padding:8px 2px;font-size:clamp(8px,2.6vw,10px);display:flex;flex-direction:column;gap:6px;align-items:center}
-#esDiff small{font-size:7px;color:#d8c8b8}
-#esDiff .on{background:var(--gold);color:#1b1420!important}
-#esDiff .on small{color:#1b1420b0}
-#esInfo{font:700 13px/1.3 var(--clear);color:#7fd0ff;max-width:340px;min-height:2.6em}
-#esInfo i{display:block;font-style:normal;color:#ffb36a;margin-top:3px}
-#esCats{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(100%,360px)}
-#esCats button{width:auto;height:auto;min-height:clamp(32px,5.6vh,42px);display:flex;align-items:center;gap:7px;padding:4px 6px;font:800 12.5px/1.15 var(--clear);text-align:left;border-color:#fff8ec88;box-shadow:2px 2px 0 #000a}
+#ovEs>*,#ovMath>*{flex-shrink:0}
+#ovEs h1,#ovMath h1{font-size:clamp(24px,8vw,30px)}
+#ovEs .lbl,#ovMath .lbl{font-size:10px;color:#d8c8b8}
+#esDiff,#mDiff{display:flex;gap:6px;width:min(100%,360px)}
+#esDiff button,#mDiff button{flex:1;width:auto;height:auto;padding:8px 2px;font-size:clamp(8px,2.6vw,10px);display:flex;flex-direction:column;gap:6px;align-items:center}
+#esDiff small,#mDiff small{font-size:7px;color:#d8c8b8}
+#esDiff .on,#mDiff .on{background:var(--gold);color:#1b1420!important}
+#esDiff .on small,#mDiff .on small{color:#1b1420b0}
+#esInfo,#mInfo{font:700 13px/1.3 var(--clear);color:#7fd0ff;max-width:340px;min-height:2.6em}
+#esInfo i,#mInfo i{display:block;font-style:normal;color:#ffb36a;margin-top:3px}
+#esCats,#mTypes{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(100%,360px)}
+#esCats button,#mTypes button{width:auto;height:auto;min-height:clamp(32px,5.6vh,42px);display:flex;align-items:center;gap:7px;padding:4px 6px;font:800 12.5px/1.15 var(--clear);text-align:left;border-color:#fff8ec88;box-shadow:2px 2px 0 #000a}
 #esCats button .n{color:#d8c8b8;font-weight:600;font-size:11px;margin-left:auto}
-#esCats button.off{color:#8a8290;border-color:#8a829066}
-#esCats button.all{grid-column:1/3;justify-content:center;border-color:var(--gold);color:var(--gold)}
-#esCats .bx{width:16px;height:16px;border:2px solid currentColor;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
-#esCats .bx.x{background:var(--gold);color:#1b1420;border-color:var(--gold)}
-#esGo{background:var(--gold);color:#1b1420;border-color:#fff8ec;height:56px!important;min-width:200px!important;font-size:20px!important}
-#ovEs .menu{gap:10px}
+#esCats button.off,#mTypes button.off{color:#8a8290;border-color:#8a829066}
+#esCats button.all,#mTypes button.all{grid-column:1/3;justify-content:center;border-color:var(--gold);color:var(--gold)}
+#esCats .bx,#mTypes .bx{width:16px;height:16px;border:2px solid currentColor;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+#esCats .bx.x,#mTypes .bx.x{background:var(--gold);color:#1b1420;border-color:var(--gold)}
+#esGo,#mGo{background:var(--gold);color:#1b1420;border-color:#fff8ec;height:56px!important;min-width:200px!important;font-size:20px!important}
+#mTypes small{display:block;font-weight:600;font-size:10.5px;color:#d8c8b8;margin-top:2px}
+#mTypes button.off small{color:#8a8290}
+#ovEs .menu,#ovMath .menu{gap:10px}
 #mathQ #mty{display:block;font:800 13px/1.1 var(--clear);font-style:normal;letter-spacing:1px;margin:-2px 0 6px}
 #mathQ #mty:empty{display:none}
 #mathQ .hn{display:block;font:700 12px/1.25 var(--clear);color:#d8c8b8;margin-top:6px;white-space:normal;letter-spacing:0}
@@ -457,6 +459,15 @@ DRIVE OFF TO KEEP FREESTYLING</p>
       <button id="esTypesOk">DONE</button>
     </div></div>
   </div>
+  <div class="ov" id="ovMath">
+    <h1>MATH</h1>
+    <p class="lbl">DIFFICULTY</p>
+    <div id="mDiff"></div>
+    <p id="mInfo"></p>
+    <p class="lbl">QUESTION TYPES</p>
+    <div id="mTypes"></div>
+    <div class="menu"><button id="mGo">START</button><button class="alt mnu">BACK</button></div>
+  </div>
   <div class="ov" id="ovReset">
     <h1>HIGH SCORES</h1>
     <p class="sub">Reset any best to start it over.<br>Only affects this phone.</p>
@@ -669,9 +680,9 @@ function reset() {
 }
 
 function show(id) {
-  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs', 'ovEs', 'ovReset']) $(o).classList.toggle('on', o === id);
+  for (const o of ['ovTitle', 'ovOver', 'ovPause', 'ovDone', 'ovSongs', 'ovEs', 'ovMath', 'ovReset']) $(o).classList.toggle('on', o === id);
   $('pause').hidden = !!id && id !== 'ovPause';
-  stage.classList.toggle('onmenu', ['ovTitle', 'ovSongs', 'ovEs', 'ovReset'].includes(id));   // nothing on the menus that does nothing   // the pause button only shows while playing or paused (it does nothing on the menus)
+  stage.classList.toggle('onmenu', ['ovTitle', 'ovSongs', 'ovEs', 'ovMath', 'ovReset'].includes(id));   // nothing on the menus that does nothing   // the pause button only shows while playing or paused (it does nothing on the menus)
   $('scen').style.visibility = id === 'ovPause' ? 'hidden' : '';
   $('boards').style.visibility = id === 'ovPause' || mth.arr > 0 ? 'hidden' : '';   // they would cover the pause screen
   $('arrive').style.animationPlayState = id === 'ovPause' ? 'paused' : 'running';
@@ -2116,7 +2127,6 @@ const saveEsSet = () => { try { localStorage.setItem('overtake-esset', JSON.stri
 let esBests = {easy: 0, medium: 0, hard: 0};
 try { const b = JSON.parse(localStorage.getItem('overtake-esbests')); if (b) for (const k of DIFFS) esBests[k] = +b[k] || 0; } catch (e) {}
 function saveBest(sc) { if (sc > best) { best = sc; try { localStorage.setItem('overtake-best', best); } catch (e) {} } $('best1').textContent = best; }
-function saveXBest(sc) { if (sc > xBest) { xBest = sc; try { localStorage.setItem('overtake-xbest', sc); } catch (e) {} } $('xbest1').textContent = xBest; }
 const esBestOf = d => d === 'climb' ? esBest : esBests[d];
 function setEsBest(d, sc) {
   try {
@@ -2491,34 +2501,202 @@ function endArrive() { const a = $('arrive'); a.hidden = true; a.className = '';
 // before the gate reaches you. Then the car glides back to the middle and the next question comes.
 let mth = {gates: [], cur: null}, xBest = 0, esBest = 0, pack = 'math';   // pack: 'math' or 'es' (Spanish)
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));   // random whole number a..b
-function makeQ(lv) {
-  const kinds = lv <= 1 ? ['add1'] : lv === 2 ? ['sub1'] : lv === 3 ? ['add2', 'sub1'] : lv === 4 ? ['mul1'] :
-    lv === 5 ? ['mul2', 'sub2'] : lv === 6 ? ['div', 'mul2'] : ['add2', 'sub2', 'mul2', 'div', 'add3'];
-  const k = kinds[ri(0, kinds.length - 1)];
-  let a, b, op, ans;
-  if (k === 'add1') { a = ri(1, 9); b = ri(1, 9); op = '+'; ans = a + b; }
-  else if (k === 'sub1') { a = ri(5, 18); b = ri(1, a - 1); op = '-'; ans = a - b; }
-  else if (k === 'add2') { a = ri(10, 49); b = ri(2, 29); op = '+'; ans = a + b; }
-  else if (k === 'add3') { a = ri(25, 99); b = ri(11, 99); op = '+'; ans = a + b; }
-  else if (k === 'sub2') { a = ri(20, 99); b = ri(5, a - 5); op = '-'; ans = a - b; }
-  else if (k === 'mul1') { a = ri(2, 5); b = ri(2, 10); op = '×'; ans = a * b; }
-  else if (k === 'mul2') { a = ri(3, 12); b = ri(3, 12); op = '×'; ans = a * b; }
-  else { b = ri(2, 10); ans = ri(2, 10); a = b * ans; op = '÷'; }
-  // A believable wrong answer: close to the right one (and for times tables, a neighbouring row)
-  let wrong;
+// ---------- Math setup + question types ----------
+// Math stays in the games app when Spanish moves to its own app, so nothing here uses the Spanish code.
+// Each type has an Easy / Medium / Hard version (d = 0 / 1 / 2). CLIMB picks d from the level, like the old Math mode.
+const X_DIFFS = ['easy', 'medium', 'hard', 'climb'];
+const X_INFO = {easy: 'EASY: small numbers. It gets faster as you go.',
+  medium: 'MEDIUM: bigger numbers and the times tables. It gets faster as you go.',
+  hard: 'HARD: big numbers and tricky steps. It gets faster as you go.',
+  climb: 'CLIMB: starts easy and gets harder every 5 right answers (the old Math mode).'};
+const XTYPES = [
+  {id: 'add', en: 'ADD', ex: '7 + 5', col: '#7fe07f'},
+  {id: 'sub', en: 'SUBTRACT', ex: '12 − 4', col: '#7fd0ff'},
+  {id: 'mul', en: 'TIMES', ex: '6 × 7', col: '#ffd23f'},
+  {id: 'div', en: 'DIVIDE', ex: '24 ÷ 6', col: '#ff9f5a'},
+  {id: 'mis', en: 'MISSING NUMBER', ex: '? + 4 = 9', col: '#c79bff'},
+  {id: 'fra', en: 'FRACTIONS', ex: '1/2 of 8', col: '#ff7ab8'},
+  {id: 'pct', en: 'PERCENTS', ex: '10% of 50', col: '#5fe0c8'},
+  {id: 'ord', en: 'ORDER OF OPERATIONS', ex: '2 + 3 × 4', col: '#ff7a6a'},
+  {id: 'sq', en: 'SQUARES & ROOTS', ex: '7², √49', col: '#b8e07f'},
+  {id: 'neg', en: 'NEGATIVES', ex: '−3 + 8', col: '#9fb8ff'},
+  {id: 'dec', en: 'DECIMALS', ex: '0.5 × 6', col: '#ffc07f'},
+  {id: 'rnd', en: 'ROUNDING', ex: '47 → nearest 10', col: '#e0b8ff'}];
+const XT = id => XTYPES.find(t => t.id === id);
+const X_START = ['add', 'sub', 'mul', 'div', 'mis'];       // ticked the first time (close to the old Math mode)
+let xSet = {diff: 'climb', types: [...X_START]};
+try {
+  const s = JSON.parse(localStorage.getItem('overtake-xset'));
+  if (s && X_DIFFS.includes(s.diff) && Array.isArray(s.types)) xSet = {diff: s.diff, types: s.types.filter(id => XT(id))};
+} catch (e) {}
+const saveXSet = () => { try { localStorage.setItem('overtake-xset', JSON.stringify(xSet)); } catch (e) {} };
+// Bests: CLIMB keeps the old single Math best (overtake-xbest); Easy/Medium/Hard have their own
+let xBests = {easy: 0, medium: 0, hard: 0};
+try { const b = JSON.parse(localStorage.getItem('overtake-xbests')); if (b) for (const k of DIFFS) xBests[k] = +b[k] || 0; } catch (e) {}
+const xBestOf = d => d === 'climb' ? xBest : xBests[d];
+const showXBest = () => { $('xbest1').textContent = Math.max(xBest, ...Object.values(xBests)) || '-'; };
+function setXBest(d, sc) {
+  try {
+    if (d === 'climb') { xBest = sc; localStorage.setItem('overtake-xbest', sc); }
+    else { xBests[d] = sc; localStorage.setItem('overtake-xbests', JSON.stringify(xBests)); }
+  } catch (e) {}
+  showXBest();
+}
+// Difficulty of the next question: fixed, or (CLIMB) from the level
+const xD = lv => {
+  if (xSet.diff !== 'climb') return DIFFS.indexOf(xSet.diff);
+  const o = lv <= 2 ? [0] : lv <= 4 ? [0, 1] : lv <= 6 ? [1] : lv === 7 ? [1, 2] : [1, 2, 2];
+  return o[ri(0, o.length - 1)];
+};
+const pick = a => a[ri(0, a.length - 1)];
+const fmt = n => String(n).replace('-', '−');                       // real minus sign
+const big = n => n.toLocaleString('en-US');                         // 14,000
+const dfmt = (n, p) => String(+(n / 10 ** p).toFixed(p));           // whole number of tenths/hundredths -> "0.12"
+// A believable wrong answer close to the right one
+function near(ans, neg = false) {
+  let w;
   do {
-    const r = Math.random();
-    if (op === '×' && r < .5) wrong = a * (b + (Math.random() < .5 ? -1 : 1));
-    else if (ans >= 20 && r < .7) wrong = ans + (Math.random() < .5 ? -10 : 10);
-    else wrong = ans + (Math.random() < .5 ? -1 : 1) * ri(1, ans < 10 ? 3 : 5);
-  } while (wrong === ans || wrong < 0);
-  return {text: `${a} ${op} ${b} = ?`, ans, wrong};
+    const r = Math.random(), s = Math.random() < .5 ? -1 : 1;
+    if (Math.abs(ans) >= 200 && r < .3) w = ans + s * 100;
+    else if (Math.abs(ans) >= 20 && r < .6) w = ans + s * 10;
+    else w = ans + s * ri(1, Math.abs(ans) < 10 ? 3 : 5);
+  } while (w === ans || (!neg && w <= 0));       // never 0 or below (too easy to rule out)
+  return w;
+}
+const fr = (a, b) => `${a}/${b}`;
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+// Two numbers and the answer for one operation, sized by difficulty
+function xBase(op, d) {
+  if (op === '+') { const a = [ri(1, 9), ri(12, 79), ri(105, 899)][d], b = [ri(1, 9), ri(5, 49), ri(15, 99)][d]; return [a, b, a + b]; }
+  if (op === '−') { const a = [ri(5, 18), ri(20, 99), ri(150, 999)][d], b = [ri(1, a - 1), ri(5, a - 5), ri(15, Math.min(a - 10, 299))][d]; return [a, b, a - b]; }
+  if (op === '×') { const a = [ri(2, 5), ri(3, 12), ri(11, 25)][d], b = [ri(2, 10), ri(3, 12), ri(3, 9)][d]; return [a, b, a * b]; }
+  const b = [ri(2, 5), ri(3, 12), ri(6, 15)][d], c = [ri(2, 10), ri(2, 12), ri(11, 20)][d]; return [b * c, b, c];   // ÷
+}
+const XGEN = {
+  add: d => { const [a, b, c] = xBase('+', d); return {text: `${a} + ${b} = ?`, ans: c, wrong: near(c)}; },
+  sub: d => { const [a, b, c] = xBase('−', d); return {text: `${a} − ${b} = ?`, ans: c, wrong: near(c)}; },
+  mul: d => {
+    const [a, b, c] = xBase('×', d), w = Math.random() < .5 ? a * (b + (Math.random() < .5 ? -1 : 1)) : near(c);   // a neighbouring row of the times table
+    return {text: `${a} × ${b} = ?`, ans: c, wrong: w === c || w < 0 ? near(c) : w};
+  },
+  div: d => { const [a, b, c] = xBase('÷', d); return {text: `${a} ÷ ${b} = ?`, ans: c, wrong: near(c)}; },
+  mis: d => {                                    // one number is hidden: ? + 4 = 9
+    const op = pick([['+', '−'], ['+', '−', '×'], ['×', '÷', '+', '−']][d]), [a, b, c] = xBase(op, d), first = Math.random() < .5;
+    const ans = first ? a : b;
+    return {text: first ? `? ${op} ${b} = ${c}` : `${a} ${op} ? = ${c}`, ans, wrong: near(ans), extra: .4};
+  },
+  fra: d => {
+    if (d === 0) {                               // half or a quarter of a number
+      const den = pick([2, 2, 4]), n = den * ri(1, 10), ans = n / den;
+      return {text: `${fr(1, den)} of ${n} = ?`, ans, wrong: den === 4 && n / 2 !== ans ? n / 2 : near(ans), extra: .4};
+    }
+    if (d === 1 && Math.random() < .6) {         // k/den of a number (wrong: forgot to multiply by k)
+      const den = pick([3, 4, 5, 10]), k = ri(2, den - 1), n = den * ri(2, 10), ans = k * n / den;
+      return {text: `${fr(k, den)} of ${n} = ?`, ans, wrong: n / den, extra: .6};
+    }
+    const sub = d === 2 ? pick(['add', 'simp', 'cmp']) : 'cmp';
+    if (sub === 'add') {                         // same bottom number (wrong: added the bottoms too)
+      const den = ri(5, 12), a = ri(1, den - 2), b = ri(1, den - 1 - a);
+      return {text: `${fr(a, den)} + ${fr(b, den)} = ?`, ans: fr(a + b, den), wrong: fr(a + b, den * 2), extra: .6};
+    }
+    if (sub === 'simp') {                        // simplest form
+      let q, p; do { q = ri(2, 6); p = ri(1, q - 1); } while (gcd(p, q) !== 1);
+      const m = ri(2, 5); let wp = p + (Math.random() < .5 ? -1 : 1), wq = q;
+      if (wp < 1 || wp >= q || gcd(wp, q) !== 1) { wp = p; wq = q + 1; }
+      return {text: `${fr(p * m, q * m)} = ? (simplest)`, sol: `${fr(p * m, q * m)} = ${fr(p, q)}`, ans: fr(p, q), wrong: fr(wp, wq), extra: .8, long: true};
+    }
+    const L1 = d === 1 ? [2, 3, 4, 5, 6, 8, 10] : [3, 4, 5, 6, 7, 8, 9, 10, 12];   // which is bigger?
+    let a, b, c, e; do { b = pick(L1); e = pick(L1); a = ri(1, b - 1); c = ri(1, e - 1); } while (a * e === c * b || gcd(a, b) > 1 || gcd(c, e) > 1);   // simplest forms only
+    const [hi, lo] = a / b > c / e ? [fr(a, b), fr(c, e)] : [fr(c, e), fr(a, b)];
+    return {text: `Bigger: ${fr(a, b)} or ${fr(c, e)}`, sol: `${hi} is bigger than ${lo}`, ans: hi, wrong: lo, extra: .8, long: true};
+  },
+  pct: d => {
+    const p = pick([[10, 50, 10, 100], [20, 25, 5, 75], [15, 35, 45, 60, 120, 150]][d]);
+    const n = d === 0 ? 10 * ri(1, 20) : 20 * ri(d === 1 ? 1 : 2, d === 1 ? 20 : 30), ans = p * n / 100;
+    let w = (p + (Math.random() < .5 ? -5 : 5) * (d === 0 ? 2 : 1)) * n / 100;
+    if (w === ans || w <= 0 || w % 1) w = near(ans);
+    return {text: `${p}% of ${n} = ?`, ans, wrong: w, extra: .6};
+  },
+  ord: d => {                                    // wrong answer: worked left to right (the classic mistake)
+    let text, ans, w;
+    const f = pick([['a+b*c'], ['a+b*c', '(a+b)*c', 'a-b*c'], ['a*b+c*e', 'a+b*c-e', '(a+b)*(c-e)']][d]);
+    const a = ri(2, d ? 12 : 9), b = ri(2, d ? 9 : 5), c = ri(2, d ? 9 : 5), e = ri(1, Math.max(1, c - 1));
+    if (f === 'a+b*c') { text = `${a} + ${b} × ${c}`; ans = a + b * c; w = (a + b) * c; }
+    else if (f === '(a+b)*c') { text = `(${a} + ${b}) × ${c}`; ans = (a + b) * c; w = a + b * c; }
+    else if (f === 'a-b*c') { const A = b * c + ri(1, 20); text = `${A} − ${b} × ${c}`; ans = A - b * c; w = (A - b) * c; }
+    else if (f === 'a*b+c*e') { const E = ri(2, 9); text = `${a} × ${b} + ${c} × ${E}`; ans = a * b + c * E; w = (a * b + c) * E; }
+    else if (f === 'a+b*c-e') { const E = ri(1, a + b * c - 1); text = `${a} + ${b} × ${c} − ${E}`; ans = a + b * c - E; w = (a + b) * c - E; }
+    else { text = `(${a} + ${b}) × (${c} − ${e})`; ans = (a + b) * (c - e); w = a + b * c - e; }
+    if (w === ans || w < 0) w = near(ans);
+    return {text: text + ' = ?', ans, wrong: w, extra: .8};
+  },
+  sq: d => {
+    const sub = d === 0 ? 'sq' : d === 1 ? pick(['sq', 'rt']) : pick(['sq', 'rt', 'cube']);
+    if (sub === 'cube') { const n = ri(2, 5); return {text: `${n}³ = ?`, ans: n ** 3, wrong: n * 3, extra: .3}; }   // wrong: n × 3
+    const n = [ri(2, 10), ri(11, 15), ri(13, 25)][d];
+    if (sub === 'rt') { const m = d === 1 ? ri(4, 12) : n; return {text: `√${m * m} = ?`, ans: m, wrong: m + (Math.random() < .5 ? -1 : 1), extra: .3}; }
+    return {text: `${n}² = ?`, ans: n * n, wrong: n * 2 !== n * n && Math.random() < .5 ? n * 2 : near(n * n), extra: .3};   // wrong: n × 2
+  },
+  neg: d => {                                    // wrong answer: usually the sign flipped
+    let text, ans;
+    const f = pick([['-a+b', 'a-b'], ['-a-b', '-a*b', '-a+b'], ['-a*-b', '-a/b', '-a--b', 'a--b']][d]);
+    const a = ri(2, d ? 12 : 9), b = ri(2, d ? 12 : 9);
+    if (f === '-a+b') { text = `−${a} + ${b}`; ans = b - a; }
+    else if (f === 'a-b') { text = `${a} − ${a + b}`; ans = -b; }
+    else if (f === '-a-b') { text = `−${a} − ${b}`; ans = -a - b; }
+    else if (f === '-a*b') { text = `−${a} × ${b}`; ans = -a * b; }
+    else if (f === '-a*-b') { text = `−${a} × −${b}`; ans = a * b; }
+    else if (f === '-a/b') { text = `−${a * b} ÷ ${b}`; ans = -a; }
+    else if (f === '-a--b') { text = `−${a} − (−${b})`; ans = b - a; }
+    else { text = `${a} − (−${b})`; ans = a + b; }
+    if (ans === 0) return XGEN.neg(d);
+    let w = Math.random() < .7 ? -ans : near(ans, true);
+    if (f === '-a--b' && Math.random() < .5) w = -a - b;     // treated − (−b) as − b
+    if (f === 'a--b' && Math.random() < .5) w = a - b;
+    if (w === ans) w = -ans;
+    return {text: text + ' = ?', ans, wrong: w, extra: .5};
+  },
+  dec: d => {                                    // numbers kept as whole tenths/hundredths so there are no rounding errors
+    if (d === 0) {
+      const a = ri(1, 9), b = ri(1, 9), s = a + b;
+      const w = s > 10 && Math.random() < .6 ? '0.' + s : dfmt(s + (Math.random() < .5 ? -1 : 1), 1);   // 0.5 + 0.7 = 0.12 (classic mistake)
+      return {text: `0.${a} + 0.${b} = ?`, ans: dfmt(s, 1), wrong: w === dfmt(s, 1) ? dfmt(s + 2, 1) : w, extra: .5};
+    }
+    if (d === 1) {
+      if (Math.random() < .5) { const a = ri(2, 49), n = ri(2, 9), s = a * n; return {text: `${dfmt(a, 1)} × ${n} = ?`, ans: dfmt(s, 1), wrong: dfmt(s + (Math.random() < .5 ? -10 : 10), 1), extra: .5}; }
+      const a = ri(25, 99), b = ri(11, a - 5), s = a - b;
+      return {text: `${dfmt(a, 1)} − ${dfmt(b, 1)} = ?`, ans: dfmt(s, 1), wrong: dfmt(s + (Math.random() < .5 ? -10 : 10), 1), extra: .5};
+    }
+    if (Math.random() < .5) { const a = ri(2, 9), b = ri(2, 9); return {text: `0.${a} × 0.${b} = ?`, ans: dfmt(a * b, 2), wrong: dfmt(a * b, 1), extra: .6}; }   // wrong: 1.2 for 0.12
+    const b = ri(2, 9), c = ri(2, 9);
+    return {text: `${dfmt(b * c, 1)} ÷ 0.${b} = ?`, ans: c, wrong: dfmt(c, 1), extra: .6};       // 4.8 ÷ 0.6 = 8 (wrong: 0.8)
+  },
+  rnd: d => {                                    // never exactly halfway, so there's one clear answer
+    let n, to, up, txt, dn, upv, show;
+    const sub = d === 0 ? 'ten' : d === 1 ? pick(['hun', 'whole']) : pick(['dp', 'thou']);
+    const dig = () => pick([1, 2, 3, 4, 6, 7, 8, 9]);
+    if (sub === 'ten') { n = ri(1, 9) * 10 + dig(); dn = Math.floor(n / 10) * 10; upv = dn + 10; up = n % 10 > 5; txt = `${n} to the nearest 10`; show = String; }
+    else if (sub === 'hun') { n = ri(1, 9) * 100 + dig() * 10 + ri(0, 9); dn = Math.floor(n / 100) * 100; upv = dn + 100; up = n % 100 >= 50; txt = `${n} to the nearest 100`; show = String; }
+    else if (sub === 'whole') { n = ri(1, 30) * 10 + dig(); dn = Math.floor(n / 10); upv = dn + 1; up = n % 10 > 5; txt = `${dfmt(n, 1)} to the nearest whole number`; show = String; }
+    else if (sub === 'dp') { n = ri(1, 9) * 100 + ri(0, 9) * 10 + dig(); dn = Math.floor(n / 10); upv = dn + 1; up = n % 10 > 5; txt = `${dfmt(n, 2)} to 1 decimal place`; show = v => (v / 10).toFixed(1); }
+    else { n = ri(2, 49) * 1000 + dig() * 100 + ri(0, 99); dn = Math.floor(n / 1000) * 1000; upv = dn + 1000; up = n % 1000 >= 500; txt = `${big(n)} to the nearest 1,000`; show = big; }
+    const ans = show(up ? upv : dn), w = show(up ? dn : upv);
+    return {text: `Round ${txt}`, sol: `${txt.split(' ')[0]} rounds to ${ans}`, ans, wrong: w, long: true};
+  }};
+let xRecent = [];
+function makeQ(lv) {
+  const on = xSet.types.length ? xSet.types : ['add'];
+  let q;
+  for (let i = 0; i < 12; i++) { const t = pick(on); q = XGEN[t](xD(lv)); q.mt = t; if (!xRecent.includes(q.text)) break; }   // no repeats of the last 10
+  xRecent.push(q.text); if (xRecent.length > 10) xRecent.shift();
+  q.ans = typeof q.ans === 'number' ? fmt(q.ans) : q.ans; q.wrong = typeof q.wrong === 'number' ? fmt(q.wrong) : q.wrong;
+  return q;
 }
 const mLevel = () => Math.min(8, 1 + Math.floor(mth.correct / 5));
 function mathGate() {
   const lv = mLevel(), q = pack === 'es' ? (mth.runLeft--, makeTypedQ(mth.type, lv)) : makeQ(lv), side = Math.random() < .5 ? 0 : 2;
   mth.T = Math.max(2.6, 5.4 - .35 * (lv - 1)) + (mth.asked === 0 ? 1 : 0)   // seconds to read and choose
-    + (q.long ? 1.2 : q.type === 'cj' || q.type === 'ts' ? .6 : 0);      // sentences and verb forms take longer to read
+    + (q.long ? 1.2 : q.type === 'cj' || q.type === 'ts' ? .6 : 0) + (q.extra || 0);      // sentences and verb forms take longer to read
   mth.v = (py() + 24) / mth.T;
   const gt = {y: -24, q, side, vals: side === 0 ? [q.ans, null, q.wrong] : [q.wrong, null, q.ans], done: false, broke: -1};
   gt.els = [0, 2].map(L => {                    // answer boards are sharp HTML text on top of the canvas
@@ -2531,8 +2709,8 @@ function mathGate() {
 }
 function qLabel() {
   const q = mth.cur && mth.cur.q; if (!q) return;
-  const box = $('mathQ'), ty = q.word ? QT(q.type || 'tr') : null;
-  $('mty').textContent = ty && esTypesOn().length > 1 ? L(ty.en, ty.es) : ''; $('mty').style.color = ty ? ty.col : '';   // big coloured label for the type
+  const box = $('mathQ'), ty = q.word ? QT(q.type || 'tr') : q.mt && xSet.types.length > 1 ? XT(q.mt) : null;
+  $('mty').textContent = !ty ? '' : !q.word ? ty.en : esTypesOn().length > 1 ? L(ty.en, ty.es) : ''; $('mty').style.color = ty ? ty.col : '';   // big coloured label for the type
   box.style.borderColor = ty ? ty.col : ''; box.classList.toggle('long', !!q.long); box.classList.toggle('pp', pack === 'es');
   if (q.word) {
     $('mq').innerHTML = `<span class="pre"></span>`;
@@ -2550,7 +2728,7 @@ function fitQ() {
   let fs = parseFloat(getComputedStyle(b).fontSize);
   while (b.scrollWidth > b.clientWidth + 1 && fs > 13) b.style.fontSize = --fs + 'px';
 }
-const ansText = q => q.word ? `${q.miss || q.text} = ${q.ans}` : q.text.replace('?', q.ans);
+const ansText = q => q.word ? `${q.miss || q.text} = ${q.ans}` : q.sol || q.text.replace('?', q.ans);
 const mMult = () => Math.min(5, 1 + Math.floor(mth.streak / 3));
 function mathLives() { $('lives').innerHTML = '♥'.repeat(mth.lives) + `<i>${'♥'.repeat(3 - mth.lives)}</i>`; }
 function setupMath() {
@@ -2625,13 +2803,13 @@ function updateMath(dt) {
 function mathOver() {
   state = 'over'; $('mathQ').hidden = true;
   const sc = mth.score, es = pack === 'es';
-  const prev = es ? esBestOf(esSet.diff) : xBest, isBest = sc > prev, d = esSet.diff;
+  const d = es ? esSet.diff : xSet.diff, prev = es ? esBestOf(d) : xBestOf(d), isBest = sc > prev;
   $('overTitle').textContent = L('OUT OF\nLIVES', 'SIN\nVIDAS');
   $('final').textContent = sc;
   $('best2').textContent = Math.max(sc, prev);
-  $('lBest').textContent = L('BEST', 'RÉCORD') + (es ? ` (${L(...ES_DNAME[esSet.diff])})` : '');
-  showMissed(es ? mth.missed : []);
-  offerSave(isBest, () => es ? setEsBest(d, sc) : saveXBest(sc), 'best2', prev, sc, 'newBest', 'noSave');
+  $('lBest').textContent = L('BEST', 'RÉCORD') + (es ? ` (${L(...ES_DNAME[esSet.diff])})` : ` (${d.toUpperCase()})`);
+  showMissed(mth.missed);
+  offerSave(isBest, () => es ? setEsBest(d, sc) : setXBest(d, sc), 'best2', prev, sc, 'newBest', 'noSave');
   if (tracking()) {
     pendingTrack = trackRun('OUT OF LIVES');
     $('iSave').hidden = !pendingTrack;
@@ -2646,7 +2824,7 @@ function mathOver() {
 // Game over: the words you got wrong, with the right answers
 function showMissed(list) {
   const box = $('missed'); box.hidden = !list.length; $('ovOver').classList.toggle('ms', !!list.length); if (!list.length) return;
-  $('missedT').textContent = L('MISSED WORDS', 'PALABRAS FALLADAS'); $('lesson').hidden = true;
+  $('missedT').textContent = pack === 'es' ? L('MISSED WORDS', 'PALABRAS FALLADAS') : 'MISSED QUESTIONS'; $('lesson').hidden = true;
   $('missedTip').hidden = !list.some(lessonOf); $('missedTip').textContent = L('Tap ? to learn why.', 'Toca ? para ver por qué.');
   const tb = $('missedL'); tb.replaceChildren();
   for (const q of list) {
@@ -3402,7 +3580,7 @@ addEventListener('keydown', e => {
   const d = (e.key === 'ArrowLeft' || e.key === 'a') ? -1 : (e.key === 'ArrowRight' || e.key === 'd') ? 1 : 0;
   if (d) { if (off && air <= 0) keyDir = d; else if (!e.repeat) shift(d); }
   else if ((e.key === ' ' || e.key === 'Enter') && !$('lesson').hidden) $('lesson').hidden = true;   // close a lesson first
-  else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') $('ovEs').classList.contains('on') ? esStart() : ($('ovSongs').classList.contains('on') || $('ovReset').classList.contains('on')) ? 0 : startMode('endless'); else { audio(); startOrResume(); } }
+  else if (e.key === ' ' || e.key === 'Enter') { if (state === 'title') $('ovEs').classList.contains('on') ? esStart() : $('ovMath').classList.contains('on') ? mathStart() : ($('ovSongs').classList.contains('on') || $('ovReset').classList.contains('on')) ? 0 : startMode('endless'); else { audio(); startOrResume(); } }
   else if (e.key === 'm' && state === 'title' && $('ovTitle').classList.contains('on')) openSongs();
   else if (e.key === 'p' || e.key === 'Escape') togglePause();
   else if (e.key === 'o') toggleOff();
@@ -3427,13 +3605,46 @@ $('bEndless').addEventListener('click', () => startMode('endless'));
 $('bMusic').addEventListener('click', openSongs);
 $('mspd').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { spd.music = +b.dataset.k; saveSpd(); openSongs(); } });
 $('songList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pickSong(+b.dataset.i); startMode('music'); } });
-$('bMath').addEventListener('click', () => startMode('math', 'math'));
+$('bMath').addEventListener('click', openMathSetup);
+// The MATH setup screen (difficulty + question types), same look as the Spanish one
+function openMathSetup() { menuMan = null; drawMathSetup(); show('ovMath'); }
+function drawMathSetup() {
+  const dcol = {easy: '#7fe07f', medium: '#ffd23f', hard: '#ff7a6a', climb: '#7fd0ff'};
+  $('mDiff').replaceChildren(...X_DIFFS.map(d => {
+    const b = document.createElement('button'), n = document.createElement('span'), sm = document.createElement('small');
+    b.dataset.d = d; b.className = xSet.diff === d ? 'on' : ''; n.textContent = d.toUpperCase(); if (xSet.diff !== d) n.style.color = dcol[d];
+    sm.textContent = 'BEST ' + (xBestOf(d) || '-'); b.append(n, sm); return b;
+  }));
+  const box = on => { const x = document.createElement('span'); x.className = 'bx' + (on ? ' x' : ''); x.textContent = on ? '✓' : ''; return x; };
+  const sa = document.createElement('button'); sa.className = 'all'; sa.dataset.t = 'all'; sa.append(box(XTYPES.every(t => xSet.types.includes(t.id))), 'SELECT ALL');
+  $('mTypes').replaceChildren(sa, ...XTYPES.map(t => {
+    const b = document.createElement('button'), on = xSet.types.includes(t.id), sp = document.createElement('span'), sm = document.createElement('small');
+    b.dataset.t = t.id; b.className = on ? '' : 'off'; sp.textContent = t.en; if (on) sp.style.color = t.col; sm.textContent = t.ex; sp.append(sm);
+    b.append(box(on), sp); return b;
+  }));
+  const info = $('mInfo'); info.textContent = X_INFO[xSet.diff];
+  if (!xSet.types.length) { const i = document.createElement('i'); i.textContent = 'Tick at least one question type.'; info.append(i); }
+}
+function mathStart() {
+  if (!xSet.types.length) { drawMathSetup(); wrongNote(); return; }
+  xRecent = []; startMode('math', 'math');
+}
+$('mDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; xSet.diff = b.dataset.d; saveXSet(); drawMathSetup(); beep(660, .05, 'triangle', .06); });
+$('mTypes').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.dataset.t;
+  if (id === 'all') xSet.types = XTYPES.every(t => xSet.types.includes(t.id)) ? [] : XTYPES.map(t => t.id);
+  else xSet.types = xSet.types.includes(id) ? xSet.types.filter(x => x !== id) : XTYPES.map(t => t.id).filter(x => x === id || xSet.types.includes(x));
+  saveXSet(); drawMathSetup(); beep(520, .04, 'square', .04);
+});
+$('mGo').addEventListener('click', () => { audio(); mathStart(); });
 $('bSpan').addEventListener('click', openEsSetup);
 // ---------- Reset high scores (Batch 5) ----------
 // One row per saved best. A reset clears only this phone's saved best (a song loses its score AND grade).
 const RESETS = [
   {h: null, name: 'OVERTAKE', label: 'OVERTAKE', get: () => best, clear() { best = 0; try { localStorage.removeItem('overtake-best'); } catch (e) {} $('best1').textContent = $('best2').textContent = 0; }},
-  {h: null, name: 'MATH', label: 'MATH', get: () => xBest, clear() { xBest = 0; try { localStorage.removeItem('overtake-xbest'); } catch (e) {} $('xbest1').textContent = '-'; }},
+  ...['easy', 'medium', 'hard', 'climb'].map((d, i) => ({h: i ? null : 'MATH', name: d.toUpperCase(), label: 'MATH · ' + d.toUpperCase(),
+    get: () => xBestOf(d), clear() { setXBest(d, 0); if (d === 'climb') try { localStorage.removeItem('overtake-xbest'); } catch (e) {} }})),
   ...SONGS.map((sg, i) => ({h: i ? null : 'MUSIC', name: sg.name, label: 'MUSIC · ' + sg.name,
     get: () => mBests[sg.id] ? mBests[sg.id].score : 0, grade: () => mBests[sg.id]?.grade,
     clear() { delete mBests[sg.id]; try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); if (sg.id === 'desert') localStorage.removeItem('overtake-mbest'); } catch (e) {} }})),
@@ -3542,8 +3753,8 @@ function quitToMenu() {
   let sc = 0, isBest = false, fn = null;
   if (mode === 'endless') { sc = score(); isBest = sc > best; fn = () => saveBest(sc); }
   else if (mode === 'math') {
-    const es = pack === 'es', d = esSet.diff; sc = mth.score;
-    isBest = sc > (es ? esBestOf(d) : xBest); fn = () => es ? setEsBest(d, sc) : saveXBest(sc);
+    const es = pack === 'es', d = es ? esSet.diff : xSet.diff; sc = mth.score;
+    isBest = sc > (es ? esBestOf(d) : xBestOf(d)); fn = () => es ? setEsBest(d, sc) : setXBest(d, sc);
   } else if (mode === 'music' && curSong) {
     const id = curSong.id, old = mBests[id]; sc = song.score; isBest = sc > (old?.score || 0);
     fn = () => { mBests[id] = {score: sc, grade: old?.grade || '-'}; try { localStorage.setItem('overtake-mbests', JSON.stringify(mBests)); } catch (e) {} };   // unfinished song: keep the grade from a finished run (if any)
@@ -3598,7 +3809,7 @@ function start(data) {
   $('best1').textContent = $('best2').textContent = best;
 
   try { xBest = +localStorage.getItem('overtake-xbest') || 0; } catch (e) {}
-  $('xbest1').textContent = xBest || '-';
+  showXBest();
   try { esBest = +localStorage.getItem('overtake-esbest') || 0; } catch (e) {}
   $('esbest1').textContent = Math.max(esBest, ...Object.values(esBests)) || '-';
   fit();

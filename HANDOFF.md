@@ -33,7 +33,7 @@ Chat log:
 - A01-05: Batches 5–6 · Reset bests + more words: built Batch 5 (reset high scores) and Batch 6 (361 words); handed off to A01-06 for Batch 7
 - A01-06: Batch 7 · Tracking + location words: built Batch 7 (tracking export + "i" buttons, place words, pause icon, menu clean-up, icons behind overlays) and rewrote the friends' guide; handed off to A01-07
 - A01-07: Batch 8 · Mixed question types
-- A01-08: Should Spanish become its own app? (discussion only, ran alongside A01-07; no game code changed)
+- A01-08: Spanish split plan + Batch 9 (Math levels & 12 question types, built on a test branch on top of Batch 8)
 
 ## 1. What the app is
 
