@@ -21,6 +21,18 @@ Not being built yet, but nothing we build now should make these harder:
   5. Keep recording each word right/wrong per run; a future in-app "words mastered" view would be built on that.
 - If a request would break one of these, say so to the owner before building it.
 - **Language order (owner, 2026-12-20, A01-08), for future reference:** 1 French, 2 German, 3 Swedish, 4 Korean, 5 Mandarin, 6 Swahili, 7 Tagalog, 8 Russian, 9 Portuguese. **Start with the first 4** (planning in A01-08).
+- **WORD ROAD SPLIT PLAN (decided by the owner, 2026-12-20, A01-08). Do this NEXT, in a new chat `A02-01`.**
+  - **Order:** split first (on a test branch, owner tests), then French, German, Swedish, Korean.
+  - **Repo:** a new repo `mjmpercussion-s/word-road` (owner creates it; must be PUBLIC for the free GitHub Pages play link). Play link will be `https://mjmpercussion-s.github.io/word-road/`. Same github.io address as this game, so saved bests and the tracking link should carry over (CHECK this).
+  - **Word Road (A02)** = a copy of `index.html` trimmed to the road/car + Spanish, with a **language picker** built in from day one. Moves over whole: `words.csv`, `verbs.csv`, `questions.csv`, `tools/syncwords.py`, `tools/tracking/Code.gs`, tracking code + "i" buttons, places/scenery/flags, shuffled trip order, location tag, Explain lessons, Spanish setup screen.
+  - **This game (A01)** then removes Spanish (keeps Overtake, Freestyle, Music, Math). Its SPANISH menu button becomes a link to Word Road; Word Road's menu links back. (On Google Play later: open the other app, or its store page.)
+  - **Keep** the existing Spanish saved-data names (bests, settings, tracking link) so nothing is lost. New languages get new names.
+  - **One word file per language** (e.g. `words-fr.csv`), same columns as `words.csv`.
+  - **First 4 new languages: words only** (owner's choice): about 150 words each, same 10 categories, Easy/Medium/Hard/CLIMB, translate both ways, missed-words list. Question types, numbers, articles, trip stops come later, one language at a time.
+  - **Korean:** Hangul + sound-out, e.g. 사과 (sagwa).
+  - **Tracking sheet:** add a "Language" column (only ADD columns). Friends' guide: play link must change to Word Road's.
+  - **Proofreading:** every new language needs a native speaker to check the words before friends use it.
+  - Rough size (estimate, not measured): split ~3–4 h; each words-only language ~1 h.
 
 ## Reminders for the owner (Claude must bring these up)
 - **Batch 4:** tested by the owner on their phone and approved (2026-12-19), plus the × follow-up.
@@ -111,7 +123,7 @@ Not being built yet, but nothing we build now should make these harder:
 
 - **Shuffled trip order (owner, 2026-12-20, A01-08): LIVE.** Owner: Peru stops may be in any order (fine as is). Each Spanish run starts at a random stop and visits all 6 stops once in a random order before any repeats; then a new order (never the same stop twice in a row). Note: the run still starts at its first stop without a "BIENVENIDOS" scene (as before with México), and Cusco → Aguas Calientes → Machu Picchu is no longer always in travel order.
 
-- **Subtle location line (owner, 2026-12-20, A01-08): BUILT on the test branch `claude/tender-ramanujan-ivc9sk`, NOT live yet.** Owner wanted a non-intrusive way to see the starting stop. The current stop (e.g. "CUSCO, PERÚ") shows in small, dim grey text on the LEVEL line at the bottom of the question box, Spanish only, all run long (updates after each arrival). Doesn't make the box taller; wraps under LEVEL if the line is long.
+- **Location tag (owner, 2026-12-20, A01-08): BUILT on the test branch `claude/tender-ramanujan-ivc9sk`, NOT live yet.** First try (dim text on the LEVEL line) was too subtle; owner asked for slightly more noticeable, elsewhere, with a little flag. Now: a small dark tag above LIVES (bottom-left) with the country's flag + the stop's name (e.g. 🇵🇪 CUSCO / PERÚ), Spanish only, all run long, updates after each arrival. Owner to test, then "merge".
 
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.

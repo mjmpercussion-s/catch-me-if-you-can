@@ -81,7 +81,13 @@ button svg{display:block;margin:auto}
 #stage.es .ov p,#stage.es .ov button,#stage.es #pop,#stage.es #modeCard h2,#stage.es #modeCard p,#stage.es #mathQ .pre,#stage.es #mathQ small,#stage.es #spd,#stage.es #dir{font-family:var(--clear);font-weight:800}
 #stage.es #pop{font-size:20px}
 #hyper[hidden],#pause[hidden]{display:none}
-#stage.onmenu #hud .left,#stage.onmenu #hud2{visibility:hidden}   /* menus: no score, power or mph */
+#locTag{position:absolute;z-index:2;left:10px;bottom:calc(env(safe-area-inset-bottom) + 78px);display:flex;align-items:center;gap:6px;padding:4px 7px 4px 5px;background:#1b1420b0;border:1px solid #fff8ec40;pointer-events:none;opacity:.9}   /* where you are on the trip: easy to find, easy to ignore */
+#locTag[hidden]{display:none}
+#locTag svg{width:21px;height:14px;flex:none;box-shadow:0 0 0 1px #0006}
+#locTag span{display:flex;flex-direction:column;font:800 11px/1.15 var(--clear);color:#fff8ec;letter-spacing:.5px;white-space:nowrap}
+#locTag small{font:700 9px/1.2 var(--clear);color:#d8c8b8}
+#locTag small:empty{display:none}
+#stage.onmenu #hud .left,#stage.onmenu #hud2,#stage.onmenu #locTag{visibility:hidden}   /* menus: no score, power or mph */
 #stage.onmenu #dirt{display:none}
 #hyper.on{background:var(--gold);color:#1b1420}
 #dirtOv{position:absolute;z-index:1;left:0;right:0;top:44%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;pointer-events:none;text-shadow:3px 3px 0 #000;text-align:center}
@@ -148,8 +154,6 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #arrive .aban small:empty{display:none}
 #boards div{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff8ec;color:#1b1420;border:2px solid #1b1a22;box-shadow:2px 2px 0 #0008;white-space:nowrap;line-height:1.08;font-family:var(--clear);font-weight:800}
 #mathQ .pre{display:block;font-size:9px;color:#d8c8b8;margin-bottom:8px}
-#mloc{display:inline-block;font:600 10px var(--clear);letter-spacing:1px;color:#d8c8b8;opacity:.6;margin-left:10px;white-space:nowrap}   /* where you are on the trip: there if you look, easy to ignore */
-#mloc:empty{display:none}
 #mathQ{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);margin:0 auto;width:fit-content;max-width:62%;text-align:center;background:#1b1420d8;border:2px solid var(--gold);padding:10px 12px 8px;box-shadow:3px 3px 0 #000a;pointer-events:none}
 #mathQ[hidden]{display:none}
 #mathQ.pp{padding-top:26px}
@@ -388,6 +392,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
       <button id="hyper" aria-label="Hyper speed" aria-pressed="false" hidden>HYPER</button>
     </div>
   </div>
+  <div id="locTag" hidden><svg viewBox="1 -40 24 16"><use id="locFlag" href="#f-mx" x="-2" y="-41" width="28" height="42"/></svg><span><b id="locName"></b><small id="locSub"></small></span></div>
   <div id="hud2">
     <div class="stat" id="powLabel">POWER<div id="segs"></div></div>
     <div class="stat" id="comboBox" hidden>COMBO<b id="combo">0</b></div>
@@ -2491,6 +2496,11 @@ function nextStop() {
   if (++mth.leg >= mth.route.length) { mth.route = newRoute(mth.route[mth.route.length - 1]); mth.leg = 0; }
   return mth.route[mth.leg];
 }
+function showLoc() {                             // the little flag + place name above LIVES (Spanish only)
+  const on = mode === 'math' && pack === 'es'; $('locTag').hidden = !on; if (!on) return;
+  const p2 = PLACES[mth.place || 0], f = p2.icons.find(id => id.startsWith('f-')) || 'f-mx';
+  $('locFlag').setAttribute('href', '#' + f); $('locName').textContent = p2.name; $('locSub').textContent = p2.sub;
+}
 function arrive(i) {
   // A framed box over most of the screen; the road, traffic and your car keep moving around it (car stays visible below)
   const pl2 = PLACES[i], a = $('arrive'), r = stage.getBoundingClientRect();
@@ -2733,7 +2743,6 @@ function qLabel() {
   else $('mq').textContent = q.text;
   fitQ();
   $('mlv').textContent = `${L('LEVEL', 'NIVEL')} ${mLevel()}` + (mth.streak >= 3 ? `  ${L('STREAK', 'RACHA')} x${mMult()}` : '');
-  if (pack === 'es') { const lo = document.createElement('span'); lo.id = 'mloc'; lo.textContent = placeName(mth.place); $('mlv').append(lo); }   // on the LEVEL line, so the box doesn't grow
 }
 // Shrink the question text if a long word (e.g. DAY OF THE DEAD) doesn't fit its box
 function fitQ() {
@@ -2751,7 +2760,7 @@ function setupMath() {
   $('typeCard').classList.remove('on'); $('mathQ').classList.remove('dim');
   clearIcons(); endArrive();
   pl = 1; px = tx = LANES[1];
-  mathLives(); mathGate();
+  mathLives(); mathGate(); showLoc();
 }
 function burst(x, y, cols, n = 18) {
   for (let i = 0; i < n; i++) {
@@ -2796,7 +2805,7 @@ function updateMath(dt) {
   }
   if (M.arr > 0) {                               // arriving somewhere new: no questions until the scene has played
     M.arr -= dt;
-    if (M.place !== M.goPlace && M.arr < 2.5) M.place = M.goPlace;   // new roadside scenery from here on (old icons scroll away)
+    if (M.place !== M.goPlace && M.arr < 2.5) { M.place = M.goPlace; showLoc(); }   // new roadside scenery from here on (old icons scroll away)
     if (M.arr <= 0) endArrive();
   }
   if (pack === 'es') { spawnIcon(dt); for (const ic of icons) ic.y += v * dt; icons = icons.filter(ic => { if (ic.y < H + 20) return true; ic.el.remove(); return false; }); }
@@ -3452,7 +3461,7 @@ function setMuted(m) {
 
 // ---------- Controls ----------
 function startMode(m, pk = pack) {
-  mode = m; pack = pk; audio(); setRoad(m === 'math');
+  mode = m; pack = pk; audio(); setRoad(m === 'math'); $('locTag').hidden = true;
   $('dirt').hidden = $('powLabel').hidden = m !== 'endless';
   $('comboBox').hidden = m !== 'music';
   $('mathBox').hidden = $('mathQ').hidden = $('spd').hidden = m !== 'math';
@@ -3476,6 +3485,7 @@ function startMode(m, pk = pack) {
 }
 function toMenu() {
   commitSave(); $('qsave').hidden = true;
+  $('locTag').hidden = true;
   stopSong(); stopMusic(); state = 'title'; cars = []; parts = []; $('mathQ').hidden = true; mth.gates = []; $('boards').innerHTML = ''; clearIcons(); endArrive(); off = false; resume = 0; zoom = 1; dirtIn = 0; offUI(); showOffTip(null); tipNow = null;
   menuMan = {st: 'wave', t: 0, dir: -1, x: 0, y: 0}; setRoad(false); $('mphBox').hidden = false; $('qbtns').hidden = true; mode = 'endless'; applyLang();
   show('ovTitle');
