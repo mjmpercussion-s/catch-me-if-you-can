@@ -35,7 +35,7 @@ Not being built yet, but nothing we build now should make these harder:
 - **Later:** the voice test for items 10–11 (pronunciation, listening mode).
 - **Word proofreading:** Batch 6 added the words (361 total). Ask the owner to have someone who speaks Spanish skim `words.csv`. **Also `verbs.csv` and `questions.csv` (Batch 8)**, especially the irregular verbs, the ser/estar sentences and the accent sentences.
 - **Proofreading also covers the lessons** (`LESSONS` in `index.html`) and the `why` column in `questions.csv`.
-- **Batch 9 (Math):** tested by the owner and approved (2026-12-20, A01-08). Waiting only for Batch 8 to go live; merge order Batch 8 first, then Batch 9.
+- **Batch 8 + Batch 9 (Math): LIVE (2026-12-20, A01-08).** Owner tested "enough to send it live" and will keep testing while using it; report anything odd.
 - **Batch 8a + 8b test:** owner to play the test link on their phone, look at the new screens (no mockups were shown), then say "merge" to make it live.
 
 ## Status
@@ -76,7 +76,7 @@ Not being built yet, but nothing we build now should make these harder:
   - **Done in A01-04 (Google Drive):** folder `Matt > App Development` (owner may reorganize later) holds the owner's sheet "Spanish Tracking – Matt" (tabs Runs + Words with headers) and a Google Doc "Spanish Tracking – Setup Guide for Friends (DRAFT)": friends make their own sheet in their own account. Its Step 6 (connecting the phone) is a placeholder until Batch 7. Owner still has to paste the script + deploy (Apps Script can't be done by Claude's connectors).
 - **Batch 8 split (owner, 2026-12-20, A01-07, while driving):** 8a = question-type system + conjugation + tense; 8b = the other types; 8c = visuals (item 14b). Owner couldn't look at mockups, so 8a + 8b were built with simple looks matching the Spanish setup screen (owner checks later and asks for changes); **8c waits until the owner can see a mockup.**
   - **New way of working (owner):** build on a **test branch** (`batch8`), not `main`, so the live game doesn't change until the owner says so. Save to GitHub after each step. Test copy link (plays on a phone): `https://raw.githack.com/mjmpercussion-s/catch-me-if-you-can/batch8/index.html` (it's a different web address, so it has its own bests and is never tracked).
-- **Batch 8a + 8b: BUILT on the test branch `batch8` (2026-12-20, A01-07), NOT live yet.** Owner to test, then say "merge" to put it live.
+- **Batch 8a + 8b: LIVE (2026-12-20, merged in A01-08).** Owner to test, then say "merge" to put it live.
   - 10 question types: TRANSLATE, CONJUGATE, WHICH TENSE?, OPPOSITES, SER OR ESTAR?, EL OR LA?, NUMBERS, QUESTION WORDS, PHRASES, ACCENTS. Each has its own colour (box border + big label on top of the question box; label only shows when 2+ types are on).
   - Settings: a "QUESTION TYPES" button on the SPANISH setup screen opens a pop-up with a checkbox per type (+ SELECT ALL, colour, one example each). Remembered. **Default: all types on** (also for players who already had saved settings). The word categories now only apply to TRANSLATE (greyed out when it's off).
   - Runs of 3–5 of the same type; a "NEXT: <type>" card (type colour + example) when it changes. Wrong answers always come from the same type.
@@ -87,19 +87,19 @@ Not being built yet, but nothing we build now should make these harder:
   - Sentence questions get +1.2 s reading time, verb questions +0.6 s.
   - Tracking: each word row now has a "Question type" column, each run a "Question types" column (`tools/tracking/Code.gs` updated; the owner hasn't deployed it yet, so nothing to redo).
   - Tested: syntax, load check, traffic sim (0 crashes), 16,000 generated questions (no blanks, no duplicate answers, no ambiguous tense pairs), phone-size playthroughs with screenshots, settings pop-up, Math mode unchanged.
-- **Batch 8c: BUILT on the test branch `batch8` (2026-12-20, A01-07), NOT live yet.** Owner said go without a mockup (driving); built as Claude's best guess, to review together with 8a + 8b before merging.
+- **Batch 8c: LIVE (2026-12-20, merged in A01-08).** Owner said go without a mockup (driving); built as Claude's best guess, to review together with 8a + 8b before merging.
   - Two new trip stops after Machu Picchu: **SEVILLA, ESPAÑA** (white houses with tile roofs, a bell tower, orange and olive trees, Spanish flag) and **SAN JUAN, PUERTO RICO** (colourful houses, palm trees, beach and sea, the old fort's lookout tower, Puerto Rico flag). The trip now loops after 6 stops (every 10 right answers = next stop). `place` column accepts Sevilla / San Juan (no place words for them yet).
   - Roadside road signs with each country's real wording: **ALTO** + **TOPE** (speed bump) in Mexico, **PARE** in Peru and Puerto Rico, **STOP** in Spain, plus a yellow **CURVA** sign everywhere.
   - **Papel picado** (row of coloured cut-paper flags) along the top of the question box, Spanish mode only, all stops (it's Mexican; owner may want it only in Mexico).
   - Tested: syntax, load check, traffic sim (0 crashes), question check (0 problems), screenshots of both new arrival scenes, roadside signs and the trim.
-- **Item 12 "Explain" button: BUILT on the test branch `batch8` (2026-12-20, A01-07), NOT live yet.** Owner said go (driving); Claude's best guess, to review with Batch 8.
+- **Item 12 "Explain" button: LIVE (2026-12-20, merged in A01-08).** Owner said go (driving); Claude's best guess, to review with Batch 8.
   - Game-over MISSED WORDS list: a round "?" button on each missed question that has a lesson, plus "Tap ? to learn why." Tapping opens a lesson pop-up (GOT IT or tap outside to close); it never starts a retry.
   - 14 lessons: the 4 tenses (endings table + THAT verb's 5 forms, irregular forms in orange with "IRREGULAR, so learn these forms"), ser/estar, el/la, numbers, question words, accents, and for TRANSLATE: days, months, colours, family, verbs. Region-tagged words also get a line explaining the tag.
   - New optional `why` column in `questions.csv`: 67 one-line explanations for that exact question (all ser/estar and accent rows, the tricky el/la nouns, the hard question words), shown at the top of the lesson in gold.
   - No lesson yet for OPPOSITES, PHRASES or ordinary TRANSLATE words (no "?" button there). Lessons are in English only.
   - Tested: syntax, load check, traffic sim (0 crashes), question check, a forced game over with 7 missed types (6 "?" buttons, each opens, retry not triggered).
 
-- **Batch 9 · Math levels + question types: BUILT on the test branch `claude/tender-ramanujan-ivc9sk` (2026-12-20, A01-08), on top of Batch 8, NOT live yet.** Owner asked for it while Batch 8 waits for testing. No mockup: the new screen copies the Spanish setup look. Goes live only after Batch 8 is merged and the owner says "merge".
+- **Batch 9 · Math levels + question types: DONE, LIVE (2026-12-20, A01-08), merged together with Batch 8.** Owner asked for it while Batch 8 waits for testing. No mockup: the new screen copies the Spanish setup look. Goes live only after Batch 8 is merged and the owner says "merge".
   - MATH on the menu now opens a **MATH setup screen**: EASY / MEDIUM / HARD / CLIMB (each with its own best; **CLIMB = the old Math mode and keeps the old Math best**) + 12 question-type checkboxes with SELECT ALL, remembered between visits.
   - Types: Add, Subtract, Times, Divide, Missing number, Fractions (of a number, which is bigger, add same bottom, simplest form), Percents, Order of operations, Squares & roots (cubes on Hard), Negatives, Decimals, Rounding. Each has Easy/Medium/Hard versions. Wrong answers are believable, often the classic mistake (e.g. 2+3×4 worked left to right, 0.3×0.4 = 1.2, n² = n×2).
   - **First time ticked: Add, Subtract, Times, Divide, Missing number** (close to the old Math). Owner can tick the rest.
