@@ -10,6 +10,17 @@ Read this together with `HANDOFF.md`. This file is the **single source of truth*
 - Ask when unclear; never guess. Be blunt about problems.
 - **Watch the chat's context size.** At the end of each batch (or sooner if the chat gets long), tell the owner if it's time to start a fresh chat, and make sure everything is saved here and in `HANDOFF.md` first.
 
+## Long-term direction: check every new piece of work against this (owner, 2026-12-20, A01-08)
+Not being built yet, but nothing we build now should make these harder:
+- **Spanish will become its own app, "Word Road" (temp name, A02)**, after Batch 8. Games app keeps Overtake, Freestyle, Music, Math. The two apps link to each other from their menus. Word Road may add other languages later.
+- **Rules for new work until then:**
+  1. Keep new Spanish code grouped in the Spanish sections. Avoid adding more "is this Spanish?" checks inside shared game code (traffic, car, sound, controls).
+  2. Keep word data language-neutral where it's cheap (a new language should mostly mean a new word file, not new code).
+  3. Tracking sheet: only ADD columns, never rename or reorder them, so old rows and friends' sheets keep working.
+  4. Never rename saved-data names on the phone (bests, settings, tracking link), so nothing is lost when the apps split.
+  5. Keep recording each word right/wrong per run; a future in-app "words mastered" view would be built on that.
+- If a request would break one of these, say so to the owner before building it.
+
 ## Reminders for the owner (Claude must bring these up)
 - **Batch 4:** tested by the owner on their phone and approved (2026-12-19), plus the × follow-up.
 - **Batch 5 (reset high scores):** owner to test on their phone.
