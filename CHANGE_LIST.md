@@ -20,6 +20,7 @@ Not being built yet, but nothing we build now should make these harder:
   4. Never rename saved-data names on the phone (bests, settings, tracking link), so nothing is lost when the apps split.
   5. Keep recording each word right/wrong per run; a future in-app "words mastered" view would be built on that.
 - If a request would break one of these, say so to the owner before building it.
+- **Language order (owner, 2026-12-20, A01-08), for future reference:** 1 French, 2 German, 3 Swedish, 4 Korean, 5 Mandarin, 6 Swahili, 7 Tagalog, 8 Russian, 9 Portuguese. **Start with the first 4** (planning in A01-08).
 
 ## Reminders for the owner (Claude must bring these up)
 - **Batch 4:** tested by the owner on their phone and approved (2026-12-19), plus the × follow-up.
