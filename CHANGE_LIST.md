@@ -110,6 +110,8 @@ Not being built yet, but nothing we build now should make these harder:
 
 - **Shuffled trip order (owner, 2026-12-20, A01-08): LIVE.** Owner: Peru stops may be in any order (fine as is). Each Spanish run starts at a random stop and visits all 6 stops once in a random order before any repeats; then a new order (never the same stop twice in a row). Note: the run still starts at its first stop without a "BIENVENIDOS" scene (as before with México), and Cusco → Aguas Calientes → Machu Picchu is no longer always in travel order.
 
+- **Subtle location line (owner, 2026-12-20, A01-08): BUILT on the test branch `claude/tender-ramanujan-ivc9sk`, NOT live yet.** Owner wanted a non-intrusive way to see the starting stop. The current stop (e.g. "CUSCO, PERÚ") shows in small, dim grey text on the LEVEL line at the bottom of the question box, Spanish only, all run long (updates after each arrival). Doesn't make the box taller; wraps under LEVEL if the line is long.
+
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.
   - Rejected after mockups: 3 answers (the car would start on the middle answer by default; "you must move first" was judged clunky), staggered boards, trapezoid boards.

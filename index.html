@@ -148,6 +148,8 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #arrive .aban small:empty{display:none}
 #boards div{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff8ec;color:#1b1420;border:2px solid #1b1a22;box-shadow:2px 2px 0 #0008;white-space:nowrap;line-height:1.08;font-family:var(--clear);font-weight:800}
 #mathQ .pre{display:block;font-size:9px;color:#d8c8b8;margin-bottom:8px}
+#mloc{display:inline-block;font:600 10px var(--clear);letter-spacing:1px;color:#d8c8b8;opacity:.6;margin-left:10px;white-space:nowrap}   /* where you are on the trip: there if you look, easy to ignore */
+#mloc:empty{display:none}
 #mathQ{position:absolute;z-index:2;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);margin:0 auto;width:fit-content;max-width:62%;text-align:center;background:#1b1420d8;border:2px solid var(--gold);padding:10px 12px 8px;box-shadow:3px 3px 0 #000a;pointer-events:none}
 #mathQ[hidden]{display:none}
 #mathQ.pp{padding-top:26px}
@@ -2731,6 +2733,7 @@ function qLabel() {
   else $('mq').textContent = q.text;
   fitQ();
   $('mlv').textContent = `${L('LEVEL', 'NIVEL')} ${mLevel()}` + (mth.streak >= 3 ? `  ${L('STREAK', 'RACHA')} x${mMult()}` : '');
+  if (pack === 'es') { const lo = document.createElement('span'); lo.id = 'mloc'; lo.textContent = placeName(mth.place); $('mlv').append(lo); }   // on the LEVEL line, so the box doesn't grow
 }
 // Shrink the question text if a long word (e.g. DAY OF THE DEAD) doesn't fit its box
 function fitQ() {
