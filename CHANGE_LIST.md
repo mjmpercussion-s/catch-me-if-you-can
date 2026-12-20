@@ -108,6 +108,8 @@ Not being built yet, but nothing we build now should make these harder:
   - HIGH SCORES screen: Math now has Easy/Medium/Hard/CLIMB rows.
   - Checked: 108,000 generated questions, every answer verified by a script (0 wrong); phone-size screenshots; syntax, load check, fairness sim (0 crashes in 20).
 
+- **Shuffled trip order (owner, 2026-12-20, A01-08): BUILT on the test branch `claude/tender-ramanujan-ivc9sk`, NOT live yet.** Each Spanish run starts at a random stop and visits all 6 stops once in a random order before any repeats; then a new order (never the same stop twice in a row). Note: the run still starts at its first stop without a "BIENVENIDOS" scene (as before with México), and Cusco → Aguas Calientes → Machu Picchu is no longer always in travel order.
+
 ## Final decisions already built (don't undo)
 - **Answer layout (Math and Spanish):** 2 answers only. A narrow middle lane (just wider than the car), wide side lanes, rectangle boards centred on their lanes and spilling a little onto the desert, two-line wrap for long answers, and the barrier just **below** the boards.
   - Rejected after mockups: 3 answers (the car would start on the middle answer by default; "you must move first" was judged clunky), staggered boards, trapezoid boards.

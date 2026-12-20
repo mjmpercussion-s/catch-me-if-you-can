@@ -2479,6 +2479,16 @@ function spawnIcon(dt) {
 function placeIcons() {
   for (const ic of icons) Object.assign(ic.el.style, {left: (OX + ic.x - ic.w / 2) * S + 'px', top: (ic.y - ic.h) * S + 'px', width: ic.w * S + 'px', height: ic.h * S + 'px'});
 }
+// Each run visits every stop once, in a new random order; after the last one, a fresh order (never the same stop twice in a row)
+function newRoute(last) {
+  let r;
+  do { r = PLACES.map((_, i) => i); for (let i = r.length - 1; i > 0; i--) { const j = ri(0, i); [r[i], r[j]] = [r[j], r[i]]; } } while (r[0] === last && r.length > 1);
+  return r;
+}
+function nextStop() {
+  if (++mth.leg >= mth.route.length) { mth.route = newRoute(mth.route[mth.route.length - 1]); mth.leg = 0; }
+  return mth.route[mth.leg];
+}
 function arrive(i) {
   // A framed box over most of the screen; the road, traffic and your car keep moving around it (car stays visible below)
   const pl2 = PLACES[i], a = $('arrive'), r = stage.getBoundingClientRect();
@@ -2734,7 +2744,7 @@ function mathLives() { $('lives').innerHTML = '♥'.repeat(mth.lives) + `<i>${'�
 function setupMath() {
   $('boards').innerHTML = ''; esRecent = [];
   mth = {gates: [], cur: null, lives: 3, score: 0, correct: 0, asked: 0, streak: 0, bestStreak: 0, missed: [], log: [], T: 6, v: 40, next: 0, glide: false, lock: 0, endIn: 0, place: 0, arr: 0, goPlace: 0, type: 'tr', runLeft: 99, card: 0};
-  if (pack === 'es') { qRecent = []; mth.type = nextType(null); mth.runLeft = ri(3, 5); }
+  if (pack === 'es') { qRecent = []; mth.type = nextType(null); mth.runLeft = ri(3, 5); mth.route = newRoute(-1); mth.leg = 0; mth.place = mth.goPlace = mth.route[0]; }
   $('typeCard').classList.remove('on'); $('mathQ').classList.remove('dim');
   clearIcons(); endArrive();
   pl = 1; px = tx = LANES[1];
@@ -2770,7 +2780,7 @@ function updateMath(dt) {
       pop(`${L('CORRECT!', '¡CORRECTO!')} +${pts}` + (M.streak >= 3 ? `  x${mMult()}` : ''));
       burst(LANES[lane], gt.y, ['#ffd23f', '#fff8ec', '#4fa548']); gt.broke = lane;
       beep(660, .08, 'triangle', .1); beep(990, .14, 'triangle', .08);
-      if (pack === 'es' && M.correct % 10 === 0) arrive((M.place + 1) % PLACES.length);
+      if (pack === 'es' && M.correct % 10 === 0) arrive(nextStop());
       if (M.correct % 5 === 0 && mLevel() > 1) setTimeout(() => state === 'play' && mode === 'math' && pop(L(`LEVEL ${mLevel()}!`, `¡NIVEL ${mLevel()}!`)), 700);
     } else {                                     // wrong answer
       M.lives--; M.streak = 0; M.missed.push(gt.q); pop(`${L('NOPE!', '¡NO!')} ${ansText(gt.q)}`);
