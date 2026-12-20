@@ -1,0 +1,161 @@
+type,shown,answer,wrong,hint,difficulty
+opposite,grande,pequeño,alto,big,Easy
+opposite,alto,bajo,largo,tall,Easy
+opposite,caliente,frío,seco,hot,Easy
+opposite,día,noche,tarde,day,Easy
+opposite,bueno,malo,feo,good,Easy
+opposite,blanco,negro,rojo,white,Easy
+opposite,nuevo,viejo,sucio,new,Easy
+opposite,feliz,triste,cansado,happy,Easy
+opposite,rápido,lento,corto,fast,Medium
+opposite,limpio,sucio,nuevo,clean,Medium
+opposite,fácil,difícil,barato,easy,Medium
+opposite,caro,barato,fácil,expensive,Medium
+opposite,abrir,cerrar,salir,to open,Medium
+opposite,entrar,salir,abrir,to go in,Medium
+opposite,arriba,abajo,afuera,up,Medium
+opposite,cerca,lejos,abajo,near,Medium
+opposite,largo,corto,lento,long,Medium
+opposite,comprar,vender,pagar,to buy,Medium
+opposite,siempre,nunca,ahora,always,Medium
+opposite,lleno,vacío,abierto,full,Hard
+opposite,dentro,fuera,abajo,inside,Hard
+opposite,temprano,tarde,ahora,early,Hard
+opposite,rico,pobre,viejo,rich,Hard
+opposite,joven,viejo,nuevo,young,Hard
+opposite,mejor,peor,menos,better,Hard
+opposite,subir,bajar,llegar,to go up,Hard
+opposite,encender,apagar,abrir,to turn on,Hard
+opposite,ganar,perder,jugar,to win,Hard
+opposite,recordar,olvidar,pensar,to remember,Hard
+opposite,preguntar,responder,decir,to ask,Hard
+serestar,Yo ___ de México.,soy,estoy,I am from Mexico.,Easy
+serestar,Yo ___ cansado.,estoy,soy,I am tired.,Easy
+serestar,Ella ___ doctora.,es,está,She is a doctor.,Easy
+serestar,Nosotros ___ en la playa.,estamos,somos,We are at the beach.,Easy
+serestar,Mi madre ___ en la cocina.,está,es,My mother is in the kitchen.,Easy
+serestar,Nosotros ___ estudiantes.,somos,estamos,We are students.,Easy
+serestar,¿Qué hora ___?,es,está,What time is it?,Easy
+serestar,Tú ___ mi mejor amigo.,eres,estás,You are my best friend.,Easy
+serestar,¿Cómo ___ tú?,estás,eres,How are you?,Medium
+serestar,Hoy ___ lunes.,es,está,Today is Monday.,Medium
+serestar,El café ___ frío.,está,es,The coffee is cold.,Medium
+serestar,¿Dónde ___ el baño?,está,es,Where is the bathroom?,Medium
+serestar,La puerta ___ abierta.,está,es,The door is open.,Medium
+serestar,La mesa ___ de madera.,es,está,The table is made of wood.,Medium
+serestar,Mis amigos ___ en el parque.,están,son,My friends are at the park.,Medium
+serestar,___ las tres de la tarde.,Son,Están,It is three in the afternoon.,Medium
+serestar,El niño ___ enfermo hoy.,está,es,The boy is sick today.,Medium
+serestar,Madrid ___ en España.,está,es,Madrid is in Spain.,Hard
+serestar,La fiesta ___ en mi casa.,es,está,The party is at my house.,Hard
+serestar,El concierto ___ a las ocho.,es,está,The concert is at eight.,Hard
+serestar,Yo ___ aburrido en clase.,estoy,soy,I am bored in class.,Hard
+serestar,La película ___ aburrida.,es,está,The movie is boring.,Hard
+serestar,Ellos ___ listos para salir.,están,son,They are ready to go.,Hard
+serestar,Ella ___ muy lista.,es,está,She is very clever.,Hard
+serestar,Ellos ___ muy felices hoy.,están,son,They are very happy today.,Hard
+ella,mesa,la,el,table,Easy
+ella,libro,el,la,book,Easy
+ella,casa,la,el,house,Easy
+ella,perro,el,la,dog,Easy
+ella,puerta,la,el,door,Easy
+ella,ventana,la,el,window,Easy
+ella,silla,la,el,chair,Easy
+ella,carro,el,la,car,Easy
+ella,gato,el,la,cat,Easy
+ella,cama,la,el,bed,Easy
+ella,leche,la,el,milk,Medium
+ella,café,el,la,coffee,Medium
+ella,sol,el,la,sun,Medium
+ella,luna,la,el,moon,Medium
+ella,noche,la,el,night,Medium
+ella,lápiz,el,la,pencil,Medium
+ella,flor,la,el,flower,Medium
+ella,árbol,el,la,tree,Medium
+ella,calle,la,el,street,Medium
+ella,pan,el,la,bread,Medium
+ella,ciudad,la,el,city,Medium
+ella,nube,la,el,cloud,Medium
+ella,color,el,la,colour,Medium
+ella,llave,la,el,key,Medium
+ella,día,el,la,day,Hard
+ella,mapa,el,la,map,Hard
+ella,problema,el,la,problem,Hard
+ella,mano,la,el,hand,Hard
+ella,foto,la,el,photo,Hard
+ella,idioma,el,la,language,Hard
+ella,planeta,el,la,planet,Hard
+ella,moto,la,el,motorcycle,Hard
+ella,clima,el,la,weather,Hard
+ella,sofá,el,la,sofa,Hard
+ella,canción,la,el,song,Hard
+ella,carne,la,el,meat,Hard
+ella,programa,el,la,programme,Hard
+qword,¿___ te llamas?,Cómo,Dónde,What is your name?,Easy
+qword,¿___ vives?,Dónde,Cuándo,Where do you live?,Easy
+qword,¿___ estás?,Cómo,Cuándo,How are you?,Easy
+qword,¿___ es ella?,Quién,Qué,Who is she?,Easy
+qword,¿___ quieres comer?,Qué,Quién,What do you want to eat?,Easy
+qword,¿___ es tu cumpleaños?,Cuándo,Dónde,When is your birthday?,Medium
+qword,¿___ años tienes?,Cuántos,Cuándo,How old are you?,Medium
+qword,¿___ cuesta?,Cuánto,Cómo,How much does it cost?,Medium
+qword,¿De ___ eres?,dónde,cuándo,Where are you from?,Medium
+qword,¿___ estás triste?,Por qué,Cuándo,Why are you sad?,Medium
+qword,¿Con ___ vas?,quién,qué,Who are you going with?,Medium
+qword,¿___ es el baño?,Dónde,Cuándo,Where is the bathroom?,Medium
+qword,¿___ hora es?,Qué,Cuál,What time is it?,Hard
+qword,¿___ es tu color favorito?,Cuál,Qué,What is your favourite colour?,Hard
+qword,¿___ hermanos tienes?,Cuántos,Cuántas,How many brothers and sisters do you have?,Hard
+qword,¿___ personas hay?,Cuántas,Cuántos,How many people are there?,Hard
+qword,¿___ te llamas?,Cómo,Qué,What is your name?,Hard
+phrase,¿Cómo estás?,How are you?,Where are you?,,Easy
+phrase,Mucho gusto.,Nice to meet you.,Thank you very much.,,Easy
+phrase,¿Cómo te llamas?,What is your name?,How old are you?,,Easy
+phrase,De nada.,You're welcome.,Thank you.,,Easy
+phrase,No entiendo.,I don't understand.,I don't know.,,Easy
+phrase,No sé.,I don't know.,I don't understand.,,Easy
+phrase,Hasta luego.,See you later.,See you tomorrow.,,Easy
+phrase,Hasta mañana.,See you tomorrow.,See you later.,,Easy
+phrase,Tengo hambre.,I'm hungry.,I'm thirsty.,,Easy
+phrase,Tengo sed.,I'm thirsty.,I'm hungry.,,Easy
+phrase,¿Dónde está el baño?,Where is the bathroom?,Where is the kitchen?,,Medium
+phrase,¿Cuánto cuesta?,How much does it cost?,What time is it?,,Medium
+phrase,¿Qué hora es?,What time is it?,What day is it?,,Medium
+phrase,Lo siento.,I'm sorry.,I'm tired.,,Medium
+phrase,Tengo frío.,I'm cold.,I'm hot.,,Medium
+phrase,Me gusta.,I like it.,I want it.,,Medium
+phrase,Bienvenidos.,Welcome.,Goodbye.,,Medium
+phrase,Por supuesto.,Of course.,Maybe.,,Medium
+phrase,¿Habla inglés?,Do you speak English?,Are you English?,,Medium
+phrase,Estoy perdido.,I'm lost.,I'm tired.,,Medium
+phrase,Buen provecho.,Enjoy your meal.,Good morning.,,Hard
+phrase,"Más despacio, por favor.","Slower, please.","Faster, please.",,Hard
+phrase,¿Me puede ayudar?,Can you help me?,Can I help you?,,Hard
+phrase,Con permiso.,Excuse me.,With pleasure.,,Hard
+phrase,"La cuenta, por favor.","The check, please.","The menu, please.",,Hard
+phrase,Que tengas un buen día.,Have a good day.,Have a good night.,,Hard
+phrase,¡Qué bonito!,How beautiful!,What a shame!,,Hard
+accent,Mi ___ trabaja mucho.,papá,papa,My dad works a lot.,Easy
+accent,"___, quiero ir.",Sí,Si,"Yes, I want to go.",Easy
+accent,___ casa es bonita.,Tu,Tú,Your house is pretty.,Easy
+accent,___ es mi hermano.,Él,El,He is my brother.,Easy
+accent,___ perro es grande.,El,Él,The dog is big.,Easy
+accent,___ casa es azul.,Mi,Mí,My house is blue.,Easy
+accent,¿___ estás?,Cómo,Como,How are you?,Easy
+accent,Me gusta comer ___ fritas.,papas,papás,I like eating French fries.,Medium
+accent,"___ llueve, no salgo.",Si,Sí,"If it rains, I won't go out.",Medium
+accent,¿___ quieres agua?,Tú,Tu,Do YOU want water?,Medium
+accent,Este regalo es para ___.,mí,mi,This gift is for me.,Medium
+accent,Quiero un ___ caliente.,té,te,I want a hot tea.,Medium
+accent,___ quiero mucho.,Te,Té,I love you very much.,Medium
+accent,¿___ hora es?,Qué,Que,What time is it?,Medium
+accent,¿___ vives?,Dónde,Donde,Where do you live?,Medium
+accent,Ella ___ en casa.,está,esta,She is at home.,Medium
+accent,Me gusta ___ camisa.,esta,está,I like this shirt.,Medium
+accent,No ___ nada.,sé,se,I don't know anything.,Hard
+accent,Ella ___ llama Ana.,se,sé,Her name is Ana.,Hard
+accent,Quiero ___ agua.,más,mas,I want more water.,Hard
+accent,Creo ___ sí.,que,qué,I think so.,Hard
+accent,___ pan todos los días.,Como,Cómo,I eat bread every day.,Hard
+accent,Ayer ella ___ con Juan.,habló,hablo,Yesterday she spoke with Juan.,Hard
+accent,Yo ___ español.,hablo,habló,I speak Spanish.,Hard
