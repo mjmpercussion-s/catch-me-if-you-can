@@ -21,6 +21,7 @@ Not being built yet, but nothing we build now should make these harder:
   5. Keep recording each word right/wrong per run; a future in-app "words mastered" view would be built on that.
 - If a request would break one of these, say so to the owner before building it.
 - **Language order (owner, 2026-12-20, A01-08), for future reference:** 1 French, 2 German, 3 Swedish, 4 Korean, 5 Mandarin, 6 Swahili, 7 Tagalog, 8 Russian, 9 Portuguese. **Start with the first 4** (planning in A01-08).
+- **Spain Spanish (owner, 2026-12-20, A01-08): also add a "Spanish (Spain)" option** next to today's Latin American Spanish. When in the order: not decided yet (ask the owner). Likely built as a variant sharing the Spanish files: Spain words where they differ (coche, ordenador, zumo, patata…), vosotros in the verb questions, region tags flipped. Today the game is Latin American by default with [SPAIN] tags; the "carro/coche never right vs wrong" safety rule still applies.
 - **WORD ROAD SPLIT PLAN (decided by the owner, 2026-12-20, A01-08). Do this NEXT, in a new chat `A02-01`.**
   - **Order:** split first (on a test branch, owner tests), then French, German, Swedish, Korean.
   - **Repo:** a new repo `mjmpercussion-s/word-road` (owner creates it; must be PUBLIC for the free GitHub Pages play link). Play link will be `https://mjmpercussion-s.github.io/word-road/`. Same github.io address as this game, so saved bests and the tracking link should carry over (CHECK this).
