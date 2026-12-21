@@ -365,10 +365,29 @@ const BASE = {k:'#1b1a22', t:'#0d0d10', w:'#9fd3e6', l:'#fff6b0', r:'#ff3b30', s
 const CAR = [
   '..kkkkk..', '.kbbbbbk.', '.klbbblk.', 'tkbbbbbkt', 'tkwwwwwkt', '.kwwwwwk.', '.kbbbbbk.',
   '.kbdbdbk.', '.kbbbbbk.', '.kbbbbbk.', 'tkwwwwwkt', 'tkbbbbbkt', '.kbbbbbk.', '.krbbbrk.', '..kkkkk..'];
-// Your car: lit from the left (e = highlight, b = body, d = shade), racing stripe, mirrors, rear spoiler
+// Your car (owner-approved design, A01-09): drawn at the screen's full detail (22x36 real pixels = 11x18 game pixels,
+// a bit bigger than traffic). Solid colours only: black outline, one body colour, windows with a black border
+// (outside corners rounded off), headlights, tail lights. No shading or in-between colours (owner's rule).
 const PCAR = [
-  '..kkkkk..', '.klesblk.', '.keesbbk.', 'tkeesbdkt', 'tkvwwwwkt', 'kkwwwwwkk', '.keesbdk.',
-  '.keesbdk.', '.kwwwwwk.', '.keesbdk.', 'tkeesbdkt', 'tkeesbdkt', 'kkkkkkkkk', '.krdsdrk.', '..kkkkk..'];
+  '........kkkkkk........', '.....kkkkkkkkkkkk.....',
+  '...kklllbbbbbblllkk...', '...kklllbbbbbblllkk...',
+  '..kkbbbbbbbbbbbbbbkk..', '..kkbbbbbbbbbbbbbbkk..',
+  'kkkkbbbbbbbbbbbbbbkkkk', 'kkkkbbbbbbbbbbbbbbkkkk',
+  'kkkkbbbbbbbbbbbbbbkkkk', 'kkkkbbbbbbbbbbbbbbkkkk',
+  'kkkkbbkkkkkkkkkkbbkkkk', 'kkkkbkwwwwwwwwwwkbkkkk',
+  'kkkkbkwwwwwwwwwwkbkkkk', 'kkkkbkwwwwwwwwwwkbkkkk',
+  '..kkbkwwwwwwwwwwkbkk..', '..kkbkwwwwwwwwwwkbkk..',
+  '..kkbkwwwwwwwwwwkbkk..', '..kkbbkkkkkkkkkkbbkk..',
+  '..kkbbbbbbbbbbbbbbkk..', '..kkbbbbbbbbbbbbbbkk..',
+  '..kkbbbbbbbbbbbbbbkk..', '..kkbbbbbbbbbbbbbbkk..',
+  '..kkbbbbbbbbbbbbbbkk..', '..kkbbbbbbbbbbbbbbkk..',
+  'kkkkbbkkkkkkkkkkbbkkkk', 'kkkkbkwwwwwwwwwwkbkkkk',
+  'kkkkbkwwwwwwwwwwkbkkkk', 'kkkkbkwwwwwwwwwwkbkkkk',
+  'kkkkbkwwwwwwwwwwkbkkkk', 'kkkkbbkkkkkkkkkkbbkkkk',
+  'kkkkbbbbbbbbbbbbbbkkkk', '..kkbbbbbbbbbbbbbbkk..',
+  '..kkrrrrbbbbbbrrrrkk..', '..kkrrrrbbbbbbrrrrkk..',
+  '...kkkkkkkkkkkkkkkk...', '.....kkkkkkkkkkkk.....',
+];
 const TRUCK = [
   '..kkkkk..', '.kbbbbbk.', '.klbbblk.', 'tkwwwwwkt', 'tkbbbbbkt', '.kbbbbbk.', '.kkkkkkk.',
   '.kgggggk.', '.kghghgk.', 'tkgggggkt', 'tkghghgkt', '.kgggggk.', '.kghghgk.', '.kgggggk.',
@@ -388,7 +407,8 @@ const NEED = 10, PDUR = 9, SLOW_AT = 3.6, WARN_AT = 2.8, BOOST = 1.6;   // power
 const COLS = [['#d64545','#9a2424'], ['#f2c230','#b88c12'], ['#e8e8e8','#a8a8b0'], ['#8a5cc7','#5e3d8f'], ['#2fb5a9','#1f7e76'], ['#f07a2a','#b4541a']];
 const carS = COLS.map(([b, d]) => spr(CAR, {...BASE, b, d}));
 const truckS = COLS.map(([b, d]) => spr(TRUCK, {...BASE, b, d}));
-const ME_PAL = {...BASE, b:'#2f6fe0', e:'#2f6fe0', s:'#2f6fe0', d:'#1d47a0', v:'#9fd3e6'};   // two blues, no stripe
+const ME_PAL = {k:'#14131c', b:'#2f6fe0', w:'#9fd3e6', l:'#fff6b0', r:'#ff3b30'};
+const ME_W = 11, ME_H = 18;   // your car's size in game pixels (the hit box is unchanged)
 const meS = spr(PCAR, ME_PAL);
 const RAMP = ['.kkkkkkkkk.','kccccccccck','kccccacccck','kbbbaaabbbk','kbbaabaabbk','kbabbbbbabk','kbbbbabbbbk',
               'kbbbaaabbbk','kddaadaaddk','kdadddddadk','kdddddddddk','kkkkkkkkkkk'];
@@ -408,7 +428,7 @@ const TRUCK_SIDE = ['.kkkkk.','klbbbk.','kbbbbkt','kbbbbkt','kbbbbkh','kwwwbkt',
                     'kbbbbk.','kdddbk.','kdddbk.','kdddbkt','kdddbkt','kbbbbkh','kbbbbkt','krbbbkt','.kkkkk.'];
 const truckSide = spr(TRUCK_SIDE, {...BASE, b:'#1d47a0', d:'#4a2a12', l:'#ffd23f', g:'#6a6470', h:'#a9a091'});
 const truckMe = spr(TRUCK4, {...BASE, b:'#2f6fe0', d:'#5a3418', l:'#ffd23f', g:'#8a8290'});
-const goldS = spr(PCAR, {...BASE, b:'#ffd23f', e:'#ffd23f', s:'#ffd23f', d:'#e8930c', w:'#fff1a8', v:'#fff1a8'});
+const goldS = spr(PCAR, {...ME_PAL, b:'#ffd23f', w:'#fff1a8'});
 const decoS = [
   spr(CACTUS, {g:'#3f8f3a'}), spr(CACTUS, {g:'#4fa548'}),
   spr(ROCK, {r:'#9a7b5c', R:'#6f553d'}), spr(BUSH, {b:'#8a9a3a', B:'#6a7a2a'})];
@@ -1109,7 +1129,7 @@ function setupSong() {
     if (n) {
       let d = n > prev ? 1 : n < prev ? -1 : (F < 2 ? 1 : -1);
       if (F + d < 0 || F + d > 2) d = -d;               // only 3 lanes: bounce back
-      slots.push({b: T0 + j * STEP, j, note: n, dir: d, done: false});
+      slots.push({b: T0 + j * STEP, j, note: n, dir: d, from: F, to: F + d, done: false});
       F += d; prev = n;
     }
     free.push(F);
@@ -1166,9 +1186,11 @@ function updateMusic(dt) {
 }
 function musicTap(d) {
   const T = songNow();
+  // A tap counts for the closest note that goes the SAME way (owner, A01-09). Before, it took the closest note
+  // of any direction, so in fast runs a slightly late tap could land on the next note and count as a MISS.
   let s = null;
-  for (const x of song.slots) if (!x.done && Math.abs(T - x.b) < .35 && (!s || Math.abs(T - x.b) < Math.abs(T - s.b))) s = x;
-  if (!s || s.dir !== d) { wrongNote(); song.combo = 0; $('combo').textContent = 0; pop('MISS'); return; }
+  for (const x of song.slots) if (!x.done && x.dir === d && Math.abs(T - x.b) < .35 && (!s || Math.abs(T - x.b) < Math.abs(T - s.b))) s = x;
+  if (!s) { wrongNote(); song.combo = 0; $('combo').textContent = 0; pop('MISS'); return; }
   s.done = true;
   const e = T - s.b, ae = Math.abs(e);
   const q = ae < .05 ? 'PERFECT' : ae < .1 ? 'GOOD' : 'OFF';
@@ -1180,6 +1202,24 @@ function musicTap(d) {
   song.score += Math.round(((q === 'PERFECT' ? 100 : q === 'GOOD' ? 50 : 10) + song.combo * 5) * spd.music);
   $('combo').textContent = song.combo;
   pop(q + (song.combo > 2 ? ' x' + song.combo : ''));
+}
+// Tap marks (owner, A01-09): a pair of orchid chevrons for each note, between your lane and the lane you move to,
+// pointing the way to go. Tap when they reach the middle of your car. Orchid was picked as the colour most
+// different from the traffic cars, also for red-green colour-blindness.
+function drawTapMarks(P, yt) {
+  const T = songNow();
+  g.fillStyle = '#eaa6f7';
+  for (const s of song.slots) {
+    if (s.done) continue;
+    const y = Math.round(P - (s.b - T) * MR);
+    if (y > P + 6) continue;
+    if (y < yt - 6) break;                       // notes are in time order, so the rest are further up
+    const cx = Math.round((LANES[s.from] + LANES[s.to]) / 2);
+    for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) {
+      const x = cx - 5 + k * 4 + (s.dir > 0 ? i : 3 - i);
+      g.fillRect(x, y - 3 + i, 1, 1); g.fillRect(x, y + 3 - i, 1, 1);
+    }
+  }
 }
 function finishSong() {
   state = 'done'; stopSong();
@@ -1684,24 +1724,43 @@ function update(dt) {
 }
 
 // ---------- Drawing ----------
+// Your car's lights (owner's picks, A01-09): short headlight beams ahead (H2) and a soft red tail-light glow (N2).
+// Backup headlight styles the owner may switch to later: H1 = soft long beams, H3 = one wide beam.
+function carLights(x, P) {
+  const top = P - ME_H / 2 + .5;
+  for (const ox of [-2.5, 2.5]) {
+    const gr = g.createLinearGradient(0, top, 0, top - 16);
+    gr.addColorStop(0, 'rgba(255,244,170,.7)'); gr.addColorStop(1, 'rgba(255,244,170,0)');
+    g.fillStyle = gr; g.beginPath();
+    g.moveTo(x + ox - 1, top); g.lineTo(x + ox * 1.6 - 3.5, top - 16); g.lineTo(x + ox * 1.6 + 3.5, top - 16); g.lineTo(x + ox + 1, top); g.fill();
+  }
+  const by = P + ME_H / 2, gl = g.createRadialGradient(x, by, 0, x, by, 9);
+  gl.addColorStop(0, 'rgba(255,70,70,.55)'); gl.addColorStop(1, 'rgba(255,70,70,0)');
+  g.fillStyle = gl; g.fillRect(x - 10, by - 8, 20, 18);
+}
 function drawPlayer(x) {
   const P = py();
   const X = Math.round(x - 4.5), Y = Math.round(P - 7.5);
   if (power > 0 && state === 'play' && !off) {
     // rainbow exhaust trail
     const tc = ['#e83b3b', '#f07a2a', '#ffd23f', '#4fa548', '#2f7fd6', '#8a5cc7'], k = performance.now() / 60 | 0;
-    for (let i = 0; i < 6; i++) { g.fillStyle = tc[(i + k) % 6]; g.fillRect(X + 2, Y + 15 + i * 2, 1, 2); g.fillRect(X + 6, Y + 15 + i * 2, 1, 2); }
+    for (let i = 0; i < 6; i++) { g.fillStyle = tc[(i + k) % 6]; g.fillRect(X + 2, Y + 17 + i * 2, 1, 2); g.fillRect(X + 6, Y + 17 + i * 2, 1, 2); }
   }
   const blinkFast = (performance.now() / 90 | 0) % 2 === 0;
   const gold = power > 0 && (power >= WARN_AT || blinkFast);
   if (grace > 0 && !blinkFast) return;            // blinking while merging back onto the road
-  if (!off && !air && !spin) { g.drawImage(gold ? goldS : meS, X, Y); return; }
+  if (!off && !air && !spin) {
+    carLights(x, P);
+    // half-pixel steps so the finer car pixels line up with the screen's pixels
+    g.drawImage(gold ? goldS : meS, Math.round((x - ME_W / 2) * 2) / 2, Math.round((P - ME_H / 2) * 2) / 2, ME_W, ME_H);
+    return;
+  }
   // Offroad: the truck shrinks and fades into the road car as morph goes 0 -> 1
   const truckA = off ? clamp((.85 - morph) / .35, 0, 1) : 0, base = off ? TS - (TS - 1) * morph : 1;
   const rk = off && roll > 0 ? 1 - (1 - (1 - roll / ROLL_DUR)) ** 2 : 0;   // side flip progress (eased)
   const lift = 1 + .35 * Math.sin(Math.PI * rk);
   const air1 = (air > 0 ? 1 + airPeak * Math.sin(Math.PI * (1 - air / airDur)) : 1) * lift, sc = air1 * base;
-  const w = truckA > 0 ? truckMe.width : meS.width, h = truckA > 0 ? truckMe.height : meS.height;
+  const w = truckA > 0 ? truckMe.width : ME_W, h = truckA > 0 ? truckMe.height : ME_H;
   if (off || air1 > 1) {   // ground shadow: the higher the truck, the smaller, fainter and further offset it gets
     const hgt = clamp((air1 - 1) / 1, 0, 1), k = 1 - .4 * hgt;
     const sw = (w / 2 + .5) * base * k, sh = (h / 2 - .5) * base * k;
@@ -1721,7 +1780,7 @@ function drawPlayer(x) {
   }
   if (rk) drawRoll(-rollDir * rk * 2 * Math.PI, truckMe.width, truckMe.height);
   else {
-    if (truckA < 1) { g.globalAlpha = 1 - truckA; g.drawImage(meS, -meS.width / 2, -meS.height / 2); }
+    if (truckA < 1) { g.globalAlpha = 1 - truckA; g.drawImage(meS, -ME_W / 2, -ME_H / 2, ME_W, ME_H); }
     if (truckA > 0) { g.globalAlpha = truckA; g.drawImage(truckMe, -truckMe.width / 2, -truckMe.height / 2); }
     g.globalAlpha = 1;
   }
@@ -1947,6 +2006,7 @@ function draw() {
 
   if (mode === 'math' && state !== 'title') for (const gt of mth.gates) drawGate(gt);
   if (mode === 'math') placeBoards();
+  if (mode === 'music' && state !== 'title') drawTapMarks(P, yt);
   // Traffic
   const blinkOn = (performance.now() / 150 | 0) % 2 === 0;
   for (const c of cars) {
