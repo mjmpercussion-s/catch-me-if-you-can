@@ -1669,7 +1669,9 @@ function update(dt) {
     if (off && (wipe > 0 || roll > 0)) tx = px;                  // no steering while tumbling
     if (off && keyDir && air <= 0) tx += keyDir * 120 * dt;
     if (off && drag && (roll > 0 || wipe > 0)) drag.target = px;   // pick steering up from wherever the flip lands you
-    if (off && !resume && drag && drag.moved && !drag.swiped && roll <= 0 && wipe <= 0) steerHold(dt);
+    // Steering also works during the countdown back to the road, so you can drive off again to cancel it (owner, A01-09).
+    // startResume() resets the joystick, so a drag you were still holding doesn't pull you straight back off.
+    if (off && drag && drag.moved && !drag.swiped && roll <= 0 && wipe <= 0) steerHold(dt);
     const steer = (off ? 420 + v * .3 : 140 + v * .25) * dt;
     px += clamp(tx - px, -steer, steer);
     // Offroad: leave one side of the screen, come back on the other
