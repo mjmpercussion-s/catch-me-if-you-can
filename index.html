@@ -351,9 +351,12 @@ const W = 96;
 let RL = 24, RR = 72;                      // road left/right edges
 let LANES = [32, 48, 64], LG = 16, DIVS = [40, 56];   // lane centres, gap between lanes, lane-line x
 // Math and Spanish use a wider road so the answer boards have room
+const EVEN = new URLSearchParams(location.search).get('lanes') === 'even';
+let BOARD_W = 43, GATE_N = 4;                 // answer board width (game pixels), barrier stripes
 function setRoad(wide) {
   // Wide: narrow middle lane (just wider than the car), wide side lanes for the answer boards
-  if (wide) { RL = 8; RR = 88; LANES = [24, 48, 72]; LG = 24; DIVS = [41, 55]; }
+  if (wide && EVEN) { RL = 8; RR = 88; LANES = [21, 48, 75]; LG = 27; DIVS = [34, 61]; BOARD_W = 40; GATE_N = 8; }   // test (A01-10): 3 equal lanes, boards as overhead signs
+  else if (wide) { RL = 8; RR = 88; LANES = [24, 48, 72]; LG = 24; DIVS = [41, 55]; BOARD_W = 43; GATE_N = 4; }
   else { RL = 24; RR = 72; LANES = [32, 48, 64]; LG = 16; DIVS = [40, 56]; }
 }
 const TRAFFIC_SPD = 30;                    // traffic speed (player is always faster)
@@ -1557,7 +1560,7 @@ function showMissed(list) {
 }
 // Barrier in the narrow middle lane, just below the answer boards (so it doesn't take board space)
 function drawGate(gt) {
-  const y = Math.round(gt.y + (gt.bhG || 12) / 2 + 2), x0 = 42, n = 4, sw = 3;
+  const y = Math.round(gt.y + (gt.bhG || 12) / 2 + 2), n = GATE_N, sw = 3, x0 = CX - n * sw / 2;
   g.fillStyle = '#1b1a22'; g.fillRect(x0 - 1, y - 1, n * sw + 2, 6);
   for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(x0 + i * sw, y, sw, 4); }
 }
@@ -1583,7 +1586,7 @@ function boardLayout(text, w, max1, max2) {
   }
   return best.fs > one.fs ? best : one;
 }
-const BOARD_W = 43, BOARD_H1 = 12, BOARD_H2 = 17;   // board size in game pixels (one line / two lines)
+const BOARD_H1 = 12, BOARD_H2 = 17;   // board height in game pixels (one line / two lines); width is BOARD_W (set by setRoad)
 function placeBoards() {
   const bw = BOARD_W * S;
   for (const gt of mth.gates) {
@@ -1621,8 +1624,8 @@ function placeBoards() {
 // Only the drawing changes: world spots are shown through a camera view (far = small and slow, near = big and fast).
 // Boards: owner wanted them big enough to read far away, so they start at 75% size and grow to full size at the car.
 const TQ = new URLSearchParams(location.search);   // test links (A01-10): ?road=.5 (how narrow at the horizon), ?style=v1 (first version), ?edge=none
-const HZ = {narrow: clamp(+TQ.get('road') || .36, .2, .9), sky: 1, board0: .75, v1: TQ.get('style') === 'v1'};   // narrow: road width at the horizon (1 = no narrowing); sky: gap under the box; board0: board start size
-const EDGE = TQ.get('edge') === 'none' ? null : TQ.get('edge') === 'old' ? ['#f2c230', '#f2efe6'] : ['#f2efe6', '#f2efe6'];   // edge lines: both white (owner: no yellow on just one side)
+const HZ = {narrow: clamp(+TQ.get('road') || .5, .2, .9), sky: 1, board0: .75, v1: TQ.get('style') === 'v1'};   // narrow: road width at the horizon (1 = no narrowing); sky: gap under the box; board0: board start size
+const EDGE = TQ.get('edge') === 'old' ? ['#f2c230', '#f2efe6'] : TQ.get('edge') === 'white' ? ['#f2efe6', '#f2efe6'] : null;   // edge lines: none, in every mode (owner, 2026-12-22); ?edge=old / ?edge=white to compare
 const Y0 = -24;                                   // where gates start (world y) = the horizon
 let hzY = 40;                                     // the horizon line on screen, in game units (set by measureHorizon)
 const hzOn = () => mode === 'math' && state !== 'title';
@@ -1695,10 +1698,11 @@ function drawRoadH() {
 const KERB_W = 3, KERB_B = 6;
 function roadRowV2(r, k, wy, so) {
   const X = x => half(CX + (x - CX) * k);
-  const strip = (a, w) => g.fillRect(X(a), r, Math.max(.5, half(w * k)), .5);   // left edge + width: widths only change in a few clean steps
-  g.fillStyle = '#3b3946'; g.fillRect(X(RL), r, X(RR) - X(RL), .5);
+  const strip = (a, w) => g.fillRect(X(a), r, Math.max(.5, half(w * k)), .5);   // left edge + width (thin lines)
+  const band = (a, b) => g.fillRect(X(a), r, X(b) - X(a), .5);                    // both edges are straight lines, so their steps are even
+  g.fillStyle = '#3b3946'; band(RL, RR);
   g.fillStyle = wmod(wy - so, 2 * KERB_B) < KERB_B ? '#d64545' : '#f2efe6';
-  strip(RL - KERB_W, KERB_W); strip(RR, KERB_W);
+  band(RL - KERB_W, RL); band(RR, RR + KERB_W);                                    // kerbs touch the road exactly (no sand specks between)
   if (EDGE) { g.fillStyle = EDGE[0]; strip(RL + 1, 1); g.fillStyle = EDGE[1]; strip(RR - 2, 1); }
 }
 // Lane dashes (v2): each dash is one straight block (its slant is tiny), so it never bends
@@ -1713,10 +1717,10 @@ function dashesV2() {
 }
 // Barrier in the middle lane, shrunk with distance
 function drawGateH(gt) {
-  const yw = gt.y + (gt.bhG || 12) / 2 + 2, k = hsk(yw), y = half(hsy(yw)), sw = Math.max(.5, half(3 * k)), x0 = half(CX - 2 * sw), h = Math.max(1, half(4 * k));
+  const n = GATE_N, yw = gt.y + (gt.bhG || 12) / 2 + 2, k = hsk(yw), y = half(hsy(yw)), sw = Math.max(.5, half(3 * k)), x0 = half(CX - n / 2 * sw), h = Math.max(1, half(4 * k));
   g.globalAlpha = boardA(gt.y);
-  g.fillStyle = '#1b1a22'; g.fillRect(x0 - .5, y - .5, 4 * sw + 1, h + 1);
-  for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(x0 + i * sw, y, sw, h); }
+  g.fillStyle = '#1b1a22'; g.fillRect(x0 - .5, y - .5, n * sw + 1, h + 1);
+  for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(x0 + i * sw, y, sw, h); }
   g.globalAlpha = 1;
 }
 const boardK = y => HZ.board0 + (1 - HZ.board0) * clamp(hzF(tripP(y)), 0, 1);   // 75% at the horizon -> 100% at the car
