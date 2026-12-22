@@ -16,3 +16,6 @@ Read HANDOFF.md and CHANGE_LIST.md first. CHANGE_LIST.md is the source of truth.
 
 ## Prompts for the owner
 - Whenever the owner asks about a prompt that was given more than a couple of messages ago, RESEND it in full (they shouldn't have to scroll up and risk copying the wrong one).
+
+## Test links (owner rule, 2026-12-22)
+- A test link must open straight on the thing being tested. The owner should never have to play through lots of rounds or retries to reach it. Add a shortcut (a link parameter, a ready-made start state, or a test page) and give the exact link.
