@@ -211,6 +211,7 @@ h1{font-size:clamp(28px,10vw,44px);line-height:1.05;margin:0;color:var(--red);te
 #mathQ.dim{opacity:.3}
 #lives{color:#e83b3b;letter-spacing:2px}
 #lives i{font-style:normal;color:#5a4a5a}
+#modeCard.math{z-index:0}   /* under the answer boards, so the MATH card never hides them (horizon road, A01-10) */
 #modeCard.math h2{color:#7fd6ff;text-shadow:3px 3px 0 #1b4f96,6px 6px 0 #000;transform:rotate(-3deg)}
 .menu button.alt{min-width:120px;height:44px;font-size:13px}
 .grade{font-size:56px;line-height:1;color:var(--gold);text-shadow:4px 4px 0 #000}
@@ -514,6 +515,7 @@ function fit() {
   OX = Math.floor((WT - W) / 2);
   cv.width = WT * RES; cv.height = H * RES;
   g.imageSmoothingEnabled = false;
+  if (hzOn()) measureHorizon();
 }
 
 function reset() {
@@ -1599,11 +1601,100 @@ function placeBoards() {
     for (const L of [0, 2]) {
       const e = gt.els[L]; if (!e) continue;
       if (gt.broke === L || state === 'title') { e.style.display = 'none'; continue; }
+      if (hzOn()) {                                // horizon road: follow the lane, never overlap the other board
+        const k = boardK(gt.y), dx = hsx(LANES[L], gt.y) - CX, x = CX + Math.sign(dx) * Math.max(Math.abs(dx), BOARD_W * k / 2 + 3);
+        Object.assign(e.style, {display: '', left: (OX + x) * S - bw / 2 + 'px', top: hsy(gt.y) * S - bh / 2 + 'px',
+          width: bw + 'px', height: bh + 'px', transform: `scale(${k})`, opacity: boardA(gt.y)});
+        continue;
+      }
       Object.assign(e.style, {display: '', left: (OX + LANES[L]) * S - bw / 2 + 'px', top: (gt.y - gt.bhG / 2) * S + 'px',
-        width: bw + 'px', height: bh + 'px'});
+        width: bw + 'px', height: bh + 'px', transform: '', opacity: ''});
     }
   }
 }
+
+// ---------- Horizon road (Math only; owner chose it in A01-10, 2026-12-22) ----------
+// On narrower phones the answer boards used to slide down BEHIND the question box (about the first 30% of the answer
+// time). Now, during a Math run, the road narrows toward a horizon just under the question box, so the boards come
+// out from under it, far away. Same idea as Word Road's horizon, but drawn in this game's pixel art.
+// The game itself is unchanged: gates still move down in flat "world" units (y from -24 to the car) at the same speed.
+// Only the drawing changes: world spots are shown through a camera view (far = small and slow, near = big and fast).
+// Boards: owner wanted them big enough to read far away, so they start at 75% size and grow to full size at the car.
+const HZ = {narrow: .36, sky: 1, board0: .75};   // road width at the horizon (1 = no narrowing), gap under the box, board start size
+const Y0 = -24;                                   // where gates start (world y) = the horizon
+let hzY = 40;                                     // the horizon line on screen, in game units (set by measureHorizon)
+const hzOn = () => mode === 'math' && state !== 'title';
+const zAt = p => 1 / HZ.narrow + (1 - 1 / HZ.narrow) * p;               // distance from the camera (1 at the car)
+const hzF = p => (1 / Math.max(.05, zAt(Math.max(0, p))) - HZ.narrow) / (1 - HZ.narrow);   // 0 = horizon line .. 1 = the car's row
+const hzP = f => (1 / (HZ.narrow + (1 - HZ.narrow) * f) - 1 / HZ.narrow) / (1 - 1 / HZ.narrow);   // the reverse of hzF
+const tripP = y => (y - Y0) / (py() - Y0);                              // world y -> 0 (horizon) .. 1 (the car)
+const hsy = y => hzY + (py() - hzY) * hzF(tripP(y));                    // world y -> screen y
+const hsk = y => HZ.narrow + (1 - HZ.narrow) * hzF(tripP(y));           // how big things are there (1 at the car)
+const hsx = (x, y) => CX + (x - CX) * hsk(y);                           // world x -> screen x
+const half = v => Math.round(v * 2) / 2;                                // snap to the canvas's half-pixels (keeps it pixel art)
+const wmod = (a, m) => ((a % m) + m) % m;
+// The horizon sits just under the TALLEST question box (two lines + type label + streak), so it never moves mid-run
+function measureHorizon() {
+  const q = $('mathQ'); if (q.hidden) return;
+  const keep = [q.className, $('mty').textContent, $('mq').textContent, $('mlv').textContent, $('mq').style.fontSize];
+  q.classList.add('long'); q.classList.remove('new', 'dim');
+  $('mty').textContent = 'ORDER OF OPERATIONS'; $('mlv').textContent = 'LEVEL 8  STREAK x5';
+  let bottom = 0;                                 // try the tallest short and long questions (on wide screens a short one can be taller)
+  for (const [t, long] of [['25 − ? = 17', 0], ['Round 30.7 to the nearest whole number', 1], ['Round 49,999 to the nearest 1,000', 1]]) {
+    q.classList.toggle('long', !!long); $('mq').textContent = t; fitQ(); bottom = Math.max(bottom, (q.offsetTop + q.offsetHeight) / S);
+  }
+  [q.className, $('mty').textContent, $('mq').textContent, $('mlv').textContent, $('mq').style.fontSize] = keep;
+  hzY = half(Math.min(py() - 70, bottom + HZ.sky + BOARD_H2 * HZ.board0 / 2));   // a far-away board's top edge stays clear of the box
+}
+// Sky behind the question box: solid bands and far-off mesas with stepped tops
+const MESAS = [[-40, 30, 7, 0], [-6, 22, 5, 1], [10, 18, 5, 1], [34, 10, 3, 1], [60, 26, 6, 0], [84, 30, 8, 1], [112, 24, 6, 0]];
+function drawSkyH() {
+  const x0 = -OX - 2, w = W + 2 * OX + 4;
+  g.fillStyle = '#5fb0dc'; g.fillRect(x0, -4, w, hzY + 4);
+  g.fillStyle = '#8fcde8'; g.fillRect(x0, hzY - 9, w, 9);
+  g.fillStyle = '#bfe3ef'; g.fillRect(x0, hzY - 3, w, 3);
+  for (const [x, mw, h, dark] of MESAS) {
+    g.fillStyle = dark ? '#b8703c' : '#c9844a';
+    for (let i = 0; i < h; i++) { const ins = i < 2 ? 2 - i : 0; g.fillRect(x + ins, hzY - h + i, mw - 2 * ins, 1); }
+  }
+}
+// The ground and road, one half-pixel row at a time from the horizon down. Each row shows one world row, squeezed
+// toward the middle by how far away it is, so the kerbs, lane lines and sand all move with the road.
+function drawRoadH() {
+  const P = py(), so = scroll, x0 = -OX - 2, w = W + 2 * OX + 4;
+  g.fillStyle = '#e0a458'; g.fillRect(x0, hzY, w, H + 4 - hzY);
+  const wyAt = r => Y0 + hzP((r - hzY) / (P - hzY)) * (P - Y0);
+  for (let r = hzY; r < H + 1; r += .5) {
+    const f = (r - hzY) / (P - hzY), k = HZ.narrow + (1 - HZ.narrow) * f, wy = wyAt(r), span = wy - wyAt(r - .5);   // span: world rows in this screen row
+    const X = x => half(CX + (x - CX) * k);
+    const tr = Math.floor(wmod(wy - so, 64)), tw = W * k;                  // sand dots: one row of the sand tile
+    for (let tx = CX - tw * Math.ceil((CX + OX) / tw + 1); tx < W + OX; tx += tw) g.drawImage(sand, 0, tr, W, 1, half(tx), r, tw, .5);
+    const L = X(RL), R = X(RR), kw = Math.max(.5, half(2 * k)), lw = Math.max(.5, half(k));
+    g.fillStyle = '#3b3946'; g.fillRect(L, r, R - L, .5);
+    // kerbs: red/white blocks; far away, where a block is thinner than a row, one solid in-between colour (no flicker)
+    g.fillStyle = span > 1.6 ? '#e49a90' : wmod(wy - so, 8) < 4 ? '#d64545' : '#f2efe6';
+    g.fillRect(L - kw, r, kw, .5); g.fillRect(R, r, kw, .5);
+    g.fillStyle = '#f2c230'; g.fillRect(X(RL + 1), r, lw, .5);
+    g.fillStyle = '#f2efe6'; g.fillRect(X(RR - 2), r, lw, .5);
+    if (span > 3.2) g.fillStyle = '#8d8a96';                             // far away the dashes blend into a faint line
+    if (span > 3.2 || wmod(wy - so, 16) < 8) for (const d of DIVS) g.fillRect(X(d), r, lw, .5);
+  }
+  for (const d of deco) {                         // cacti, rocks and bushes, smaller far away
+    const yb = d.y + d.s.height; if (yb < Y0 + 2) continue;
+    const k = hsk(yb), sw = Math.max(.5, half(d.s.width * k)), sh = Math.max(.5, half(d.s.height * k));
+    g.drawImage(d.s, half(hsx(d.x + d.s.width / 2, yb) - sw / 2), half(hsy(yb) - sh), sw, sh);
+  }
+}
+// Barrier in the middle lane, shrunk with distance
+function drawGateH(gt) {
+  const yw = gt.y + (gt.bhG || 12) / 2 + 2, k = hsk(yw), y = half(hsy(yw)), sw = Math.max(.5, half(3 * k)), x0 = half(CX - 2 * sw), h = Math.max(1, half(4 * k));
+  g.globalAlpha = boardA(gt.y);
+  g.fillStyle = '#1b1a22'; g.fillRect(x0 - .5, y - .5, 4 * sw + 1, h + 1);
+  for (let i = 0; i < 4; i++) { g.fillStyle = i % 2 ? '#fff8ec' : '#e83b3b'; g.fillRect(x0 + i * sw, y, sw, h); }
+  g.globalAlpha = 1;
+}
+const boardK = y => HZ.board0 + (1 - HZ.board0) * clamp(hzF(tripP(y)), 0, 1);   // 75% at the horizon -> 100% at the car
+const boardA = y => clamp(tripP(y) / .05, 0, 1);                                  // quick fade-in at the horizon
 
 // ---------- Main update ----------
 function update(dt) {
@@ -1959,20 +2050,23 @@ function draw() {
   const hv = (CX + OX) / zoom, xl = CX - hv, xr = CX + hv, yt = P - P / zoom, yb = P + (H - P) / zoom;
   const so = Math.floor(scroll), ground = sand;
   const from = step => Math.floor((yt - so % step) / step) * step + so % step;   // first row of a repeating pattern
-  for (let y = from(64); y < yb; y += 64) for (let x = Math.floor(xl / W) * W; x < xr; x += W) g.drawImage(ground, x, y);
-  for (const d of deco) g.drawImage(d.s, Math.round(d.x), Math.round(d.y));
-  for (const b of pads) drawPad(b);
-  for (const r of ramps) g.drawImage(r.sp, Math.round(r.x - r.wd / 2), Math.round(r.y - r.h / 2), r.wd, r.h);
+  if (hzOn()) { drawSkyH(); drawRoadH(); }       // Math run: the horizon road
+  else {
+    for (let y = from(64); y < yb; y += 64) for (let x = Math.floor(xl / W) * W; x < xr; x += W) g.drawImage(ground, x, y);
+    for (const d of deco) g.drawImage(d.s, Math.round(d.x), Math.round(d.y));
+    for (const b of pads) drawPad(b);
+    for (const r of ramps) g.drawImage(r.sp, Math.round(r.x - r.wd / 2), Math.round(r.y - r.h / 2), r.wd, r.h);
 
-  // Road
-  g.fillStyle = '#3b3946'; g.fillRect(RL, yt, RR - RL, yb - yt);
-  for (let y = from(8); y < yb; y += 8) {
-    g.fillStyle = '#d64545'; g.fillRect(RL - 2, y, 2, 4); g.fillRect(RR, y, 2, 4);
-    g.fillStyle = '#f2efe6'; g.fillRect(RL - 2, y + 4, 2, 4); g.fillRect(RR, y + 4, 2, 4);
+    // Road
+    g.fillStyle = '#3b3946'; g.fillRect(RL, yt, RR - RL, yb - yt);
+    for (let y = from(8); y < yb; y += 8) {
+      g.fillStyle = '#d64545'; g.fillRect(RL - 2, y, 2, 4); g.fillRect(RR, y, 2, 4);
+      g.fillStyle = '#f2efe6'; g.fillRect(RL - 2, y + 4, 2, 4); g.fillRect(RR, y + 4, 2, 4);
+    }
+    g.fillStyle = '#f2c230'; g.fillRect(RL + 1, yt, 1, yb - yt);
+    g.fillStyle = '#f2efe6'; g.fillRect(RR - 2, yt, 1, yb - yt);
+    for (let y = from(16); y < yb; y += 16) for (const x of DIVS) g.fillRect(x, y, 1, 8);
   }
-  g.fillStyle = '#f2c230'; g.fillRect(RL + 1, yt, 1, yb - yt);
-  g.fillStyle = '#f2efe6'; g.fillRect(RR - 2, yt, 1, yb - yt);
-  for (let y = from(16); y < yb; y += 16) for (const x of DIVS) g.fillRect(x, y, 1, 8);
 
   // Tyre tracks: two lines from the rear tyres
   if (tracks.length > 1) {
@@ -2005,7 +2099,7 @@ function draw() {
     }
   }
 
-  if (mode === 'math' && state !== 'title') for (const gt of mth.gates) drawGate(gt);
+  if (mode === 'math' && state !== 'title') for (const gt of mth.gates) hzOn() ? drawGateH(gt) : drawGate(gt);
   if (mode === 'math') placeBoards();
   if (mode === 'music' && state !== 'title') drawTapMarks(P, yt);
   // Traffic
@@ -2192,7 +2286,7 @@ function startMode(m, pk = pack) {
     Object.assign(menuMan, {st: 'startle', t: 0, dir: 1, ph: 0, sp: 0, y0: menuMan.y, say: first ? 'AAAH!' : 'CATCH ME!', puff: 0});
     if (first) playScream();
   }
-  if (m === 'math') { setupMath(); showCard('math'); }
+  if (m === 'math') { setupMath(); showCard('math'); measureHorizon(); }
   if (m === 'endless') showCard('overtake');
 }
 function toMenu() {
