@@ -133,7 +133,13 @@ Claude's cloud machine already has Node and Playwright. On your own computer you
    ```
    The last run (2026-12-19) passed: 0 crashes in 20 runs. On 2026-12-18 it passed 0 in 200.
 
-Other one-off autopilot scripts used during development were **not saved**: song playthrough with timing jitter, math/Spanish answer tests, the speed-button test, tip timing, freestyle return and flatten. They lived in a temporary folder that gets wiped. Ask Claude to write a new one if needed.
+4. **Song autopilot (A01-09).** Plays the music songs with every tap the right way but early/late at random. Expected: `"crash":0` on every line.
+   ```
+   python3 tools/sim/songmake.py index.html /tmp/song.html
+   node tools/sim/songpilot.js /tmp/song.html 300
+   ```
+
+Other one-off autopilot scripts used during development were **not saved**: math/Spanish answer tests, the speed-button test, tip timing, freestyle return and flatten. They lived in a temporary folder that gets wiped. Ask Claude to write a new one if needed.
 
 ---
 
